@@ -5,9 +5,10 @@ import { assembly, exportLog, loadFailed, productId, study, switchProduct, useSt
 import { generated, productIds, productNames, type CatalogEntry } from './data/products'
 import { AskBox, Checklist, Controls, StepHeader, Tray } from './ui/Panel'
 import { Calibrate } from './ui/TrueSize'
-import { IconExplode, IconMic, IconRecenter } from './ui/icons'
-import { ask, speak, type Answer } from './ask/ask'
+import { IconExplode, IconMic, IconMicOff, IconRecenter, IconSpeaker, IconSpeakerOff } from './ui/icons'
+import { ask, type Answer } from './ask/ask'
 import { useVoice } from './voice/useVoice'
+import { hush, isSpeechOn, onSpeechFail, say as speak, setSpeechOn, spokenText, unlockAudio } from './voice/speech'
 import { useStepBuzz, useSwipeSteps, useWakeLock } from './ui/mobile'
 import { PaperStudy } from './ui/PaperStudy'
 import type { Command } from './voice/commands'
@@ -65,6 +66,7 @@ function App() {
           st.toggleExplode('voice')
           break
         case 'pause':
+          hush()
           if (st.playing) st.togglePlay()
           break
         case 'ask':
@@ -79,7 +81,62 @@ function App() {
   )
   // On a phone the checks can be folded away: open the sheet when Next is waiting on them.
   useEffect(() => useStore.subscribe((s, prev) => s.nudged !== null && prev.nudged === null && setSheetOpen(true)), [])
-  const voice = useVoice(onCommand)
+  const onMicError = useCallback((error: string) => useStore.getState().record('mic_error', { error }), [])
+  const voice = useVoice(onCommand, onMicError)
+  const [speechOn, setSpeechOnState] = useState(isSpeechOn)
+  // Phones (and tablets) need one tap before they allow sound and the mic; desktops arm on the first click or key.
+  const [gate, setGate] = useState(() => matchMedia('(pointer: coarse)').matches)
+  const [started, setStarted] = useState(false)
+
+  // The one tap that turns sound and voice on. Everything here must run inside the gesture.
+  const begin = useCallback(
+    (how: string) => {
+      if (started) return
+      const st = useStore.getState()
+      setStarted(true)
+      setGate(false)
+      voice.arm()
+      speak(spokenText(assembly.steps[st.step]))
+      unlockAudio()
+      st.record('voice_start', { how, speech: isSpeechOn(), mic: voice.supported && !voice.muted })
+    },
+    [started, voice],
+  )
+  useEffect(() => {
+    if (gate || started) return
+    const onFirst = () => begin('first_input')
+    window.addEventListener('pointerdown', onFirst, { once: true })
+    window.addEventListener('keydown', onFirst, { once: true })
+    return () => {
+      window.removeEventListener('pointerdown', onFirst)
+      window.removeEventListener('keydown', onFirst)
+    }
+  }, [gate, started, begin])
+
+  // Read each step out as it's entered, and again on replay ("again").
+  useEffect(() => {
+    if (!started) return
+    return useStore.subscribe((s, prev) => {
+      if (s.step !== prev.step || s.replayNonce !== prev.replayNonce) speak(spokenText(assembly.steps[s.step]))
+    })
+  }, [started])
+  useEffect(() => onSpeechFail((why) => useStore.getState().record('speech_error', { error: why })), [])
+
+  const toggleSpeech = () => {
+    const on = !speechOn
+    setSpeechOn(on)
+    setSpeechOnState(on)
+    const st = useStore.getState()
+    st.record('speech_toggle', { on, how: 'button' })
+    // Turning it back on reads the current step, so you hear that it works.
+    if (on && started) speak(spokenText(assembly.steps[st.step]))
+  }
+  const toggleMic = () => {
+    const on = voice.muted || voice.blocked
+    voice.setMuted(!on)
+    useStore.getState().record('mic_toggle', { on, how: 'button' })
+  }
+  const micOn = !voice.muted && !voice.blocked
   const swipe = useSwipeSteps()
   useWakeLock()
   useStepBuzz()
@@ -136,18 +193,32 @@ function App() {
             </ol>
           </div>
           <div className="pointer-events-auto flex shrink-0 justify-end gap-2">
+            <button
+              className={`${toggle} ${speechOn ? 'border-ink bg-ink text-white' : 'border-hairline bg-canvas hover:bg-hover'}`}
+              onClick={toggleSpeech}
+              aria-pressed={speechOn}
+              aria-label={speechOn ? 'Read steps aloud: on' : 'Read steps aloud: off'}
+            >
+              {speechOn ? <IconSpeaker /> : <IconSpeakerOff />}
+              <span className="hidden roomy:inline" aria-hidden>
+                {speechOn ? 'Sound on' : 'Sound off'}
+              </span>
+            </button>
             {voice.supported && (
               <button
-                className={`${toggle} ${voice.listening ? 'border-ink bg-ink text-white' : 'border-hairline bg-canvas hover:bg-hover'}`}
-                onClick={() => (voice.listening ? voice.stop() : voice.start())}
-                aria-pressed={voice.listening}
-                aria-label={voice.listening ? 'Stop listening' : 'Voice control'}
+                className={`${toggle} relative ${micOn ? 'border-ink bg-ink text-white' : 'border-hairline bg-canvas hover:bg-hover'}`}
+                onClick={toggleMic}
+                aria-pressed={micOn}
+                aria-label={voice.blocked ? 'Microphone blocked: tap to try again' : micOn ? 'Voice control: on' : 'Voice control: off'}
               >
-                <IconMic />
+                {micOn ? <IconMic /> : <IconMicOff />}
                 <span className="hidden roomy:inline" aria-hidden>
-                  {voice.listening ? 'Listening' : 'Voice'}
+                  {voice.blocked ? 'Mic blocked' : micOn ? (voice.listening ? 'Listening' : 'Mic on') : 'Mic off'}
                 </span>
-                {voice.listening && <span className="h-2 w-2 animate-pulse rounded-full bg-yellow" aria-hidden />}
+                {/* Yellow dot: hearing right now (it goes out while the app talks). */}
+                {micOn && voice.listening && (
+                  <span className="absolute top-2 right-2 h-2.5 w-2.5 animate-pulse rounded-full bg-yellow roomy:static" aria-hidden />
+                )}
               </button>
             )}
             <button
@@ -186,6 +257,20 @@ function App() {
           )}
 
           {!(voice.listening && voice.heard) && <ViewHint />}
+
+          {gate && (
+            // Phones allow sound and the mic only after a tap: one big one, over the 3D view.
+            <div className="absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 px-4 side:px-6">
+              <button
+                className="flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-blue px-6 py-3 text-lg font-bold text-white transition-colors duration-150 side:mx-auto side:max-w-[26rem]"
+                onClick={() => begin('start_button')}
+                aria-label="Start: tap to turn on sound and voice"
+              >
+                <IconSpeaker />
+                Start sound and voice
+              </button>
+            </div>
+          )}
 
           {voice.listening && voice.heard && (
             <p className="absolute bottom-3 left-3 max-w-[80%] rounded-full bg-ink px-5 py-3 text-base text-white side:bottom-6 side:left-6">

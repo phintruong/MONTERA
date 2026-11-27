@@ -28,6 +28,24 @@ export const IconMic = () => (
     <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
   </svg>
 )
+export const IconMicOff = () => (
+  <svg {...base} aria-hidden>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18" />
+  </svg>
+)
+export const IconSpeaker = () => (
+  <svg {...base} aria-hidden>
+    <path d="M4 9h4l5-4v14l-5-4H4z" />
+    <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+  </svg>
+)
+export const IconSpeakerOff = () => (
+  <svg {...base} aria-hidden>
+    <path d="M4 9h4l5-4v14l-5-4H4z" />
+    <path d="M16 9l5 6M21 9l-5 6" />
+  </svg>
+)
 export const IconExplode = () => (
   <svg {...base} aria-hidden>
     <rect x="9" y="9" width="6" height="6" />
