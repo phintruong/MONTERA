@@ -39,7 +39,7 @@ When a move fails these, give it a real path: lift clear, travel above, lower in
 
 **Hands.** Removed for good (models, `handAt`, the step `hands` field). Don't reintroduce them.
 
-**Layout and phones.** Phone portrait is the primary layout. `src/index.css` defines three custom variants:
+**Layout and phones.** Phones get their own layout, `src/MobileApp.tsx`, chosen once at load by `isPhone()` in `src/useGuide.ts` (coarse pointer and a short screen side under 600 px; `?ui=mobile` / `?ui=desktop` forces one). It has fixed small sizes: a thin top bar, the 3D view, a short step card with Back/Replay/Details/Next, and parts, checks and Ask in a sheet. Don't make the desktop layout squeeze down for phones again. Logic both layouts share (voice, speech, asking, keyboard, the start tap) lives in `useGuide`. The desktop layout (`App` in `src/App.tsx`, still used on tablets) relies on three custom variants in `src/index.css`:
 - `side:` 3D view and panel side by side (width ≥ 768 px, or a phone held sideways). Use it, not `md:`, for layout.
 - `short:` height ≤ 540 px.
 - `roomy:` big screens; the only place type may grow.
@@ -60,7 +60,7 @@ Step controls are pinned at the panel's foot. `src/ui/mobile.ts` has swipe-to-st
 
 **Ask / voice.** `src/voice/` uses the browser Web Speech API (Chrome). `parseCommand` maps utterances to commands (next/back/again/done/explode/pause/ask). `src/ask/ask.ts` POSTs to `/api/ask` and falls back to the per-step offline FAQ (`src/ask/faq.ts`) when the call fails. `api/ask.ts` is a Vercel Function that uses the AI SDK through AI Gateway (`anthropic/claude-haiku-5-5`). It only gets the current product's current step as context. `npm run dev` doesn't serve `/api`, so locally you only get FAQ answers unless you run it with `vercel dev`.
 
-The app reads each step out (instruction, then warning) on entering it and on replay: an ElevenLabs clip from `src/data/voice.json` when the text has one (`src/voice/speech.ts`), else the browser's speechSynthesis. Clips are made at build time by `scripts/gen-voice.mjs`, never in the browser; changing a step's text means rerunning it (free tier: 10,000 characters a month). Phones show one Start tap over the 3D view, which unlocks audio and starts the mic; after that the mic listens continuously (`useVoice`), pausing while the app talks. Header toggles mute speech and mic (both persisted in localStorage, logged as `speech_toggle`/`mic_toggle`).
+The app reads each step out (instruction, then warning) on entering it and on replay: an ElevenLabs clip from `src/data/voice.json` when the text has one (`src/voice/speech.ts`), else the browser's speechSynthesis. Clips are made at build time by `scripts/gen-voice.mjs`, never in the browser; changing a step's text means rerunning it (free tier: 10,000 characters a month). The first tap or click anywhere unlocks audio and starts the mic (phones also show a small "Tap to turn on voice" pill); after that the mic listens continuously (`useVoice`), pausing while the app talks. Header toggles mute speech and mic (both persisted in localStorage, logged as `speech_toggle`/`mic_toggle`).
 
 **Marks and holes.** An instance can carry `marks` (marker-pen symbols: circle/triangle/square/cross) and `holes` (drilled holes), each placed on a face of the part in its own frame. The HUTTEN minis use marks so the real pieces only fit one way: each corner of the rack has a symbol, shared by its post, rod ends and rail end. Marks on a rod are wrapped round it (`MarkSymbol` in `src/scene/Scene.tsx`).
 

@@ -1,5 +1,5 @@
 // Phone niceties: swipe between steps, keep the screen on, a tap of vibration on step changes.
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../store'
 
 const buzz = (pattern: number | number[]) => {
@@ -84,3 +84,31 @@ export function useStepBuzz() {
     [],
   )
 }
+
+/** True once the 3D view has been pressed (remembered per browser), to retire the gesture hint. */
+const TOUCH_HINT_KEY = 'ikea3d.viewHintSeen'
+export function useTouchHintSeen() {
+  const [touchSeen, setTouchSeen] = useState(() => {
+    try {
+      return localStorage.getItem(TOUCH_HINT_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
+  useEffect(() => {
+    if (touchSeen) return
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target instanceof HTMLCanvasElement)) return
+      setTouchSeen(true)
+      try {
+        localStorage.setItem(TOUCH_HINT_KEY, '1')
+      } catch {
+        // Private mode: the hint just comes back next visit.
+      }
+    }
+    window.addEventListener('pointerdown', onDown)
+    return () => window.removeEventListener('pointerdown', onDown)
+  }, [touchSeen])
+  return touchSeen
+}
+

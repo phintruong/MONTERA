@@ -69,3 +69,14 @@ export const IconCheck = () => (
     <path d="M5 12.5l4.5 4.5L19 7.5" />
   </svg>
 )
+export const IconList = () => (
+  <svg {...base} aria-hidden>
+    <path d="M9 6h11M9 12h11M9 18h11" />
+    <path d="M4 6h.01M4 12h.01M4 18h.01" strokeWidth={3} />
+  </svg>
+)
+export const IconClose = () => (
+  <svg {...base} aria-hidden>
+    <path d="M6 6l12 12M18 6L6 18" />
+  </svg>
+)
