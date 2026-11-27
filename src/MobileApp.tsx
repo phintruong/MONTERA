@@ -5,7 +5,7 @@ import { assembly, loadFailed, study, useStore } from './store'
 import { AskBox, Checklist } from './ui/Panel'
 import { Calibrate } from './ui/TrueSize'
 import { StudyBar } from './ui/Common'
-import { IconBack, IconCheck, IconPause, IconPlay, IconSettings, IconSpeaker, IconWarning, IconBag } from './ui/icons'
+import { IconBack, IconCheck, IconMic, IconMicOff, IconPause, IconPlay, IconSettings, IconWarning, IconBag } from './ui/icons'
 import { useSwipeSteps } from './ui/mobile'
 import { useGuide, type Panel } from './useGuide'
 import { Notice, PartsBag, SettingsMenu, UndoCard, VoiceBanner, WhichStep, type MenuItem } from './ui/PhoneExtras'
@@ -30,6 +30,7 @@ export function MobileApp() {
   // ?panel=parts (from the Expo app's "Identify the parts first") opens the parts bag straight away.
   const [panel, setPanel] = useState<CardPanel | null>(() => (new URLSearchParams(location.search).get('panel') === 'parts' ? 'parts' : null))
   const [settings, setSettings] = useState(false)
+  const [micHelp, setMicHelp] = useState<string | null>(null)
   const [calibrating, setCalibrating] = useState(false)
   const [showLoadFailed, setShowLoadFailed] = useState(true)
   const [bagAt, setBagAt] = useState<string | undefined>(undefined)
@@ -90,6 +91,34 @@ export function MobileApp() {
             </span>
             {!shell && <span className="text-ink-soft"> · {assembly.product.name}</span>}
           </p>
+          {/* The place to talk: always in the bar, saying whether it listens (testers couldn't find voice). */}
+          <button
+            className={`relative inline-flex h-9 shrink-0 items-center gap-1 rounded-full px-2.5 text-sm font-bold ${
+              !voice.supported ? 'text-ink-soft' : started && micOn ? 'bg-blue text-white' : 'border border-ink text-ink active:bg-hover'
+            }`}
+            onClick={() => {
+              setSettings(false)
+              if (!voice.supported) {
+                setMicHelp('Voice isn’t available here. Use the buttons, or open the guide in Safari or Chrome.')
+                return
+              }
+              if (voice.blocked) {
+                setMicHelp('The microphone is blocked. Allow it in Settings → MONTERA (Microphone and Speech Recognition), then tap the mic again.')
+                toggleMic()
+                return
+              }
+              setMicHelp(null)
+              if (!started) begin('mic_button')
+              else toggleMic()
+            }}
+            data-voice-toggle
+            aria-pressed={started && micOn}
+            aria-label={!voice.supported ? 'Voice not available' : started && micOn ? 'Voice on: tap to turn off' : 'Turn on voice'}
+          >
+            {started && micOn && voice.supported ? <IconMic /> : <IconMicOff />}
+            {started && micOn && voice.supported ? (voice.listening ? 'Listening' : 'Voice on') : 'Voice'}
+            {started && micOn && voice.listening && <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 animate-pulse rounded-full bg-yellow" aria-hidden />}
+          </button>
           <button
             className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${settings ? 'bg-ink text-white' : 'text-ink active:bg-hover'}`}
             onClick={() => setSettings((v) => !v)}
@@ -100,6 +129,14 @@ export function MobileApp() {
           </button>
         </header>
         {settings && <SettingsMenu onClose={() => setSettings(false)} items={menu} />}
+        {micHelp && (
+          <div className="flex items-start gap-2 border-b border-hairline bg-canvas px-4 py-2" role="status">
+            <p className="flex-1 text-sm">{micHelp}</p>
+            <button className="h-8 px-2 text-sm font-bold underline underline-offset-4" onClick={() => setMicHelp(null)}>
+              OK
+            </button>
+          </div>
+        )}
 
         {/* The 3D view, with only the voice pill on it. */}
         <div className="relative min-h-0 flex-1">
@@ -113,15 +150,7 @@ export function MobileApp() {
             </p>
           )}
           <div className={`pointer-events-none absolute inset-x-2 flex justify-start ${study.enabled ? 'top-14' : 'top-2'}`}>
-            {!started ? (
-              <button
-                className="pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full bg-blue pr-3 pl-2.5 text-sm font-bold text-white"
-                onClick={() => begin('start_button')}
-              >
-                <IconSpeaker />
-                Tap to turn on voice
-              </button>
-            ) : (
+            {started && (
               <VoicePill supported={voice.supported} listening={voice.listening} heard={voice.heard} feedback={feedback} micOn={micOn} />
             )}
           </div>

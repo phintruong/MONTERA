@@ -159,9 +159,14 @@ export function useGuide(onWantDetails: () => void, onPanel?: (p: Panel) => void
   // Any first tap, click or key starts it. "click" (not pointerdown) because iOS only counts a finished tap as a gesture.
   useEffect(() => {
     if (started) return
-    const onFirst = () => begin('first_input')
-    window.addEventListener('click', onFirst, { once: true, capture: true })
-    window.addEventListener('keydown', onFirst, { once: true })
+    const onFirst = (e: Event) => {
+      // The mic button starts voice itself; counting its tap here too would turn voice on and then
+      // straight off again (its own handler would see voice already on and toggle it).
+      if (e.target instanceof Element && e.target.closest('[data-voice-toggle]')) return
+      begin('first_input')
+    }
+    window.addEventListener('click', onFirst, { capture: true })
+    window.addEventListener('keydown', onFirst)
     return () => {
       window.removeEventListener('click', onFirst, { capture: true })
       window.removeEventListener('keydown', onFirst)

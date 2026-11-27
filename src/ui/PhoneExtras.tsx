@@ -380,7 +380,7 @@ export function VoiceBanner({
   if (!micOn) return null
   const state = feedback?.kind === 'failed' ? 'failed' : feedback ? 'acting' : heard ? 'heard' : listening ? 'listening' : 'idle'
   const text =
-    feedback?.text ?? (heard ? `“${heard}”` : listening ? 'Say “Hey IKEA, next step”' : 'Mic paused · tap Next any time')
+    feedback?.text ?? (heard ? `“${heard}”` : listening ? 'Say “Hey IKEA, next step”' : 'Mic getting ready…')
   return (
     <div
       className={`flex max-w-full items-center gap-2 rounded-full py-1.5 pr-4 pl-3 text-sm font-bold ${
