@@ -37,6 +37,7 @@ export function useGuide(onWantDetails: () => void, onPanel?: (p: Panel) => void
   const [pending, setPending] = useState(false)
   const [feedback, setFeedback] = useState<VoiceFeedback>(null)
   const feedbackTimer = useRef<number | undefined>(undefined)
+  const lastMiss = useRef(0)
   const showFeedback = useCallback((f: NonNullable<VoiceFeedback>) => {
     setFeedback(f)
     window.clearTimeout(feedbackTimer.current)
@@ -63,13 +64,22 @@ export function useGuide(onWantDetails: () => void, onPanel?: (p: Panel) => void
       const st = useStore.getState()
       st.record('voice', { heard, command: cmd.type, wake: hasWake(heard) })
       if (cmd.type === 'unknown') {
-        if (hasWake(heard) && heard.trim().split(/\s+/).length <= 3) {
+        // Speech not aimed at the app (talking to someone, noise, half a sentence) is ignored quietly.
+        // Only "Hey IKEA" followed by something it can't use gets the "didn't catch that" tone, and that
+        // tone plays at most once every few seconds (testers heard it ring over and over).
+        if (!hasWake(heard)) {
+          // not for us: no sound, no banner
+        } else if (heard.trim().split(/\s+/).length <= 3) {
           // Just "Hey IKEA": awake, waiting for the command.
           chime()
           showFeedback({ kind: 'wake', text: 'Listening… say “next”, “back” or “I made a mistake”', at: Date.now() })
         } else {
-          miss()
-          showFeedback({ kind: 'failed', text: 'Didn’t catch that. Tap Next or try again.', at: Date.now() })
+          const now = Date.now()
+          if (now - lastMiss.current > 5000) {
+            lastMiss.current = now
+            miss()
+          }
+          showFeedback({ kind: 'failed', text: 'Didn’t catch that. Tap Next or try again.', at: now })
         }
       } else {
         chime()

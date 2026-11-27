@@ -95,7 +95,9 @@ describe('voice commands', () => {
     ['done', { type: 'done' }],
     ['explode', { type: 'explode' }],
     ['question which screw', { type: 'ask', text: 'which screw' }],
-    ['which way up does the top go', { type: 'ask', text: 'which way up does the top go' }],
+    // A question needs "Hey IKEA" (or "question …"); without it, a long sentence is room chatter.
+    ['hey ikea which way up does the top go', { type: 'ask', text: 'which way up does the top go' }],
+    ['which way up does the top go', { type: 'unknown' }],
     ['banana', { type: 'unknown' }],
   ])('%s', (said, expected) => {
     expect(parseCommand(said)).toEqual(expected)

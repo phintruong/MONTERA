@@ -54,6 +54,10 @@ export function useVoice(onCommand: (cmd: Command, heard: string) => void, onErr
   const failures = useRef(0)
   const timer = useRef<number | undefined>(undefined)
   const want = useRef({ armed: false, muted, blocked: false })
+  // iOS re-sends results it already gave (continuous mode), so each one is handled once:
+  // by its index within a session, and by identical text within a couple of seconds.
+  const seen = useRef(new Set<number>())
+  const lastText = useRef({ text: '', at: 0 })
   const handler = useRef(onCommand)
   const errorHandler = useRef(onError)
   useEffect(() => {
@@ -89,6 +93,7 @@ export function useVoice(onCommand: (cmd: Command, heard: string) => void, onErr
     r.interimResults = false
     r.lang = 'en-US'
     r.onstart = () => {
+      seen.current.clear()
       live.current = true
       setListening(true)
       if (!wanted()) sync()
@@ -96,9 +101,13 @@ export function useVoice(onCommand: (cmd: Command, heard: string) => void, onErr
     r.onresult = (e) => {
       failures.current = 0
       for (let i = e.resultIndex; i < e.results.length; i++) {
-        if (!e.results[i].isFinal || isTalking()) continue
+        if (!e.results[i].isFinal || isTalking() || seen.current.has(i)) continue
+        seen.current.add(i)
         const text = e.results[i][0].transcript.trim()
         if (!text) continue
+        const now = Date.now()
+        if (text.toLowerCase() === lastText.current.text && now - lastText.current.at < 2500) continue
+        lastText.current = { text: text.toLowerCase(), at: now }
         setHeard(text)
         handler.current(parseCommand(text), text)
       }

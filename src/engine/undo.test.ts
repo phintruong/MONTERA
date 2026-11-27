@@ -74,10 +74,14 @@ describe('Hey IKEA', () => {
 })
 
 describe('interview task 3: hands busy, go back by voice', () => {
-  it.each(['Hey IKEA, go back', 'go back', 'can you go back', 'how do I go back', 'previous step', 'Hey IKEA, back one step', 'go to the last step'])('“%s” means Back', (said) => {
+  it.each(['Hey IKEA, go back', 'go back', 'can you go back', 'how do I go back', 'previous step', 'Hey IKEA, back one step', 'Hey IKEA, go to the last step'])('“%s” means Back', (said) => {
     expect(parseCommand(said).type).toBe('back')
   })
   it('still treats a real question as Ask', () => {
-    expect(parseCommand('which screw goes in the back of the frame').type).toBe('ask')
+    expect(parseCommand('Hey IKEA, which screw goes in the back of the frame').type).toBe('ask')
   })
+  it.each(['um so what was I doing again with this thing', 'yeah hold on I will be back in a second', 'what is next for dinner tonight then', 'which screw goes here'])(
+    'ignores room chatter without the wake word: “%s”',
+    (said) => expect(parseCommand(said).type).toBe('unknown'),
+  )
 })

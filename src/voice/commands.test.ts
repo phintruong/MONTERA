@@ -16,7 +16,8 @@ describe('parseCommand', () => {
   })
 
   it('treats questions as Ask', () => {
-    expect(parseCommand('which screw goes here?')).toEqual({ type: 'ask', text: 'which screw goes here' })
+    // Questions need "Hey IKEA", so talk in the room isn't answered.
+    expect(parseCommand('Hey IKEA, which screw goes here?')).toEqual({ type: 'ask', text: 'which screw goes here' })
     expect(parseCommand('question is this the top')).toEqual({ type: 'ask', text: 'is this the top' })
   })
 })

@@ -2,9 +2,9 @@
   "voice": "EXAVITQu4vr4xnSDxMaL",
   "model": "eleven_multilingual_v2",
   "clips": {
-    "23e8f68764b2a3dd7ef33490a4569fbe09f5ccf3": {
-      "file": "23e8f68764b2a3dd7ef33490a4569fbe09f5ccf3.mp3",
-      "text": "Stand the three shelves (C) on edge. Stand a frame against their ends, small holes facing out. The shelf with wooden pegs goes in the middle."
+    "337c47557e25bc9654e542c937181d5cbaca2748": {
+      "file": "337c47557e25bc9654e542c937181d5cbaca2748.mp3",
+      "text": "Push a second post (A) onto the other ends of the rods. Keep the row of three small holes on the same side of both posts."
     },
     "359b1e0bf5fc020806e94c6bd8e291dcd679c876": {
       "file": "359b1e0bf5fc020806e94c6bd8e291dcd679c876.mp3",
@@ -22,21 +22,33 @@
       "file": "43e9f40f2d178107f57a0dd83acd19a4bce60e2d.mp3",
       "text": "Take the 4 double-ended screws. Screw one halfway into the hole at the end of each leg, by hand, until about 20 mm sticks out."
     },
+    "48e254ac2e5828f319de8e418d4e86323733880f": {
+      "file": "48e254ac2e5828f319de8e418d4e86323733880f.mp3",
+      "text": "Push the last post (A) onto the rods. Keep the row of three small holes on the same side of both posts."
+    },
     "5a3cc74ab772c00b7d8e7c7a6c0bd7b09116b658": {
       "file": "5a3cc74ab772c00b7d8e7c7a6c0bd7b09116b658.mp3",
       "text": "Turn each leg upside down so the screw points at a corner hole. Screw it in clockwise by hand until the leg sits flat against the top. Hand tight only. Forcing it can strip the hole in the tabletop."
     },
-    "6319e596f27957505ef2119acdb466122d34ce67": {
-      "file": "6319e596f27957505ef2119acdb466122d34ce67.mp3",
-      "text": "Push two rods (B) into one post (A). Push a second post onto the rods. Keep the row of three small holes on the same side of both posts."
+    "6554d88a9d79ebc68803b8ee00e799bdc0b2ecf1": {
+      "file": "6554d88a9d79ebc68803b8ee00e799bdc0b2ecf1.mp3",
+      "text": "Push two rods (B) into the big holes of one post (A). The row of three small holes stays free: the rods go in the two big holes."
     },
     "9f6aeb33a91ef69cca1a2c0ea286d0486b208b75": {
       "file": "9f6aeb33a91ef69cca1a2c0ea286d0486b208b75.mp3",
       "text": "Drive the last four screws (D) down into the shelf ends."
     },
+    "a558d7f07f25ab86393c2a1e02849e17e76206bf": {
+      "file": "a558d7f07f25ab86393c2a1e02849e17e76206bf.mp3",
+      "text": "Stand the last shelf (C) next to the middle one."
+    },
     "a9e3e02d98b7459a44fea137c20b16223da5c4b2": {
       "file": "a9e3e02d98b7459a44fea137c20b16223da5c4b2.mp3",
       "text": "Stand the rack on its four posts. Three bottles lie on each shelf, between the rods."
+    },
+    "cd92dd624d65697f975f34ff719d7ddabc23d997": {
+      "file": "cd92dd624d65697f975f34ff719d7ddabc23d997.mp3",
+      "text": "Stand one plain shelf (C) on its edge, rods upright."
     },
     "e4c69577142d6e39642af8b451124f21641c5254": {
       "file": "e4c69577142d6e39642af8b451124f21641c5254.mp3",
@@ -46,13 +58,21 @@
       "file": "e5e9c73ffa3520662d179bf44d4762d01d3348ca.mp3",
       "text": "Lift the table, turn it over, and stand it on its legs. Lift rather than drag so no leg gets pulled sideways. Lift, don’t drag. Dragging can snap a leg off its screw."
     },
-    "e87c38efb9bccdfe49abb542f13f715a153451a6": {
-      "file": "e87c38efb9bccdfe49abb542f13f715a153451a6.mp3",
-      "text": "Build a second frame the same way."
+    "f00b23af37501ff86eee33e0f6ccad509786e4e0": {
+      "file": "f00b23af37501ff86eee33e0f6ccad509786e4e0.mp3",
+      "text": "Stand the first frame up and push it against the shelf ends, small holes facing out. The middle shelf’s pegs go into the frame’s middle holes."
     },
     "f6db72db03883204c39b06e2a6b633985863a70e": {
       "file": "f6db72db03883204c39b06e2a6b633985863a70e.mp3",
       "text": "Drive a screw (D) through the top and bottom hole of each post, into the shelf ends. Start all four before tightening any."
+    },
+    "fc5f6036b934681429da8b2e1de4a4057d9a892a": {
+      "file": "fc5f6036b934681429da8b2e1de4a4057d9a892a.mp3",
+      "text": "Stand the shelf with wooden pegs (C) next to it. The shelf with wooden pegs goes in the middle."
+    },
+    "fef472b8f879eda1e20f24c9188c63a75314d987": {
+      "file": "fef472b8f879eda1e20f24c9188c63a75314d987.mp3",
+      "text": "Start the second frame: push the last two rods (B) into a post (A). The row of three small holes stays free: the rods go in the two big holes."
     }
   }
 }
