@@ -86,7 +86,7 @@ export function useGuide(onWantDetails: () => void, onPanel?: (p: Panel) => void
         case 'next':
           if (!st.next('voice')) {
             const last = st.step === assembly.steps.length - 1
-            speak(last ? 'That was the last step. Nice work.' : 'Check the list first, then say next again.')
+            if (last) speak('That was the last step. Nice work.')
           }
           break
         case 'back':

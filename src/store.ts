@@ -173,16 +173,9 @@ export const useStore = create<State>((set, get) => ({
       set({ finished: true })
       return false
     }
-    // Most steps are easy and Next just goes on. A step with a warning is where builds go wrong:
-    // there the first Next shows its checks, and ticking them or pressing Next again goes on.
-    if (assembly.steps[step].warning && !get().canAdvance()) {
-      if (get().nudged !== step) {
-        set({ nudged: step })
-        get().record('next_blocked', { how })
-        return false
-      }
-      get().record('skip_checklist', { step, how })
-    }
+    // Next always goes straight on: no box has to be ticked first (the team dropped that hold on 2026-11-27).
+    // Open checks on a watch-out step are still logged, so the study data shows who moved on without them.
+    if (assembly.steps[step].warning && !get().canAdvance()) get().record('skip_checklist', { step, how })
     get().goTo(step + 1, how)
     return true
   },
