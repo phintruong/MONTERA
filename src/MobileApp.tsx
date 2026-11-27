@@ -2,48 +2,39 @@ import { useCallback, useEffect, useState } from 'react'
 import { Scene } from './scene/Scene'
 import { view } from './scene/view'
 import { assembly, loadFailed, study, useStore } from './store'
-import { AskBox, Checklist, Tray } from './ui/Panel'
+import { AskBox, Checklist } from './ui/Panel'
 import { Calibrate } from './ui/TrueSize'
-import { ProductPicker, StudyBar } from './ui/Common'
-import {
-  IconBack,
-  IconCheck,
-  IconExplode,
-  IconList,
-  IconMic,
-  IconMicOff,
-  IconRecenter,
-  IconReplay,
-  IconSpeaker,
-  IconSpeakerOff,
-  IconWarning,
-} from './ui/icons'
-import { useSwipeSteps, useTouchHintSeen } from './ui/mobile'
+import { StudyBar } from './ui/Common'
+import { IconBack, IconCheck, IconPause, IconPlay, IconSettings, IconSpeaker, IconWarning, IconBag } from './ui/icons'
+import { useSwipeSteps } from './ui/mobile'
 import { useGuide, type Panel } from './useGuide'
-import { Notice, PartsBag, SettingsMenu, UndoCard, VoiceBanner, WhichStep } from './ui/PhoneExtras'
-import { IconBag, IconPause, IconPlay, IconSettings } from './ui/icons'
+import { Notice, PartsBag, SettingsMenu, UndoCard, VoiceBanner, WhichStep, type MenuItem } from './ui/PhoneExtras'
 import { isPaused, isTalking, onPaused, onTalking, pauseSpeech, resumeSpeech } from './voice/speech'
 
-// Phone layout. Fixed sizes for one shape of screen instead of the desktop panel squeezed down:
-// a thin top bar, the 3D view taking what's left, and a short step card with the controls.
-// Parts, checks and Ask open inside the step card when wanted.
+// Phone layout, kept deliberately plain (testers found the busier version cluttered):
+//   one top bar (Home · Step N of M · settings), the 3D view with a single voice pill on it,
+//   the step text, and one big Next. Parts bag and "Something's wrong" are one quiet line above Next;
+//   everything else (sound, voice, replay, spread out, reset view, ask, actual size, restart) is in settings.
+// Parts, the undo picker and Ask open inside the step card, never as a modal over Next.
 
-const iconBtn =
-  'relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-150'
-const off = 'border-hairline bg-canvas text-ink active:bg-hover'
-const on = 'border-ink bg-ink text-white'
+/** Inside the MONTERA Expo app, which shows this page in a WebView and has its own home screen. */
+const shell = (window as unknown as { ReactNativeWebView?: { postMessage: (m: string) => void } }).ReactNativeWebView
+const goHome = () => shell?.postMessage(JSON.stringify({ type: 'montera-home' }))
+
+type CardPanel = Panel | 'ask'
 
 export function MobileApp() {
   const step = useStore((s) => s.step)
   const exploded = useStore((s) => s.exploded)
-  const [details, setDetails] = useState(false)
-  // What the step card shows below the instruction: the step's details, the parts bag, or the undo picker.
-  const [panel, setPanel] = useState<Panel | null>(null)
-  const [settings, setSettings] = useState(false)
   const undo = useStore((s) => s.undo)
+  const [panel, setPanel] = useState<CardPanel | null>(null)
+  const [settings, setSettings] = useState(false)
+  const [calibrating, setCalibrating] = useState(false)
+  const [showLoadFailed, setShowLoadFailed] = useState(true)
   const [bagAt, setBagAt] = useState<string | undefined>(undefined)
-  const openPanel = useCallback((p: Panel) => {
-    setDetails(false)
+
+  const openPanel = useCallback((p: CardPanel) => {
+    setSettings(false)
     // Voice "show me the parts" and the button both open this step's screw, if it has one.
     if (p === 'parts') {
       const tray = assembly.steps[useStore.getState().step].tray
@@ -52,211 +43,173 @@ export function MobileApp() {
     setPanel(p)
     useStore.getState().record('panel_open', { panel: p })
   }, [])
-  const [calibrating, setCalibrating] = useState(false)
-  const [showLoadFailed, setShowLoadFailed] = useState(true)
-  const openDetails = useCallback(() => setDetails(true), [])
-  // A new step starts with the card short again.
+  // An answer arriving opens Ask; Next held on a watch-out step shows the checks inline (no panel needed).
+  const onWantDetails = useCallback(() => {
+    if (useStore.getState().nudged === null) setPanel('ask')
+  }, [])
   useEffect(
     () =>
       useStore.subscribe((st, prev) => {
-        if (st.step !== prev.step) setDetails(false)
-        if (st.undo && !prev.undo) setPanel(null)
+        if (st.step !== prev.step || (st.undo && !prev.undo)) setPanel(null)
       }),
     [],
   )
-  const { runAsk, pending, answer, voice, speechOn, toggleSpeech, toggleMic, micOn, started, begin, feedback } = useGuide(openDetails, openPanel)
+  const { runAsk, pending, answer, voice, speechOn, toggleSpeech, toggleMic, micOn, started, begin, feedback } = useGuide(onWantDetails, openPanel)
   const swipe = useSwipeSteps()
-  const touchSeen = useTouchHintSeen()
   const s = assembly.steps[step]
-  // A2 F-02: on a screw step the button says so and opens that screw at 1:1 straight away.
+  const nudge = useStore((st) => st.nudged === st.step && !s.checklist.every((_, i) => st.checked[st.step]?.[i]))
+  // A2 F-02: on a screw step the parts entry says so, in yellow, and opens that screw at 1:1.
   const stepFitting = s.tray.map((t) => t.part).find((id) => assembly.parts[id]?.hardware)
+
+  const menu: MenuItem[] = [
+    { label: 'Read steps aloud', on: speechOn, onClick: toggleSpeech },
+    ...(voice.supported ? [{ label: 'Voice control (“Hey IKEA”)', on: micOn, onClick: toggleMic }] : []),
+    { label: 'Replay this step', onClick: () => useStore.getState().replay('menu') },
+    { label: exploded ? 'Put the parts back' : 'Spread out the parts', onClick: () => useStore.getState().toggleExplode('menu') },
+    { label: 'Reset the view', onClick: () => view.reset() },
+    { label: 'Ask a question', onClick: () => openPanel('ask') },
+    { label: 'Set actual size (bank card)', onClick: () => setCalibrating(true) },
+  ]
 
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-canvas pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] landscape:flex-row">
       <div className="relative flex min-h-0 flex-1 flex-col">
-        <header className="flex shrink-0 items-center gap-2 border-b border-hairline px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2">
-          <div className="min-w-0 flex-1">
-            {study.enabled ? (
-              <p className="truncate text-base font-bold">{assembly.product.name}</p>
-            ) : (
-              <ProductPicker compact />
-            )}
-          </div>
+        {/* One bar: where you are, and the way out. */}
+        <header className="flex shrink-0 items-center gap-1 border-b border-hairline px-1.5 pt-[max(0.125rem,env(safe-area-inset-top))] pb-0.5">
+          {shell ? (
+            <button className="inline-flex h-9 shrink-0 items-center gap-0.5 pr-2 text-sm font-bold" onClick={goHome} aria-label="Back to MONTERA home">
+              <IconBack /> Home
+            </button>
+          ) : (
+            <span className="w-2" />
+          )}
+          <p className="min-w-0 flex-1 truncate text-center text-sm">
+            <span className="font-bold">
+              Step {step + 1} of {assembly.steps.length}
+            </span>
+            {!shell && <span className="text-ink-soft"> · {assembly.product.name}</span>}
+          </p>
           <button
-            className={`${iconBtn} ${settings ? on : off}`}
+            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${settings ? 'bg-ink text-white' : 'text-ink active:bg-hover'}`}
             onClick={() => setSettings((v) => !v)}
             aria-expanded={settings}
             aria-label="Settings"
           >
             <IconSettings />
           </button>
-          <button
-            className={`${iconBtn} ${speechOn ? on : off}`}
-            onClick={toggleSpeech}
-            aria-pressed={speechOn}
-            aria-label={speechOn ? 'Read steps aloud: on' : 'Read steps aloud: off'}
-          >
-            {speechOn ? <IconSpeaker /> : <IconSpeakerOff />}
-          </button>
-          {voice.supported && (
-            <button
-              className={`${iconBtn} ${micOn ? on : off}`}
-              onClick={toggleMic}
-              aria-pressed={micOn}
-              aria-label={voice.blocked ? 'Microphone blocked: tap to try again' : micOn ? 'Voice control: on' : 'Voice control: off'}
-            >
-              {micOn ? <IconMic /> : <IconMicOff />}
-              {micOn && voice.listening && (
-                <span className="absolute top-1 right-1 h-2.5 w-2.5 animate-pulse rounded-full bg-yellow" aria-hidden />
-              )}
-            </button>
-          )}
         </header>
-        {settings && (
-          <SettingsMenu
-            onClose={() => setSettings(false)}
-            onCalibrate={() => {
-              setSettings(false)
-              setCalibrating(true)
-            }}
-          />
-        )}
+        {settings && <SettingsMenu onClose={() => setSettings(false)} items={menu} />}
 
-        {/* 3D view: only two small buttons in its top-right corner, nothing over the middle. */}
+        {/* The 3D view, with only the voice pill on it. */}
         <div className="relative min-h-0 flex-1">
           <Scene />
-          <div className="absolute top-2 right-2 flex flex-col gap-2">
-            <button className={`${iconBtn} ${off}`} onClick={() => view.reset()} aria-label="Reset view">
-              <IconRecenter />
-            </button>
-            <button
-              className={`${iconBtn} ${exploded ? on : off}`}
-              onClick={() => useStore.getState().toggleExplode('button')}
-              aria-pressed={exploded}
-              aria-label="Spread out the parts"
-            >
-              <IconExplode />
-            </button>
-          </div>
-
           {loadFailed && showLoadFailed && (
-            <p className="absolute inset-x-2 top-2 right-16 z-10 flex items-start gap-2 rounded-lg border border-ink bg-canvas py-1.5 pr-1.5 pl-3 text-sm" role="alert">
+            <p className="absolute inset-x-2 top-2 z-10 flex items-start gap-2 rounded-lg border border-ink bg-canvas py-1.5 pr-1.5 pl-3 text-sm" role="alert">
               <span className="py-1">Couldn’t open “{loadFailed}”. Showing the {assembly.product.name}.</span>
               <button className="h-8 shrink-0 rounded-full px-3 font-bold" onClick={() => setShowLoadFailed(false)}>
                 OK
               </button>
             </p>
           )}
-
-          {/* Top-left of the 3D view: the "Hey IKEA" banner, always saying whether the mic is listening (A2 F-03). */}
-          {started && (
-            <div className={`pointer-events-none absolute right-16 left-2 flex flex-wrap items-center gap-2 ${study.enabled ? 'top-14' : 'top-2'}`}>
-              {voice.supported && <VoiceBanner listening={voice.listening} heard={voice.heard} feedback={feedback} micOn={micOn} />}
-              <PauseReading />
-            </div>
-          )}
-
-          {/* Bottom-left of the 3D view: the voice start or gesture hint. */}
-          <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-start">
+          <div className={`pointer-events-none absolute inset-x-2 flex justify-start ${study.enabled ? 'top-14' : 'top-2'}`}>
             {!started ? (
               <button
-                className="pointer-events-auto inline-flex h-9 items-center gap-2 rounded-full bg-blue pr-4 pl-3 text-sm font-bold text-white"
+                className="pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full bg-blue pr-3 pl-2.5 text-sm font-bold text-white"
                 onClick={() => begin('start_button')}
               >
                 <IconSpeaker />
                 Tap to turn on voice
               </button>
             ) : (
-              !touchSeen && <p className="rounded-full bg-ink px-3 py-1.5 text-sm text-white">Drag to turn · pinch to zoom</p>
+              <VoicePill supported={voice.supported} listening={voice.listening} heard={voice.heard} feedback={feedback} micOn={micOn} />
             )}
           </div>
-
           {study.enabled && <StudyBar className="top-2 left-2" />}
         </div>
       </div>
 
-      {/* Step card: sized to its text, controls pinned at the foot and always reachable. Parts, checks
-          and Ask open inside it (never a modal over the controls). Swipe sideways to change step. */}
+      {/* The step card. Swipe sideways to change step. */}
       <section
         className={`flex shrink-0 touch-pan-y flex-col border-t border-hairline bg-canvas landscape:max-h-none landscape:w-[46%] landscape:border-t-0 landscape:border-l ${
-          details || panel ? 'max-h-[62dvh]' : undo ? 'max-h-[56dvh]' : 'max-h-[52dvh]'
+          panel ? 'max-h-[60dvh]' : 'max-h-[42dvh]'
         }`}
         {...(undo ? {} : swipe)}
       >
         {undo ? (
           <UndoCard />
         ) : (
-        <>
-        <Notice key={step} />
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2">
-          <p className="text-sm text-ink-soft">
-            Step {step + 1} of {assembly.steps.length}
-          </p>
-          <h1 className="text-lg leading-tight font-bold">{s.title}</h1>
-          <p className="mt-1 text-base leading-snug">{s.instruction}</p>
-          {s.warning && (
-            <div className="mt-2 flex items-start gap-2 rounded-lg bg-yellow px-3 py-2" role="alert">
-              <span className="shrink-0 scale-75">
-                <IconWarning />
-              </span>
-              <p className="text-sm leading-snug font-bold">{s.warning}</p>
-            </div>
-          )}
-          {/* A2 F-02 / IMP-6: the parts bag and "Measure a screw" are a labelled button from step 1, not a small pill.
-              "Something's wrong" starts the undo flow (F-05). */}
-          {!panel && (
-            <div className="mt-3 flex gap-2">
-              <button
-                className={`inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full px-2 text-base font-bold whitespace-nowrap ${
-                  step === 0 || stepFitting ? 'bg-yellow text-ink' : 'border border-ink text-ink active:bg-hover'
-                }`}
-                onClick={() => openPanel('parts')}
-              >
-                <IconBag />
-                {stepFitting ? `Check the ${assembly.parts[stepFitting].name.toLowerCase()}` : 'Parts bag'}
-              </button>
-              <button
-                className="inline-flex h-12 flex-1 items-center justify-center rounded-full border border-ink px-2 text-base font-bold whitespace-nowrap text-ink active:bg-hover"
-                onClick={() => openPanel('undo')}
-              >
-                Something’s wrong
-              </button>
-            </div>
-          )}
-          {panel && (
-            <div className="mt-3 border-t border-hairline pt-3 pb-3">
-              {panel === 'parts' ? (
-                <PartsBag
-                  initial={bagAt}
-                  onClose={() => {
-                    setPanel(null)
-                    setBagAt(undefined)
-                  }}
-                  onCalibrate={() => setCalibrating(true)}
-                />
-              ) : (
-                <WhichStep onClose={() => setPanel(null)} />
+          <>
+            <Notice key={step} />
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-2">
+              <h1 className="text-base leading-tight font-bold">{s.title}</h1>
+              <p className="mt-0.5 text-[15px] leading-snug">{s.instruction}</p>
+              {s.warning && (
+                <div className="mt-1.5 flex items-start gap-1.5 rounded-lg bg-yellow px-2.5 py-1.5" role="alert">
+                  <span className="shrink-0 scale-75">
+                    <IconWarning />
+                  </span>
+                  <p className="text-sm leading-snug font-bold">{s.warning}</p>
+                </div>
+              )}
+              {/* Checks only appear when they matter: Next was pressed with them still open. */}
+              {nudge && (
+                <div className="mt-3">
+                  <Checklist />
+                </div>
+              )}
+              {panel && (
+                <div className="mt-3 border-t border-hairline pt-3 pb-3">
+                  {panel === 'parts' ? (
+                    <PartsBag
+                      initial={bagAt}
+                      onClose={() => {
+                        setPanel(null)
+                        setBagAt(undefined)
+                      }}
+                      onCalibrate={() => setCalibrating(true)}
+                    />
+                  ) : panel === 'undo' ? (
+                    <WhichStep onClose={() => setPanel(null)} />
+                  ) : (
+                    <div className="flex flex-col gap-2">
+                      <div className="flex items-center justify-between">
+                        <h2 className="text-base font-bold">Ask about this step</h2>
+                        <button className="h-11 px-2 text-base font-bold underline underline-offset-4" onClick={() => setPanel(null)}>
+                          Close
+                        </button>
+                      </div>
+                      <AskBox onAsk={runAsk} pending={pending} answer={answer?.step === step ? answer : null} />
+                    </div>
+                  )}
+                </div>
               )}
             </div>
-          )}
-          {details && !panel && (
-            <div className="mt-4 flex flex-col gap-5 border-t border-hairline pt-3 pb-3" id="step-details">
-              <Tray onCalibrate={() => setCalibrating(true)} />
-              <Checklist />
-              <AskBox onAsk={runAsk} pending={pending} answer={answer?.step === step ? answer : null} />
+            <div className="shrink-0 px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+              {/* One quiet line of help (A2: parts from step 1, "Something's wrong" for undo). */}
+              {!panel && (
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  {stepFitting ? (
+                    <button
+                      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-yellow px-3 text-sm font-bold whitespace-nowrap"
+                      onClick={() => openPanel('parts')}
+                    >
+                      <IconBag />
+                      Check the {assembly.parts[stepFitting].name.toLowerCase()}
+                    </button>
+                  ) : (
+                    <button className="inline-flex h-9 items-center gap-1.5 px-1 text-sm font-bold whitespace-nowrap" onClick={() => openPanel('parts')}>
+                      <IconBag />
+                      Parts bag
+                    </button>
+                  )}
+                  <button className="h-9 px-1 text-sm font-bold whitespace-nowrap text-ink underline underline-offset-4" onClick={() => openPanel('undo')}>
+                    Something’s wrong?
+                  </button>
+                </div>
+              )}
+              <NextBar />
             </div>
-          )}
-        </div>
-        <div className="shrink-0 border-t border-hairline px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <MobileControls
-            details={details}
-            onDetails={() => {
-              setPanel(null)
-              setDetails((d) => !d)
-            }}
-          />
-        </div>
-        </>
+          </>
         )}
       </section>
 
@@ -265,71 +218,72 @@ export function MobileApp() {
   )
 }
 
-/** Pause the read-aloud mid-sentence and carry on later. Only there while the app is talking or paused. */
-function PauseReading() {
+/**
+ * The single pill on the 3D view. While the app reads a step aloud it is the pause button; otherwise
+ * it is the "Hey IKEA" status (listening, heard, acting, didn't catch that).
+ */
+function VoicePill({
+  supported,
+  listening,
+  heard,
+  feedback,
+  micOn,
+}: {
+  supported: boolean
+  listening: boolean
+  heard: string
+  feedback: Parameters<typeof VoiceBanner>[0]['feedback']
+  micOn: boolean
+}) {
   const [talking, setTalking] = useState(isTalking)
   const [paused, setPaused] = useState(isPaused)
   useEffect(() => onTalking(setTalking), [])
   useEffect(() => onPaused(setPaused), [])
-  if (!talking && !paused) return null
-  return (
-    <button
-      className={`pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full pr-4 pl-3 text-base font-bold ${
-        paused ? 'bg-blue text-white' : 'border border-ink bg-canvas text-ink active:bg-hover'
-      }`}
-      onClick={() => {
-        if (paused) resumeSpeech()
-        else pauseSpeech()
-        useStore.getState().record(paused ? 'speech_resume' : 'speech_pause', { how: 'button' })
-      }}
-      aria-label={paused ? 'Resume reading the step aloud' : 'Pause reading the step aloud'}
-    >
-      {paused ? <IconPlay /> : <IconPause />}
-      {paused ? 'Resume reading' : 'Pause reading'}
-    </button>
-  )
+  if ((talking || paused) && !feedback) {
+    return (
+      <button
+        className={`pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full pr-3 pl-2.5 text-sm font-bold ${
+          paused ? 'bg-blue text-white' : 'bg-ink text-white'
+        }`}
+        onClick={() => {
+          if (paused) resumeSpeech()
+          else pauseSpeech()
+          useStore.getState().record(paused ? 'speech_resume' : 'speech_pause', { how: 'button' })
+        }}
+        aria-label={paused ? 'Resume reading the step aloud' : 'Pause reading the step aloud'}
+      >
+        {paused ? <IconPlay /> : <IconPause />}
+        {paused ? 'Paused · tap to resume' : 'Reading · tap to pause'}
+      </button>
+    )
+  }
+  if (!supported) return null
+  return <VoiceBanner listening={listening} heard={heard} feedback={feedback} micOn={micOn} />
 }
 
-function MobileControls({ details, onDetails }: { details: boolean; onDetails: () => void }) {
+/** Back and one big Next. Next goes straight on, except it holds once on a watch-out step with open checks. */
+function NextBar() {
   const step = useStore((s) => s.step)
   const checked = useStore((s) => s.checked[s.step])
   const nudged = useStore((s) => s.nudged)
   const finished = useStore((s) => s.finished)
-  const { back, replay, next } = useStore.getState()
+  const { back, next } = useStore.getState()
   const items = assembly.steps[step].checklist
-  const ticked = items.filter((_, i) => checked?.[i]).length
   const last = step === assembly.steps.length - 1
-  const nudge = nudged === step && ticked < items.length
-  const btn = `${iconBtn} h-12 w-12 ${off} disabled:text-hairline`
+  const nudge = nudged === step && !items.every((_, i) => checked?.[i])
 
   return (
     <div className="flex items-center gap-2">
-      <button className={btn} onClick={() => back('button')} disabled={step === 0} aria-label="Previous step">
+      <button
+        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline text-ink active:bg-hover disabled:text-hairline"
+        onClick={() => back('button')}
+        disabled={step === 0}
+        aria-label="Previous step"
+      >
         <IconBack />
       </button>
-      <button className={btn} onClick={() => replay('button')} aria-label="Replay step">
-        <IconReplay />
-      </button>
       <button
-        className={`${btn} ${details ? on : nudge ? 'border-red text-red' : ''}`}
-        onClick={onDetails}
-        aria-expanded={details}
-        aria-controls="step-details"
-        aria-label={`Parts, checks and ask (${ticked} of ${items.length} checked)`}
-      >
-        <IconList />
-        {items.length > 0 && (
-          <span
-            className={`absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs font-bold text-white ${
-              ticked === items.length ? 'bg-blue' : nudge ? 'bg-red' : 'bg-ink'
-            }`}
-          >
-            {ticked}/{items.length}
-          </span>
-        )}
-      </button>
-      <button
-        className={`inline-flex h-14 flex-1 items-center justify-center gap-2 rounded-full text-lg font-bold select-none ${
+        className={`inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-base font-bold select-none ${
           finished ? 'bg-ink text-white' : nudge ? 'border border-ink text-ink' : 'bg-blue text-white active:bg-blue-hover'
         }`}
         onClick={() => next('button')}

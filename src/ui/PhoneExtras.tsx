@@ -8,14 +8,14 @@ import { IconBack, IconChevron, IconClose, IconUndo, IconWarning } from './icons
 // The hi-fi fixes from the A2 paper-prototype study (CSC318 S3a, slide 7), for the phone layout.
 // Everything opens inside the step card or the top bar, never as a modal over Back/Next.
 
-const heading = 'text-base font-bold text-ink'
-const row = 'flex min-h-14 w-full items-center gap-3 border-b border-hairline py-2 text-left active:bg-hover'
+const heading = 'text-sm font-bold text-ink'
+const row = 'flex min-h-11 w-full items-center gap-2.5 border-b border-hairline py-1.5 text-left text-sm active:bg-hover'
 
 /** IMP-4: a large corner exit, never a small text link. */
 function Exit({ onClick, label }: { onClick: () => void; label: string }) {
   return (
     <button
-      className="-mr-2 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-hairline active:bg-hover"
+      className="-mr-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline active:bg-hover"
       onClick={onClick}
       aria-label={label}
     >
@@ -27,7 +27,7 @@ function Exit({ onClick, label }: { onClick: () => void; label: string }) {
 function Letter({ letter }: { letter?: string }) {
   if (!letter) return <span className="h-8 w-8 shrink-0" aria-hidden />
   return (
-    <span className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-blue px-1.5 text-base font-bold text-white">
+    <span className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-blue px-1.5 text-sm font-bold text-white">
       {letter}
     </span>
   )
@@ -59,10 +59,10 @@ export function PartsBag({ onCalibrate, onClose, initial }: { onCalibrate: () =>
           const tappable = part.hardware
           const body = (
             <>
-              <span className="w-9 shrink-0 text-lg font-bold tabular-nums">{count}×</span>
+              <span className="w-9 shrink-0 text-base font-bold tabular-nums">{count}×</span>
               <Letter letter={part.letter} />
               <span className="min-w-0 flex-1">
-                <span className="block text-base">{part.name}</span>
+                <span className="block text-sm">{part.name}</span>
                 <span className="block text-sm text-ink-soft">
                   {now && <span className="font-bold text-blue">This step · </span>}
                   {part.hardware ? `${part.size[1]} mm` : `${Math.max(...part.size)} mm long`}
@@ -105,16 +105,16 @@ function OneToOne({ id, onBack, onCalibrate }: { id: string; onBack: () => void;
 
   return (
     <section aria-labelledby="one-title">
-      <button className="-ml-2 inline-flex h-10 items-center gap-1 px-2 text-base font-bold" onClick={onBack}>
+      <button className="-ml-2 inline-flex h-10 items-center gap-1 px-2 text-sm font-bold" onClick={onBack}>
         <IconBack /> Parts bag
       </button>
       <div className="mt-1 flex items-center gap-3">
         <Letter letter={part.letter} />
-        <h2 id="one-title" className="text-lg font-bold">
+        <h2 id="one-title" className="text-base font-bold">
           {part.name} · {part.size[1]} mm
         </h2>
       </div>
-      <p className="mt-2 text-base">
+      <p className="mt-2 text-sm">
         {calibrated ? 'Hold yours against the screen. It should match exactly.' : 'Not to scale yet. Set actual size to hold yours against it.'}
       </p>
       <div className="mt-3 flex flex-col gap-4 overflow-x-auto pb-2">
@@ -122,7 +122,7 @@ function OneToOne({ id, onBack, onCalibrate }: { id: string; onBack: () => void;
         {other && (
           <>
             <TrueSize part={other} />
-            <p className="text-base font-bold">
+            <p className="text-sm font-bold">
               {part.letter ?? part.name} is {Math.abs(part.size[1] - other.size[1])} mm {part.size[1] > other.size[1] ? 'longer' : 'shorter'} than{' '}
               {other.letter ?? other.name}.
             </p>
@@ -130,13 +130,13 @@ function OneToOne({ id, onBack, onCalibrate }: { id: string; onBack: () => void;
         )}
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
-        <button className="h-12 rounded-full border border-ink px-5 text-base font-bold active:bg-hover" onClick={onCalibrate}>
+        <button className="h-10 rounded-full border border-ink px-5 text-sm font-bold active:bg-hover" onClick={onCalibrate}>
           {calibrated ? 'Recalibrate' : 'Set actual size'}
         </button>
         {others.map((o) => (
           <button
             key={o}
-            className={`h-12 rounded-full px-5 text-base font-bold ${compare === o ? 'bg-ink text-white' : 'border border-ink active:bg-hover'}`}
+            className={`h-10 rounded-full px-5 text-sm font-bold ${compare === o ? 'bg-ink text-white' : 'border border-ink active:bg-hover'}`}
             onClick={() => {
               const on = compare !== o
               setCompare(on ? o : null)
@@ -177,10 +177,10 @@ export function WhichStep({ onClose }: { onClose: () => void }) {
                 beginUndo(i, 'button')
               }}
             >
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-base font-bold ${i === step ? 'bg-yellow' : 'border border-ink'}`}>
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${i === step ? 'bg-yellow' : 'border border-ink'}`}>
                 {i + 1}
               </span>
-              <span className="min-w-0 flex-1 text-base">{s.title}</span>
+              <span className="min-w-0 flex-1 text-sm">{s.title}</span>
               <IconChevron />
             </button>
           </li>
@@ -202,7 +202,7 @@ export function UndoCard() {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center gap-2 bg-ink px-4 py-2 text-white" role="status">
         <IconUndo />
-        <p className="min-w-0 flex-1 text-base font-bold">{undoBanner(u)}</p>
+        <p className="min-w-0 flex-1 text-sm font-bold">{undoBanner(u)}</p>
         <button className="h-9 shrink-0 rounded-full border border-white px-3 text-sm font-bold" onClick={() => cancelUndo('button')}>
           Cancel
         </button>
@@ -212,7 +212,7 @@ export function UndoCard() {
         <p className="mt-2 text-sm text-ink-soft">
           Taking apart step {head + 1}: {assembly.steps[head].title.toLowerCase()}
         </p>
-        <p className="mt-1 text-lg leading-snug font-bold">{undoText(assembly, head)}</p>
+        <p className="mt-1 text-base leading-snug font-bold">{undoText(assembly, head)}</p>
         {caution && (
           <div className="mt-2 flex items-start gap-2 rounded-lg bg-yellow px-3 py-2" role="alert">
             <span className="shrink-0 scale-75">
@@ -228,7 +228,7 @@ export function UndoCard() {
         </p>
       </div>
       <div className="shrink-0 border-t border-hairline px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <button className="inline-flex h-14 w-full items-center justify-center rounded-full bg-blue px-4 text-base font-bold text-white active:bg-blue-hover" onClick={() => undoDone('button')}>
+        <button className="inline-flex h-11 w-full items-center justify-center rounded-full bg-blue px-4 text-sm font-bold text-white active:bg-blue-hover" onClick={() => undoDone('button')}>
           {undoActionLabel(head)}
         </button>
       </div>
@@ -276,7 +276,7 @@ export function Notice() {
   if (!notice) return null
   return (
     <div className="flex items-center gap-2 bg-yellow px-4 py-2" role="status">
-      <p className="min-w-0 flex-1 text-base font-bold">{notice}</p>
+      <p className="min-w-0 flex-1 text-sm font-bold">{notice}</p>
       <button className="flex h-9 w-9 shrink-0 items-center justify-center" onClick={clearNotice} aria-label="Dismiss">
         <IconClose />
       </button>
@@ -286,25 +286,35 @@ export function Notice() {
 
 // --------------------------------------------------------------------------- settings
 
-/** Fix 6: restart lives behind settings with a two-step confirm that names the cost. */
-export function SettingsMenu({ onClose, onCalibrate }: { onClose: () => void; onCalibrate: () => void }) {
+/** One row of the settings menu. `on` shows a switch state instead of a chevron. */
+export interface MenuItem {
+  label: string
+  onClick: () => void
+  on?: boolean
+}
+
+/**
+ * Everything secondary lives here so the build screen stays simple: sound and voice switches, replay,
+ * spread out, reset view, ask, actual size. Restart sits last, behind a two-step confirm (A2 F-08 / IMP-5).
+ */
+export function SettingsMenu({ onClose, items }: { onClose: () => void; items: MenuItem[] }) {
   const step = useStore((s) => s.step)
   const restart = useStore((s) => s.restart)
   const [confirm, setConfirm] = useState(false)
   return (
-    <div className="border-b border-hairline bg-canvas px-4 py-3" role="menu" aria-label="Settings">
+    <div className="max-h-[70dvh] overflow-y-auto border-b border-hairline bg-canvas px-4 pb-3" role="menu" aria-label="Settings">
       {confirm ? (
-        <div className="flex flex-col gap-3">
-          <p className="text-base font-bold">Restart this build?</p>
-          <p className="text-base">
+        <div className="flex flex-col gap-3 pt-3">
+          <p className="text-sm font-bold">Restart this build?</p>
+          <p className="text-sm">
             You are on step {step + 1} of {assembly.steps.length}. Restarting loses your place and your ticks.
           </p>
           <div className="flex gap-2">
-            <button className="h-12 flex-1 rounded-full border border-ink text-base font-bold active:bg-hover" onClick={() => setConfirm(false)}>
+            <button className="h-10 flex-1 rounded-full border border-ink text-sm font-bold active:bg-hover" onClick={() => setConfirm(false)}>
               Keep going
             </button>
             <button
-              className="h-12 flex-1 rounded-full bg-red text-base font-bold text-white"
+              className="h-10 flex-1 rounded-full bg-red text-sm font-bold text-white"
               onClick={() => {
                 restart('settings')
                 onClose()
@@ -316,17 +326,34 @@ export function SettingsMenu({ onClose, onCalibrate }: { onClose: () => void; on
         </div>
       ) : (
         <div className="flex flex-col">
-          <button className={row} role="menuitem" onClick={onCalibrate}>
-            <span className="flex-1 text-base">Set actual size (bank card)</span>
+          {items.map((it) => (
+            <button
+              key={it.label}
+              className={row}
+              role={it.on === undefined ? 'menuitem' : 'menuitemcheckbox'}
+              aria-checked={it.on}
+              onClick={() => {
+                it.onClick()
+                if (it.on === undefined) onClose()
+              }}
+            >
+              <span className="flex-1 text-sm">{it.label}</span>
+              {it.on === undefined ? (
+                <IconChevron />
+              ) : (
+                <span
+                  className={`flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition-colors ${it.on ? 'justify-end bg-blue' : 'justify-start bg-hairline'}`}
+                  aria-hidden
+                >
+                  <span className="h-6 w-6 rounded-full bg-white" />
+                </span>
+              )}
+            </button>
+          ))}
+          <button className={`${row} border-b-0`} role="menuitem" onClick={() => setConfirm(true)}>
+            <span className="flex-1 text-sm text-red">Restart this build…</span>
             <IconChevron />
           </button>
-          <button className={row} role="menuitem" onClick={() => setConfirm(true)}>
-            <span className="flex-1 text-base text-red">Restart this build…</span>
-            <IconChevron />
-          </button>
-          <div className="mt-2 flex justify-end">
-            <Exit onClick={onClose} label="Close settings" />
-          </div>
         </div>
       )}
     </div>
