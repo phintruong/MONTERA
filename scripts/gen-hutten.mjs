@@ -179,27 +179,39 @@ const moveTo = (p, b, start, end, extra = {}) => ({ instance: p.id, to: place(b,
 
 // ---- steps ----
 
-/** Steps 1 and 2: one post stays put, the two rods go into it, the other post goes onto the rods. */
-function frameStep(f, flat, step, away) {
+/**
+ * A side frame takes two steps, one new piece at a time (testers found three new things at once confusing):
+ * first the two rods go into a post that stays put, then the second post goes onto the rods.
+ */
+function frameSteps(f, flat, step, away) {
   enter(f.fixed, flat, step)
-  // The rods start lying on the floor, pulled out of the holes; the other post further out still.
+  // The rods start lying on the floor, pulled out of the holes.
   for (const r of f.rods) enter(r, flat, step, [0, ROD / 2 - POST / 2, away * 80])
-  enter(f.loose, flat, step, [0, 0, away * 160])
-  const moves = [...f.rods.map((r) => moveTo(r, flat, 0, 0.45)), moveTo(f.loose, flat, 0.5, 1)]
+  // The second post only comes in on the next step, waiting further out.
+  enter(f.loose, flat, step + 1, [0, 0, away * 160])
   // Arrows float above the parts, along the push.
   const z = flat.t.z
   const arrows = [{ from: [0, 90, z + away * 190], to: [0, 90, z + away * 110] }]
-  return { moves, arrows }
+  return [
+    { moves: f.rods.map((r) => moveTo(r, flat, 0, 0.8)), arrows },
+    { moves: [moveTo(f.loose, flat, 0, 0.85)], arrows },
+  ]
 }
 
-const stepA = frameStep(A, FLAT_A, 0, 1)
-const stepB = frameStep(B, FLAT_B, 1, -1)
+const [stepA1, stepA2] = frameSteps(A, FLAT_A, 0, 1)
+const [stepB1, stepB2] = frameSteps(B, FLAT_B, 2, -1)
 
-for (const p of shelves.flat()) enter(p, BACK, 2)
+// Then one shelf per step, each lowered into place, and the first frame stood against their ends.
+const SHELF_DROP = 260 // a shelf starts this far above its spot and is lowered in
+const SHELF0 = 4 // step index of the first shelf
+shelves.forEach((pieces, i) => {
+  for (const p of pieces) enter(p, BACK, SHELF0 + i, [0, SHELF_DROP, 0])
+})
+const FRAME_ON = SHELF0 + LEVELS.length // the first frame goes against the shelf ends
 const START_OUT = 115 // screws start this far out from where they end up
-for (const p of screwsA) enter(p, BACK, 3, [0, 0, START_OUT])
-for (const p of screwsB) enter(p, SIDE, 6, [0, START_OUT, 0])
-for (const p of dowels) enter(p, UP, 8, [0, 120, 0])
+for (const p of screwsA) enter(p, BACK, FRAME_ON + 1, [0, 0, START_OUT])
+for (const p of screwsB) enter(p, SIDE, FRAME_ON + 4, [0, START_OUT, 0])
+for (const p of dowels) enter(p, UP, FRAME_ON + 6, [0, 120, 0])
 
 const built4 = [...frameIds(A), ...shelfIds, ...screwsA.map((p) => p.id)]
 const built7 = [...built4, ...frameIds(B), ...screwsB.map((p) => p.id)]
@@ -242,53 +254,107 @@ const data = {
   steps: [
     {
       id: 'frame-a',
-      title: 'Build a side frame',
-      instruction: pick(
-        'Push two rods (B) into one post (A). Push a second post onto the rods.',
-        `Take the two posts (A) and two rods (B) marked ${symbolsOf('r')}. Push each rod end into the post with the same symbol.`,
-      ),
-      durationSec: 5,
+      title: 'Rods into a post',
+      instruction: 'Push two rods (B) into the big holes of one post (A).',
+      durationSec: 4,
       camera: FRONT_RIGHT,
-      moves: stepA.moves,
-      active: frameIds(A),
-      arrows: stepA.arrows,
-      tray: [{ part: 'post', count: 2 }, { part: 'siderod', count: 2 }],
-      warning: pick('Keep the row of three small holes on the same side of both posts.', 'Match the symbols: each rod end goes into the post with the same symbol.'),
-      checklist: pick(
-        ['Rods are pushed fully into both posts', 'The three small holes are on the same side'],
-        ['Each rod end is in the post with the same symbol', 'The small screw holes are on the same side'],
-      ),
+      moves: stepA1.moves,
+      active: [A.fixed.id, ...A.rods.map((r) => r.id)],
+      arrows: stepA1.arrows,
+      tray: [{ part: 'post', count: 1 }, { part: 'siderod', count: 2 }],
+      warning: pick('The row of three small holes stays free: the rods go in the two big holes.', 'Match the symbols: each rod end goes into the post with the same symbol.'),
+      checklist: ['Both rods are pushed fully into the post'],
       faq: [
         ...(MINI ? [MARK_FAQ] : []),
         { keywords: ['which rod', 'rod', 'rods', 'how many'], answer: pick('Use the two loose rods from the box. The other rods are already fixed in the three shelves.', 'Use the two loose rods from the box. The other rods are already fixed in the shelf.') },
         { keywords: ['which hole', 'hole', 'holes', 'where'], answer: pick('The rods go into the two big holes on the side of the post, one near each end. The row of three small holes is for the screws and stays free.', 'The rods go into the two big holes on the side of the post, one near each end. The small hole between them is for the screw and stays free.') },
-        { keywords: ['which way', 'which side', 'face', 'facing', 'orientation'], answer: pick('Turn both posts so the row of three small holes is on the same side of the frame. That side faces out when the frame goes on.', 'Turn both posts so the small holes are on the same side of the frame. That side faces out when the frame goes on.') },
         { keywords: ['loose', 'falls out', 'glue', 'stay'], answer: 'The rods only push in; there is no glue. The screws in the later steps hold the frame together.' },
         { keywords: ['tight', 'stuck', 'hard', 'hammer'], answer: 'Push and twist the rod by hand. If it is stiff, press the post down onto it against the floor. Do not hammer the wood directly.' },
       ],
     },
     {
-      id: 'frame-b',
-      title: 'Build the other side frame',
-      instruction: pick('Build a second frame the same way.', `Build the other frame the same way, from the pieces marked ${symbolsOf('l')}.`),
-      durationSec: 5,
+      id: 'frame-a-post',
+      title: 'Add the second post',
+      instruction: 'Push a second post (A) onto the other ends of the rods.',
+      durationSec: 4,
       camera: FRONT_RIGHT,
-      moves: stepB.moves,
-      active: frameIds(B),
-      arrows: stepB.arrows,
-      tray: [{ part: 'post', count: 2 }, { part: 'siderod', count: 2 }],
-      checklist: [pick('You have two matching side frames', 'Each rod end is in the post with the same symbol')],
+      moves: stepA2.moves,
+      active: frameIds(A),
+      arrows: stepA2.arrows,
+      tray: [{ part: 'post', count: 1 }],
+      warning: pick('Keep the row of three small holes on the same side of both posts.', 'Each rod end goes into the post with the same symbol.'),
+      checklist: pick(['The three small holes are on the same side of both posts'], ['Each rod end is in the post with the same symbol']),
+      faq: [
+        ...(MINI ? [MARK_FAQ] : []),
+        { keywords: ['which way', 'which side', 'face', 'facing', 'orientation'], answer: pick('Turn the post so its row of three small holes is on the same side as the first post’s. That side faces out when the frame goes on.', 'Turn the post so its small hole is on the same side as the first post’s. That side faces out when the frame goes on.') },
+        { keywords: ['tight', 'stuck', 'hard', 'hammer'], answer: 'Press it on with both hands, a little at each end. Do not hammer the wood directly.' },
+      ],
+    },
+    {
+      id: 'frame-b',
+      title: 'Rods into a post, again',
+      instruction: 'Start the second frame: push the last two rods (B) into a post (A).',
+      durationSec: 4,
+      camera: FRONT_RIGHT,
+      moves: stepB1.moves,
+      active: [B.fixed.id, ...B.rods.map((r) => r.id)],
+      arrows: stepB1.arrows,
+      tray: [{ part: 'post', count: 1 }, { part: 'siderod', count: 2 }],
+      checklist: ['Both rods are pushed fully into the post'],
       faq: [
         ...(MINI ? [MARK_FAQ] : []),
         { keywords: ['same', 'different', 'left', 'right', 'which frame'], answer: pick('The two side frames are identical. It does not matter which one goes on first.', `They look the same, but the symbols differ: one frame is ${symbolsOf('r')}, the other ${symbolsOf('l')}.`) },
-        { keywords: ['which way', 'which side', 'face', 'facing', 'up', 'down'], answer: pick('It is the same frame as the first: the row of three small holes on the same side of both posts. You can build it either way up and turn it over later.', 'It is the same frame as the first: the small holes on the same side of both posts. You can build it either way up and turn it over later.') },
         { keywords: ['which hole', 'hole', 'holes', 'where'], answer: 'The rods go into the two big holes on the side of the post, one near each end.' },
       ],
     },
     {
+      id: 'frame-b-post',
+      title: 'Finish the second frame',
+      instruction: 'Push the last post (A) onto the rods.',
+      durationSec: 4,
+      camera: FRONT_RIGHT,
+      moves: stepB2.moves,
+      active: frameIds(B),
+      arrows: stepB2.arrows,
+      tray: [{ part: 'post', count: 1 }],
+      checklist: [pick('You have two matching side frames', 'Each rod end is in the post with the same symbol')],
+      faq: [
+        ...(MINI ? [MARK_FAQ] : []),
+        { keywords: ['which way', 'which side', 'face', 'facing', 'up', 'down'], answer: pick('Same as the first frame: the row of three small holes on the same side of both posts.', 'Same as the first frame: the small holes on the same side of both posts.') },
+      ],
+    },
+    ...shelves.map((pieces, i) => {
+      const middle = !MINI && i === 1
+      const first = i === 0
+      const last = i === LEVELS.length - 1
+      return {
+        id: `shelf-${i + 1}`,
+        title: MINI ? 'Stand the shelf on edge' : first ? 'Stand a shelf on edge' : middle ? 'Add the middle shelf' : 'Add the last shelf',
+        instruction: MINI
+          ? 'Stand the shelf (C) on its edge, rods upright.'
+          : first
+            ? 'Stand one plain shelf (C) on its edge, rods upright.'
+            : middle
+              ? 'Stand the shelf with wooden pegs (C) next to it.'
+              : 'Stand the last shelf (C) next to the middle one.',
+        durationSec: 4,
+        camera: { position: [1100, 750, 900], target: [0, 100, 0] },
+        moves: pieces.map((p) => moveTo(p, BACK, 0, 0.85)),
+        active: pieces.map((p) => p.id),
+        tray: [{ part: 'shelf', count: 1 }],
+        ...(middle ? { warning: 'The shelf with wooden pegs goes in the middle.' } : {}),
+        checklist: middle ? ['The pegged shelf is in the middle'] : [],
+        faq: [
+          ...(MINI ? [] : [{ keywords: ['which shelf', 'middle', 'peg', 'pegs', 'order'], answer: 'One shelf has a wooden peg sticking out of each end of its rails. That one goes in the middle. The other two are the same and go on the outside.' }]),
+          { keywords: ['fall', 'falls', 'tip', 'hold', 'stand'], answer: 'A shelf will not stand on edge by itself for long. Lean the shelves together or hold them; the frame and the first screws fix them.' },
+          ...(last && !MINI ? [{ keywords: ['gap', 'space', 'how far', 'apart'], answer: 'Leave about a hand’s width between the shelves. The frame in the next step sets the exact spacing.' }] : []),
+        ],
+      }
+    }),
+    {
       id: 'shelves-on-edge',
-      title: pick('Stand the shelves, add a frame', 'Stand the shelf, add a frame'),
-      instruction: pick('Stand the three shelves (C) on edge. Stand a frame against their ends, small holes facing out.', `Stand the shelf (C) on edge. Stand the ${symbolsOf('r')} frame against the shelf end marked ${symbolsOf('r')}, small holes facing out.`),
+      title: 'Stand the frame against them',
+      instruction: pick('Stand the first frame up and push it against the shelf ends, small holes facing out.', `Stand the ${symbolsOf('r')} frame up and push it against the shelf end marked ${symbolsOf('r')}, small holes facing out.`),
       durationSec: 5.5,
       camera: { position: [1100, 750, 900], target: [0, 100, 0] },
       moves: [
@@ -299,14 +365,12 @@ const data = {
       active: [...shelfIds, ...frameIds(A)],
       arrows: [{ from: [0, D + 110, W / 2 + GAP + 20], to: [0, D + 110, W / 2 + 10] }],
       arrowsAt: 0.6, // "push it on": shown once the frame is standing
-      tray: [{ part: 'shelf', count: LEVELS.length }],
-      ...(MINI ? {} : { warning: 'The shelf with wooden pegs goes in the middle.' }),
-      checklist: pick(['The pegged shelf is in the middle', 'Its pegs are in the frame’s middle holes'], ['Each post’s symbol matches the rail end it touches', 'The small holes face out']),
+      tray: [],
+      ...(MINI ? {} : { warning: 'The middle shelf’s pegs go into the frame’s middle holes.' }),
+      checklist: pick(['Its pegs are in the frame’s middle holes', 'The small holes face out'], ['Each post’s symbol matches the rail end it touches', 'The small holes face out']),
       faq: [
         ...(MINI ? [MARK_FAQ] : []),
-        ...(MINI ? [] : [{ keywords: ['which shelf', 'middle', 'peg', 'pegs', 'order'], answer: 'One shelf has a wooden peg sticking out of each end of its rails. That one goes in the middle. The other two are the same and go on the outside.' }]),
         { keywords: ['which way', 'which side', 'face', 'facing', 'hole', 'holes'], answer: pick('The three holes on each post face out, away from the shelves, so you can put the screws in from outside.', 'The small hole on each post faces out, away from the shelf, so you can put the screw in from outside.') },
-        { keywords: ['fall', 'falls', 'tip', 'hold', 'stand'], answer: pick('The shelves will not stand by themselves for long. Lean them together or hold them until the frame is against them; the first screws fix it.', 'The shelf will not stand on edge by itself for long. Hold it until the frame is against it; the first screws fix it.') },
         { keywords: ['line up', 'align', 'not fit', 'does not fit', 'gap'], answer: pick('Each rail end meets one hole in a post. Move the outer shelves until their rail ends are behind the top and bottom holes.', 'Each rail end meets the hole in one post. Slide the shelf until both rail ends are behind the holes.') },
       ],
     },

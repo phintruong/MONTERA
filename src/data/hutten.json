@@ -282,7 +282,7 @@
           -90
         ]
       },
-      "enterStep": 0
+      "enterStep": 1
     },
     {
       "id": "post-lf",
@@ -356,7 +356,7 @@
           -90
         ]
       },
-      "enterStep": 1
+      "enterStep": 2
     },
     {
       "id": "siderod-l1",
@@ -374,7 +374,7 @@
           0
         ]
       },
-      "enterStep": 1
+      "enterStep": 2
     },
     {
       "id": "siderod-l2",
@@ -392,7 +392,7 @@
           0
         ]
       },
-      "enterStep": 1
+      "enterStep": 2
     },
     {
       "id": "post-lb",
@@ -466,7 +466,7 @@
           -90
         ]
       },
-      "enterStep": 1
+      "enterStep": 3
     },
     {
       "id": "shelf1-back",
@@ -494,7 +494,7 @@
       "initial": {
         "pos": [
           -125,
-          8,
+          268,
           0
         ],
         "rot": [
@@ -503,7 +503,7 @@
           -90
         ]
       },
-      "enterStep": 2
+      "enterStep": 4
     },
     {
       "id": "shelf1-front",
@@ -532,7 +532,7 @@
       "initial": {
         "pos": [
           -125,
-          292,
+          552,
           0
         ],
         "rot": [
@@ -541,7 +541,7 @@
           -90
         ]
       },
-      "enterStep": 2
+      "enterStep": 4
     },
     {
       "id": "shelf1-rod1",
@@ -549,7 +549,7 @@
       "initial": {
         "pos": [
           -125,
-          150,
+          410,
           -118
         ],
         "rot": [
@@ -558,7 +558,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 4
     },
     {
       "id": "shelf1-rod2",
@@ -566,7 +566,7 @@
       "initial": {
         "pos": [
           -125,
-          150,
+          410,
           -40
         ],
         "rot": [
@@ -575,7 +575,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 4
     },
     {
       "id": "shelf1-rod3",
@@ -583,7 +583,7 @@
       "initial": {
         "pos": [
           -125,
-          150,
+          410,
           40
         ],
         "rot": [
@@ -592,7 +592,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 4
     },
     {
       "id": "shelf1-rod4",
@@ -600,7 +600,7 @@
       "initial": {
         "pos": [
           -125,
-          150,
+          410,
           118
         ],
         "rot": [
@@ -609,7 +609,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 4
     },
     {
       "id": "shelf2-back",
@@ -637,7 +637,7 @@
       "initial": {
         "pos": [
           -10,
-          8,
+          268,
           0
         ],
         "rot": [
@@ -646,7 +646,7 @@
           -90
         ]
       },
-      "enterStep": 2
+      "enterStep": 5
     },
     {
       "id": "shelf2-front",
@@ -675,7 +675,7 @@
       "initial": {
         "pos": [
           -10,
-          292,
+          552,
           0
         ],
         "rot": [
@@ -684,7 +684,7 @@
           -90
         ]
       },
-      "enterStep": 2
+      "enterStep": 5
     },
     {
       "id": "shelf2-rod1",
@@ -692,7 +692,7 @@
       "initial": {
         "pos": [
           -10,
-          150,
+          410,
           -118
         ],
         "rot": [
@@ -701,7 +701,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 5
     },
     {
       "id": "shelf2-rod2",
@@ -709,7 +709,7 @@
       "initial": {
         "pos": [
           -10,
-          150,
+          410,
           -40
         ],
         "rot": [
@@ -718,7 +718,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 5
     },
     {
       "id": "shelf2-rod3",
@@ -726,7 +726,7 @@
       "initial": {
         "pos": [
           -10,
-          150,
+          410,
           40
         ],
         "rot": [
@@ -735,7 +735,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 5
     },
     {
       "id": "shelf2-rod4",
@@ -743,7 +743,7 @@
       "initial": {
         "pos": [
           -10,
-          150,
+          410,
           118
         ],
         "rot": [
@@ -752,7 +752,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 5
     },
     {
       "id": "shelf3-back",
@@ -780,7 +780,7 @@
       "initial": {
         "pos": [
           105,
-          8,
+          268,
           0
         ],
         "rot": [
@@ -789,7 +789,7 @@
           -90
         ]
       },
-      "enterStep": 2
+      "enterStep": 6
     },
     {
       "id": "shelf3-front",
@@ -818,7 +818,7 @@
       "initial": {
         "pos": [
           105,
-          292,
+          552,
           0
         ],
         "rot": [
@@ -827,7 +827,7 @@
           -90
         ]
       },
-      "enterStep": 2
+      "enterStep": 6
     },
     {
       "id": "shelf3-rod1",
@@ -835,7 +835,7 @@
       "initial": {
         "pos": [
           105,
-          150,
+          410,
           -118
         ],
         "rot": [
@@ -844,7 +844,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 6
     },
     {
       "id": "shelf3-rod2",
@@ -852,7 +852,7 @@
       "initial": {
         "pos": [
           105,
-          150,
+          410,
           -40
         ],
         "rot": [
@@ -861,7 +861,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 6
     },
     {
       "id": "shelf3-rod3",
@@ -869,7 +869,7 @@
       "initial": {
         "pos": [
           105,
-          150,
+          410,
           40
         ],
         "rot": [
@@ -878,7 +878,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 6
     },
     {
       "id": "shelf3-rod4",
@@ -886,7 +886,7 @@
       "initial": {
         "pos": [
           105,
-          150,
+          410,
           118
         ],
         "rot": [
@@ -895,7 +895,7 @@
           0
         ]
       },
-      "enterStep": 2
+      "enterStep": 6
     },
     {
       "id": "screw-r1",
@@ -913,7 +913,7 @@
           0
         ]
       },
-      "enterStep": 3
+      "enterStep": 8
     },
     {
       "id": "screw-r2",
@@ -931,7 +931,7 @@
           0
         ]
       },
-      "enterStep": 3
+      "enterStep": 8
     },
     {
       "id": "screw-r3",
@@ -949,7 +949,7 @@
           0
         ]
       },
-      "enterStep": 3
+      "enterStep": 8
     },
     {
       "id": "screw-r4",
@@ -967,7 +967,7 @@
           0
         ]
       },
-      "enterStep": 3
+      "enterStep": 8
     },
     {
       "id": "screw-l1",
@@ -985,7 +985,7 @@
           0
         ]
       },
-      "enterStep": 6
+      "enterStep": 11
     },
     {
       "id": "screw-l2",
@@ -1003,7 +1003,7 @@
           0
         ]
       },
-      "enterStep": 6
+      "enterStep": 11
     },
     {
       "id": "screw-l3",
@@ -1021,7 +1021,7 @@
           0
         ]
       },
-      "enterStep": 6
+      "enterStep": 11
     },
     {
       "id": "screw-l4",
@@ -1039,7 +1039,7 @@
           0
         ]
       },
-      "enterStep": 6
+      "enterStep": 11
     },
     {
       "id": "dowel1",
@@ -1057,7 +1057,7 @@
           0
         ]
       },
-      "enterStep": 8
+      "enterStep": 13
     },
     {
       "id": "dowel2",
@@ -1075,7 +1075,7 @@
           0
         ]
       },
-      "enterStep": 8
+      "enterStep": 13
     },
     {
       "id": "dowel3",
@@ -1093,7 +1093,7 @@
           0
         ]
       },
-      "enterStep": 8
+      "enterStep": 13
     },
     {
       "id": "dowel4",
@@ -1111,15 +1111,15 @@
           0
         ]
       },
-      "enterStep": 8
+      "enterStep": 13
     }
   ],
   "steps": [
     {
       "id": "frame-a",
-      "title": "Build a side frame",
-      "instruction": "Push two rods (B) into one post (A). Push a second post onto the rods.",
-      "durationSec": 5,
+      "title": "Rods into a post",
+      "instruction": "Push two rods (B) into the big holes of one post (A).",
+      "durationSec": 4,
       "camera": {
         "position": [
           900,
@@ -1148,7 +1148,7 @@
             ]
           },
           "start": 0,
-          "end": 0.45
+          "end": 0.8
         },
         {
           "instance": "siderod-r2",
@@ -1165,8 +1165,99 @@
             ]
           },
           "start": 0,
-          "end": 0.45
+          "end": 0.8
+        }
+      ],
+      "active": [
+        "post-rb",
+        "siderod-r1",
+        "siderod-r2"
+      ],
+      "arrows": [
+        {
+          "from": [
+            0,
+            90,
+            565
+          ],
+          "to": [
+            0,
+            90,
+            485
+          ]
+        }
+      ],
+      "tray": [
+        {
+          "part": "post",
+          "count": 1
         },
+        {
+          "part": "siderod",
+          "count": 2
+        }
+      ],
+      "warning": "The row of three small holes stays free: the rods go in the two big holes.",
+      "checklist": [
+        "Both rods are pushed fully into the post"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "which rod",
+            "rod",
+            "rods",
+            "how many"
+          ],
+          "answer": "Use the two loose rods from the box. The other rods are already fixed in the three shelves."
+        },
+        {
+          "keywords": [
+            "which hole",
+            "hole",
+            "holes",
+            "where"
+          ],
+          "answer": "The rods go into the two big holes on the side of the post, one near each end. The row of three small holes is for the screws and stays free."
+        },
+        {
+          "keywords": [
+            "loose",
+            "falls out",
+            "glue",
+            "stay"
+          ],
+          "answer": "The rods only push in; there is no glue. The screws in the later steps hold the frame together."
+        },
+        {
+          "keywords": [
+            "tight",
+            "stuck",
+            "hard",
+            "hammer"
+          ],
+          "answer": "Push and twist the rod by hand. If it is stiff, press the post down onto it against the floor. Do not hammer the wood directly."
+        }
+      ]
+    },
+    {
+      "id": "frame-a-post",
+      "title": "Add the second post",
+      "instruction": "Push a second post (A) onto the other ends of the rods.",
+      "durationSec": 4,
+      "camera": {
+        "position": [
+          900,
+          800,
+          1100
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
         {
           "instance": "post-rf",
           "to": {
@@ -1181,8 +1272,8 @@
               -90
             ]
           },
-          "start": 0.5,
-          "end": 1
+          "start": 0,
+          "end": 0.85
         }
       ],
       "active": [
@@ -1208,37 +1299,14 @@
       "tray": [
         {
           "part": "post",
-          "count": 2
-        },
-        {
-          "part": "siderod",
-          "count": 2
+          "count": 1
         }
       ],
       "warning": "Keep the row of three small holes on the same side of both posts.",
       "checklist": [
-        "Rods are pushed fully into both posts",
-        "The three small holes are on the same side"
+        "The three small holes are on the same side of both posts"
       ],
       "faq": [
-        {
-          "keywords": [
-            "which rod",
-            "rod",
-            "rods",
-            "how many"
-          ],
-          "answer": "Use the two loose rods from the box. The other rods are already fixed in the three shelves."
-        },
-        {
-          "keywords": [
-            "which hole",
-            "hole",
-            "holes",
-            "where"
-          ],
-          "answer": "The rods go into the two big holes on the side of the post, one near each end. The row of three small holes is for the screws and stays free."
-        },
         {
           "keywords": [
             "which way",
@@ -1247,16 +1315,7 @@
             "facing",
             "orientation"
           ],
-          "answer": "Turn both posts so the row of three small holes is on the same side of the frame. That side faces out when the frame goes on."
-        },
-        {
-          "keywords": [
-            "loose",
-            "falls out",
-            "glue",
-            "stay"
-          ],
-          "answer": "The rods only push in; there is no glue. The screws in the later steps hold the frame together."
+          "answer": "Turn the post so its row of three small holes is on the same side as the first post’s. That side faces out when the frame goes on."
         },
         {
           "keywords": [
@@ -1265,15 +1324,15 @@
             "hard",
             "hammer"
           ],
-          "answer": "Push and twist the rod by hand. If it is stiff, press the post down onto it against the floor. Do not hammer the wood directly."
+          "answer": "Press it on with both hands, a little at each end. Do not hammer the wood directly."
         }
       ]
     },
     {
       "id": "frame-b",
-      "title": "Build the other side frame",
-      "instruction": "Build a second frame the same way.",
-      "durationSec": 5,
+      "title": "Rods into a post, again",
+      "instruction": "Start the second frame: push the last two rods (B) into a post (A).",
+      "durationSec": 4,
       "camera": {
         "position": [
           900,
@@ -1302,7 +1361,7 @@
             ]
           },
           "start": 0,
-          "end": 0.45
+          "end": 0.8
         },
         {
           "instance": "siderod-l2",
@@ -1319,8 +1378,81 @@
             ]
           },
           "start": 0,
-          "end": 0.45
+          "end": 0.8
+        }
+      ],
+      "active": [
+        "post-lf",
+        "siderod-l1",
+        "siderod-l2"
+      ],
+      "arrows": [
+        {
+          "from": [
+            0,
+            90,
+            -630
+          ],
+          "to": [
+            0,
+            90,
+            -550
+          ]
+        }
+      ],
+      "tray": [
+        {
+          "part": "post",
+          "count": 1
         },
+        {
+          "part": "siderod",
+          "count": 2
+        }
+      ],
+      "checklist": [
+        "Both rods are pushed fully into the post"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "same",
+            "different",
+            "left",
+            "right",
+            "which frame"
+          ],
+          "answer": "The two side frames are identical. It does not matter which one goes on first."
+        },
+        {
+          "keywords": [
+            "which hole",
+            "hole",
+            "holes",
+            "where"
+          ],
+          "answer": "The rods go into the two big holes on the side of the post, one near each end."
+        }
+      ]
+    },
+    {
+      "id": "frame-b-post",
+      "title": "Finish the second frame",
+      "instruction": "Push the last post (A) onto the rods.",
+      "durationSec": 4,
+      "camera": {
+        "position": [
+          900,
+          800,
+          1100
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
         {
           "instance": "post-lb",
           "to": {
@@ -1335,8 +1467,8 @@
               -90
             ]
           },
-          "start": 0.5,
-          "end": 1
+          "start": 0,
+          "end": 0.85
         }
       ],
       "active": [
@@ -1362,27 +1494,13 @@
       "tray": [
         {
           "part": "post",
-          "count": 2
-        },
-        {
-          "part": "siderod",
-          "count": 2
+          "count": 1
         }
       ],
       "checklist": [
         "You have two matching side frames"
       ],
       "faq": [
-        {
-          "keywords": [
-            "same",
-            "different",
-            "left",
-            "right",
-            "which frame"
-          ],
-          "answer": "The two side frames are identical. It does not matter which one goes on first."
-        },
         {
           "keywords": [
             "which way",
@@ -1392,23 +1510,503 @@
             "up",
             "down"
           ],
-          "answer": "It is the same frame as the first: the row of three small holes on the same side of both posts. You can build it either way up and turn it over later."
+          "answer": "Same as the first frame: the row of three small holes on the same side of both posts."
+        }
+      ]
+    },
+    {
+      "id": "shelf-1",
+      "title": "Stand a shelf on edge",
+      "instruction": "Stand one plain shelf (C) on its edge, rods upright.",
+      "durationSec": 4,
+      "camera": {
+        "position": [
+          1100,
+          750,
+          900
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "instance": "shelf1-back",
+          "to": {
+            "pos": [
+              -125,
+              8,
+              0
+            ],
+            "rot": [
+              -90,
+              0,
+              -90
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf1-front",
+          "to": {
+            "pos": [
+              -125,
+              292,
+              0
+            ],
+            "rot": [
+              -90,
+              0,
+              -90
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf1-rod1",
+          "to": {
+            "pos": [
+              -125,
+              150,
+              -118
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf1-rod2",
+          "to": {
+            "pos": [
+              -125,
+              150,
+              -40
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf1-rod3",
+          "to": {
+            "pos": [
+              -125,
+              150,
+              40
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf1-rod4",
+          "to": {
+            "pos": [
+              -125,
+              150,
+              118
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        }
+      ],
+      "active": [
+        "shelf1-back",
+        "shelf1-front",
+        "shelf1-rod1",
+        "shelf1-rod2",
+        "shelf1-rod3",
+        "shelf1-rod4"
+      ],
+      "tray": [
+        {
+          "part": "shelf",
+          "count": 1
+        }
+      ],
+      "checklist": [],
+      "faq": [
+        {
+          "keywords": [
+            "which shelf",
+            "middle",
+            "peg",
+            "pegs",
+            "order"
+          ],
+          "answer": "One shelf has a wooden peg sticking out of each end of its rails. That one goes in the middle. The other two are the same and go on the outside."
         },
         {
           "keywords": [
-            "which hole",
-            "hole",
-            "holes",
-            "where"
+            "fall",
+            "falls",
+            "tip",
+            "hold",
+            "stand"
           ],
-          "answer": "The rods go into the two big holes on the side of the post, one near each end."
+          "answer": "A shelf will not stand on edge by itself for long. Lean the shelves together or hold them; the frame and the first screws fix them."
+        }
+      ]
+    },
+    {
+      "id": "shelf-2",
+      "title": "Add the middle shelf",
+      "instruction": "Stand the shelf with wooden pegs (C) next to it.",
+      "durationSec": 4,
+      "camera": {
+        "position": [
+          1100,
+          750,
+          900
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "instance": "shelf2-back",
+          "to": {
+            "pos": [
+              -10,
+              8,
+              0
+            ],
+            "rot": [
+              -90,
+              0,
+              -90
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf2-front",
+          "to": {
+            "pos": [
+              -10,
+              292,
+              0
+            ],
+            "rot": [
+              -90,
+              0,
+              -90
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf2-rod1",
+          "to": {
+            "pos": [
+              -10,
+              150,
+              -118
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf2-rod2",
+          "to": {
+            "pos": [
+              -10,
+              150,
+              -40
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf2-rod3",
+          "to": {
+            "pos": [
+              -10,
+              150,
+              40
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf2-rod4",
+          "to": {
+            "pos": [
+              -10,
+              150,
+              118
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        }
+      ],
+      "active": [
+        "shelf2-back",
+        "shelf2-front",
+        "shelf2-rod1",
+        "shelf2-rod2",
+        "shelf2-rod3",
+        "shelf2-rod4"
+      ],
+      "tray": [
+        {
+          "part": "shelf",
+          "count": 1
+        }
+      ],
+      "warning": "The shelf with wooden pegs goes in the middle.",
+      "checklist": [
+        "The pegged shelf is in the middle"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "which shelf",
+            "middle",
+            "peg",
+            "pegs",
+            "order"
+          ],
+          "answer": "One shelf has a wooden peg sticking out of each end of its rails. That one goes in the middle. The other two are the same and go on the outside."
+        },
+        {
+          "keywords": [
+            "fall",
+            "falls",
+            "tip",
+            "hold",
+            "stand"
+          ],
+          "answer": "A shelf will not stand on edge by itself for long. Lean the shelves together or hold them; the frame and the first screws fix them."
+        }
+      ]
+    },
+    {
+      "id": "shelf-3",
+      "title": "Add the last shelf",
+      "instruction": "Stand the last shelf (C) next to the middle one.",
+      "durationSec": 4,
+      "camera": {
+        "position": [
+          1100,
+          750,
+          900
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "instance": "shelf3-back",
+          "to": {
+            "pos": [
+              105,
+              8,
+              0
+            ],
+            "rot": [
+              -90,
+              0,
+              -90
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf3-front",
+          "to": {
+            "pos": [
+              105,
+              292,
+              0
+            ],
+            "rot": [
+              -90,
+              0,
+              -90
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf3-rod1",
+          "to": {
+            "pos": [
+              105,
+              150,
+              -118
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf3-rod2",
+          "to": {
+            "pos": [
+              105,
+              150,
+              -40
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf3-rod3",
+          "to": {
+            "pos": [
+              105,
+              150,
+              40
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        },
+        {
+          "instance": "shelf3-rod4",
+          "to": {
+            "pos": [
+              105,
+              150,
+              118
+            ],
+            "rot": [
+              0,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.85
+        }
+      ],
+      "active": [
+        "shelf3-back",
+        "shelf3-front",
+        "shelf3-rod1",
+        "shelf3-rod2",
+        "shelf3-rod3",
+        "shelf3-rod4"
+      ],
+      "tray": [
+        {
+          "part": "shelf",
+          "count": 1
+        }
+      ],
+      "checklist": [],
+      "faq": [
+        {
+          "keywords": [
+            "which shelf",
+            "middle",
+            "peg",
+            "pegs",
+            "order"
+          ],
+          "answer": "One shelf has a wooden peg sticking out of each end of its rails. That one goes in the middle. The other two are the same and go on the outside."
+        },
+        {
+          "keywords": [
+            "fall",
+            "falls",
+            "tip",
+            "hold",
+            "stand"
+          ],
+          "answer": "A shelf will not stand on edge by itself for long. Lean the shelves together or hold them; the frame and the first screws fix them."
+        },
+        {
+          "keywords": [
+            "gap",
+            "space",
+            "how far",
+            "apart"
+          ],
+          "answer": "Leave about a hand’s width between the shelves. The frame in the next step sets the exact spacing."
         }
       ]
     },
     {
       "id": "shelves-on-edge",
-      "title": "Stand the shelves, add a frame",
-      "instruction": "Stand the three shelves (C) on edge. Stand a frame against their ends, small holes facing out.",
+      "title": "Stand the frame against them",
+      "instruction": "Stand the first frame up and push it against the shelf ends, small holes facing out.",
       "durationSec": 5.5,
       "camera": {
         "position": [
@@ -1500,28 +2098,13 @@
         }
       ],
       "arrowsAt": 0.6,
-      "tray": [
-        {
-          "part": "shelf",
-          "count": 3
-        }
-      ],
-      "warning": "The shelf with wooden pegs goes in the middle.",
+      "tray": [],
+      "warning": "The middle shelf’s pegs go into the frame’s middle holes.",
       "checklist": [
-        "The pegged shelf is in the middle",
-        "Its pegs are in the frame’s middle holes"
+        "Its pegs are in the frame’s middle holes",
+        "The small holes face out"
       ],
       "faq": [
-        {
-          "keywords": [
-            "which shelf",
-            "middle",
-            "peg",
-            "pegs",
-            "order"
-          ],
-          "answer": "One shelf has a wooden peg sticking out of each end of its rails. That one goes in the middle. The other two are the same and go on the outside."
-        },
         {
           "keywords": [
             "which way",
@@ -1532,16 +2115,6 @@
             "holes"
           ],
           "answer": "The three holes on each post face out, away from the shelves, so you can put the screws in from outside."
-        },
-        {
-          "keywords": [
-            "fall",
-            "falls",
-            "tip",
-            "hold",
-            "stand"
-          ],
-          "answer": "The shelves will not stand by themselves for long. Lean them together or hold them until the frame is against them; the first screws fix it."
         },
         {
           "keywords": [

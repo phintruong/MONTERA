@@ -87,7 +87,8 @@ describe('hutten', () => {
   })
 
   it('answers which shelf goes in the middle', () => {
-    const st = a.steps.find((s) => s.id === 'shelves-on-edge')!
+    // The middle shelf now has its own step.
+    const st = a.steps.find((s) => s.id === 'shelf-2')!
     expect(answerFromFaq(st, 'which shelf goes in the middle')).toMatch(/peg/)
   })
 })

@@ -35,7 +35,8 @@ describe('undo', () => {
     const screws = a.steps.findIndex((s) => s.id === 'screws-a')
     expect(undoText(a, screws)).toBe('Remove: 4 screws (D).')
     expect(undoCaution(a, screws)).toMatch(/slowly/)
-    expect(undoText(a, 0)).toMatch(/^Take off: post \(A\) ×2, loose rod \(B\) ×2\./)
+    expect(undoText(a, 0)).toBe('Take off: post (A), loose rod (B) ×2.')
+    expect(undoText(a, 1)).toBe('Take off: post (A).')
   })
 
   it('falls back to reversing the step when nothing new came in', () => {
