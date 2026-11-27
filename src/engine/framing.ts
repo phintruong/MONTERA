@@ -23,7 +23,7 @@ export function stepPoints(a: Assembly, step: number): Vector3[] {
 
 function collect(a: Assembly, s: number): Vector3[] {
   const st = a.steps[s]
-  const ids = new Set([...st.active, ...st.moves.flatMap((m) => (m.kind === 'rigid' ? m.group : [m.instance]))])
+  const ids = new Set([...st.active, ...st.context, ...st.moves.flatMap((m) => (m.kind === 'rigid' ? m.group : [m.instance]))])
   const pts: Vector3[] = []
   for (let k = 0; k <= SAMPLES; k++) {
     const frame = frameAt(a, s, k / SAMPLES)

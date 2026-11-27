@@ -293,11 +293,12 @@ const data = {
     {
       id: 'frame-b',
       title: 'Rods into a post, again',
-      instruction: 'Start the second frame: push the last two rods (B) into a post (A).',
+      instruction: 'The first frame is done. Start the second one: push the last two rods (B) into a new post (A).',
       durationSec: 4,
       camera: FRONT_RIGHT,
       moves: stepB1.moves,
       active: [B.fixed.id, ...B.rods.map((r) => r.id)],
+      context: frameIds(A), // the finished first frame stays in view, so this is clearly the second one
       arrows: stepB1.arrows,
       tray: [{ part: 'post', count: 1 }, { part: 'siderod', count: 2 }],
       warning: pick('The row of three small holes stays free: the rods go in the two big holes.', 'Match the symbols: each rod end goes into the post with the same symbol.'),
@@ -316,6 +317,7 @@ const data = {
       camera: FRONT_RIGHT,
       moves: stepB2.moves,
       active: frameIds(B),
+      context: frameIds(A), // the finished first frame stays in view, so this is clearly the second one
       arrows: stepB2.arrows,
       tray: [{ part: 'post', count: 1 }],
       warning: pick('Keep the row of three small holes on the same side of both posts.', 'Each rod end goes into the post with the same symbol.'),

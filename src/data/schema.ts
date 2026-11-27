@@ -104,6 +104,8 @@ const Step = z.object({
   camera: z.object({ position: Vec3, target: Vec3 }),
   moves: z.array(Move),
   active: z.array(z.string()).default([]),
+  // Built parts kept in shot for context (not highlighted), e.g. the finished first frame while the second is built.
+  context: z.array(z.string()).default([]),
   showFinishedFace: z.boolean().default(false),
   arrows: z.array(z.object({ from: Vec3, to: Vec3 })).default([]),
   // When in the step (0..1) the arrows appear: after the parts they point at have moved into place.

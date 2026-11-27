@@ -1,6 +1,6 @@
 {
   "voice": "EXAVITQu4vr4xnSDxMaL",
-  "model": "eleven_multilingual_v2",
+  "model": "eleven_flash_v2_5",
   "clips": {
     "337c47557e25bc9654e542c937181d5cbaca2748": {
       "file": "337c47557e25bc9654e542c937181d5cbaca2748.mp3",
@@ -49,6 +49,10 @@
     "cd92dd624d65697f975f34ff719d7ddabc23d997": {
       "file": "cd92dd624d65697f975f34ff719d7ddabc23d997.mp3",
       "text": "Stand one plain shelf (C) on its edge, rods upright."
+    },
+    "d34b3adffcb4ffe98b8c05a1b8667a9416e2c8fc": {
+      "file": "d34b3adffcb4ffe98b8c05a1b8667a9416e2c8fc.mp3",
+      "text": "The first frame is done. Start the second one: push the last two rods (B) into a new post (A). The row of three small holes stays free: the rods go in the two big holes."
     },
     "e4c69577142d6e39642af8b451124f21641c5254": {
       "file": "e4c69577142d6e39642af8b451124f21641c5254.mp3",

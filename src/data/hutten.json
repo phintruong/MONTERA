@@ -1331,7 +1331,7 @@
     {
       "id": "frame-b",
       "title": "Rods into a post, again",
-      "instruction": "Start the second frame: push the last two rods (B) into a post (A).",
+      "instruction": "The first frame is done. Start the second one: push the last two rods (B) into a new post (A).",
       "durationSec": 4,
       "camera": {
         "position": [
@@ -1385,6 +1385,12 @@
         "post-lf",
         "siderod-l1",
         "siderod-l2"
+      ],
+      "context": [
+        "post-rb",
+        "post-rf",
+        "siderod-r1",
+        "siderod-r2"
       ],
       "arrows": [
         {
@@ -1477,6 +1483,12 @@
         "post-lb",
         "siderod-l1",
         "siderod-l2"
+      ],
+      "context": [
+        "post-rb",
+        "post-rf",
+        "siderod-r1",
+        "siderod-r2"
       ],
       "arrows": [
         {

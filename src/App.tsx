@@ -29,6 +29,7 @@ function App() {
   const [calibrating, setCalibrating] = useState(false)
   const [showLoadFailed, setShowLoadFailed] = useState(true)
   const [sheetOpen, setSheetOpen] = useState(true)
+  const [micHelp, setMicHelp] = useState<string | null>(null)
   const openSheet = useCallback(() => setSheetOpen(true), [])
   const { runAsk, pending, answer, voice, speechOn, toggleSpeech, toggleMic, micOn } = useGuide(openSheet)
   const swipe = useSwipeSteps()
@@ -78,16 +79,24 @@ function App() {
                 {speechOn ? 'Sound on' : 'Sound off'}
               </span>
             </button>
-            {voice.supported && (
+            {/* Always shown, so people can find voice; where the browser can't do it, a tap says why. */}
+            {(
               <button
-                className={`${toggle} relative ${micOn ? 'border-ink bg-ink text-white' : 'border-hairline bg-canvas hover:bg-hover'}`}
-                onClick={toggleMic}
+                className={`${toggle} relative ${micOn && voice.supported ? 'border-ink bg-ink text-white' : 'border-hairline bg-canvas hover:bg-hover'}`}
+                onClick={() => {
+                  if (!voice.supported) {
+                    setMicHelp('This browser can’t hear you. Open the guide in Chrome, Edge or Safari, or on your phone.')
+                    return
+                  }
+                  setMicHelp(null)
+                  toggleMic()
+                }}
                 aria-pressed={micOn}
                 aria-label={voice.blocked ? 'Microphone blocked: tap to try again' : micOn ? 'Voice control: on' : 'Voice control: off'}
               >
                 {micOn ? <IconMic /> : <IconMicOff />}
                 <span className="hidden roomy:inline" aria-hidden>
-                  {voice.blocked ? 'Mic blocked' : micOn ? (voice.listening ? 'Listening' : 'Mic on') : 'Mic off'}
+                  {!voice.supported ? 'Mic' : voice.blocked ? 'Mic blocked' : micOn ? (voice.listening ? 'Listening' : 'Mic on') : 'Mic off'}
                 </span>
                 {/* Yellow dot: hearing right now (it goes out while the app talks). */}
                 {micOn && voice.listening && (
@@ -108,6 +117,14 @@ function App() {
             </button>
           </div>
         </header>
+        {micHelp && (
+          <div className="relative z-20 mx-3 mt-2 flex items-start gap-2 rounded-lg border border-ink bg-canvas px-3 py-2 side:absolute side:top-24 side:right-6 side:left-auto side:max-w-sm" role="status">
+            <p className="flex-1 text-sm">{micHelp}</p>
+            <button className="h-8 px-2 text-sm font-bold underline underline-offset-4" onClick={() => setMicHelp(null)}>
+              OK
+            </button>
+          </div>
+        )}
 
         {/* 3D viewport */}
         <div className="relative min-h-0 flex-1">
