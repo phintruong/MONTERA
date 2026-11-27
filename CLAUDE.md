@@ -62,6 +62,14 @@ Step controls are pinned at the panel's foot. `src/ui/mobile.ts` has swipe-to-st
 
 The app reads each step out (instruction, then warning) on entering it and on replay: an ElevenLabs clip from `src/data/voice.json` when the text has one (`src/voice/speech.ts`), else the browser's speechSynthesis. Clips are made at build time by `scripts/gen-voice.mjs`, never in the browser; changing a step's text means rerunning it (free tier: 10,000 characters a month). The first tap or click anywhere unlocks audio and starts the mic (phones also show a small "Tap to turn on voice" pill); after that the mic listens continuously (`useVoice`), pausing while the app talks. Header toggles mute speech and mic (both persisted in localStorage, logged as `speech_toggle`/`mic_toggle`).
 
+**A2 hi-fi fixes (phone layout).** The CSC318 A2 report's roadmap (findings F-01..F-08, IMP-1..6) lives in `src/ui/PhoneExtras.tsx`, with pure logic in `src/engine/undo.ts` (tested in `undo.test.ts`):
+- Parts bag from step 1, with letters, not codes. On a screw step the button reads "Check the screw" and opens it at 1:1, with Compare when the product really has a look-alike. Sizes come from the real model, never from the slides.
+- "Something's wrong" undo mode: pick the step, each step plays backwards, a full-width bar says "Step 3 undone, back to step 2", and it ends on "Back on track. Redo step 2.". Store: `undo`/`reverse`/`notice`, `beginUndo`/`undoDone`/`cancelUndo`.
+- "Hey IKEA" banner at the top of the 3D view: wake word optional (`WAKE` in `voice/commands.ts`), a chime (`voice/chime.ts`) and a waveform. "Pause reading" pauses and resumes the read-aloud (`pauseSpeech`/`resumeSpeech`).
+- Restart lives only in the settings gear, behind a two-step confirm. Big corner exits on every panel.
+
+**Expo shell.** The Expo app (github.com/notjackl3/montera-mobile) opens this phone layout in a WebView. Inside it, `store.ts` posts `montera-progress` messages through `window.ReactNativeWebView`, and `?step=N` resumes a build.
+
 **Marks and holes.** An instance can carry `marks` (marker-pen symbols: circle/triangle/square/cross) and `holes` (drilled holes), each placed on a face of the part in its own frame. The HUTTEN minis use marks so the real pieces only fit one way: each corner of the rack has a symbol, shared by its post, rod ends and rail end. Marks on a rod are wrapped round it (`MarkSymbol` in `src/scene/Scene.tsx`).
 
 **Assets.** LACK and flat-pack parts are procedural primitives (`box`/`cylinder`/`screw`). The IKEA-Manual guides carry their own triangle meshes (`shape: 'mesh'`) with precomputed outline edges. Part letters (`instance.label`) are DOM tags positioned each frame by `Parts`, not drei `<Html>`, which dropped the first of many labels under React 19.

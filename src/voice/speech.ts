@@ -60,9 +60,43 @@ const player = () => {
 }
 const synth = () => (typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null)
 
+// ---------- pause / resume the read-aloud (the "Pause reading" button) ----------
+let paused = false
+const pauseListeners = new Set<(paused: boolean) => void>()
+export const isPaused = () => paused
+export function onPaused(cb: (paused: boolean) => void) {
+  pauseListeners.add(cb)
+  return () => void pauseListeners.delete(cb)
+}
+function setPaused(on: boolean) {
+  if (on === paused) return
+  paused = on
+  for (const cb of pauseListeners) cb(on)
+}
+
+/** Pause what is being said, mid-sentence. The mic listens again while paused. */
+export function pauseSpeech() {
+  if (!talking) return
+  if (audio && !audio.paused) audio.pause()
+  else synth()?.pause()
+  setPaused(true)
+  setTalking(false)
+}
+
+/** Carry on from where it was paused. */
+export function resumeSpeech() {
+  if (!paused) return
+  setPaused(false)
+  setTalking(true)
+  if (audio && audio.src && audio.paused && !audio.ended && audio.currentTime > 0) void audio.play().catch(() => setTalking(false))
+  else if (synth()?.paused) synth()!.resume()
+  else setTalking(false)
+}
+
 /** Stop whatever is being said. */
 export function hush() {
   turns++
+  setPaused(false)
   if (audio && !audio.paused) audio.pause()
   utterance = null
   synth()?.cancel()

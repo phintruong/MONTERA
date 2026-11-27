@@ -4,17 +4,44 @@ import { ask, type Answer } from './ask/ask'
 import { useVoice } from './voice/useVoice'
 import { hush, isSpeechOn, onSpeechFail, say as speak, setSpeechOn, spokenText, unlockAudio } from './voice/speech'
 import { useStepBuzz, useWakeLock } from './ui/mobile'
-import type { Command } from './voice/commands'
+import { hasWake, type Command } from './voice/commands'
+import { chime, miss, unlockChime } from './voice/chime'
+import { undoCaution, undoText } from './engine/undo'
 
 export type ShownAnswer = Answer & { question: string; step: number }
+
+/** What the voice banner shows after the mic heard something. Listening is the resting state. */
+export type VoiceFeedback = { kind: 'wake' | 'acting' | 'failed'; text: string; at: number } | null
+
+/** Panels a voice command can open on the phone layout. */
+export type Panel = 'parts' | 'undo'
+
+const ECHO: Partial<Record<Command['type'], string>> = {
+  next: 'Next step',
+  back: 'Previous step',
+  replay: 'Showing this step again',
+  done: 'Checked',
+  explode: 'Spreading out the parts',
+  pause: 'Paused',
+  undo: 'Something’s wrong: which step?',
+  parts: 'Opening the parts bag',
+  ask: 'Looking that up',
+}
 
 /**
  * Everything the desktop and phone layouts share: asking, voice commands, reading steps aloud,
  * the sound/mic toggles, the start tap and the keyboard. `onWantDetails` fires when something
  * the step panel shows needs to be seen (an answer arrived, or Next is waiting on the checks).
  */
-export function useGuide(onWantDetails: () => void) {
+export function useGuide(onWantDetails: () => void, onPanel?: (p: Panel) => void) {
   const [pending, setPending] = useState(false)
+  const [feedback, setFeedback] = useState<VoiceFeedback>(null)
+  const feedbackTimer = useRef<number | undefined>(undefined)
+  const showFeedback = useCallback((f: NonNullable<VoiceFeedback>) => {
+    setFeedback(f)
+    window.clearTimeout(feedbackTimer.current)
+    feedbackTimer.current = window.setTimeout(() => setFeedback(null), f.kind === 'wake' ? 6000 : 2600)
+  }, [])
   const [answer, setAnswer] = useState<ShownAnswer | null>(null)
 
   const runAsk = useCallback(
@@ -34,8 +61,28 @@ export function useGuide(onWantDetails: () => void) {
   const onCommand = useCallback(
     (cmd: Command, heard: string) => {
       const st = useStore.getState()
-      st.record('voice', { heard, command: cmd.type })
+      st.record('voice', { heard, command: cmd.type, wake: hasWake(heard) })
+      if (cmd.type === 'unknown') {
+        if (hasWake(heard) && heard.trim().split(/\s+/).length <= 3) {
+          // Just "Hey IKEA": awake, waiting for the command.
+          chime()
+          showFeedback({ kind: 'wake', text: 'Listening… say “next”, “back” or “I made a mistake”', at: Date.now() })
+        } else {
+          miss()
+          showFeedback({ kind: 'failed', text: 'Didn’t catch that. Tap Next or try again.', at: Date.now() })
+        }
+      } else {
+        chime()
+        const echo = st.undo && (cmd.type === 'next' || cmd.type === 'done') ? 'Step undone' : ECHO[cmd.type]
+        if (echo) showFeedback({ kind: 'acting', text: echo, at: Date.now() })
+      }
       switch (cmd.type) {
+        case 'undo':
+          onPanel?.('undo')
+          break
+        case 'parts':
+          onPanel?.('parts')
+          break
         case 'next':
           if (!st.next('voice')) {
             const last = st.step === assembly.steps.length - 1
@@ -49,6 +96,10 @@ export function useGuide(onWantDetails: () => void) {
           st.replay('voice')
           break
         case 'done':
+          if (st.undo) {
+            st.undoDone('voice')
+            break
+          }
           st.checkAll('voice')
           speak('Checked. Say next when ready.')
           break
@@ -67,7 +118,7 @@ export function useGuide(onWantDetails: () => void) {
           break
       }
     },
-    [runAsk],
+    [runAsk, onPanel, showFeedback],
   )
   useEffect(
     () => useStore.subscribe((s, prev) => s.nudged !== null && prev.nudged === null && onWantDetails()),
@@ -88,6 +139,7 @@ export function useGuide(onWantDetails: () => void) {
       const st = useStore.getState()
       setStarted(true)
       voice.arm()
+      unlockChime()
       speak(spokenText(assembly.steps[st.step]))
       unlockAudio()
       st.record('voice_start', { how, speech: isSpeechOn(), mic: voice.supported && !voice.muted })
@@ -110,7 +162,12 @@ export function useGuide(onWantDetails: () => void) {
   useEffect(() => {
     if (!started) return
     return useStore.subscribe((s, prev) => {
-      if (s.step !== prev.step || s.replayNonce !== prev.replayNonce) speak(spokenText(assembly.steps[s.step]))
+      if (s.step === prev.step && s.replayNonce === prev.replayNonce && s.undo === prev.undo) return
+      if (s.undo) {
+        const caution = undoCaution(assembly, s.step)
+        speak(`Undo step ${s.step + 1}. ${undoText(assembly, s.step)}${caution ? ` ${caution}` : ''}`)
+      } else if (prev.undo && s.notice) speak(`${s.notice} ${spokenText(assembly.steps[s.step])}`)
+      else if (s.step !== prev.step || s.replayNonce !== prev.replayNonce) speak(spokenText(assembly.steps[s.step]))
     })
   }, [started])
   useEffect(() => onSpeechFail((why) => useStore.getState().record('speech_error', { error: why })), [])
@@ -150,7 +207,7 @@ export function useGuide(onWantDetails: () => void) {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  return { runAsk, pending, answer, voice, speechOn, toggleSpeech, toggleMic, micOn, started, begin }
+  return { runAsk, pending, answer, voice, speechOn, toggleSpeech, toggleMic, micOn, started, begin, feedback }
 }
 
 /** Phones get their own layout, chosen once at load. `?ui=mobile` / `?ui=desktop` forces one (for testing). */

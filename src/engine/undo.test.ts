@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest'
+import { parseAssembly } from '../data/schema'
+import mini from '../data/hutten-mini-1.json'
+import { parseCommand, hasWake } from '../voice/commands'
+import { advanceUndo, bagFor, backOnTrack, planUndo, startUndo, undoActionLabel, undoBanner, undoCaution, undoText } from './undo'
+
+const a = parseAssembly(mini)
+
+describe('undo', () => {
+  it('takes apart from the current step back to the chosen one', () => {
+    expect(planUndo(3, 1)).toEqual([3, 2, 1])
+    expect(planUndo(2, 2)).toEqual([2])
+    expect(planUndo(1, 3)).toEqual([])
+  })
+
+  it('walks 4, 3, 2 and lands on step 2 to rebuild', () => {
+    let u = startUndo(3, 1)!
+    expect(undoBanner(u)).toBe('Undoing step 4 · 1 of 3 to take apart')
+    expect(undoActionLabel(u.queue[0])).toBe('Step 4 undone, back to step 3')
+    const seen = [u.queue[0]]
+    for (;;) {
+      const r = advanceUndo(u)
+      if ('done' in r) {
+        expect(r.done).toBe(1)
+        break
+      }
+      u = r.next
+      seen.push(u.queue[0])
+    }
+    expect(seen).toEqual([3, 2, 1])
+    expect(backOnTrack(1)).toBe('Back on track. Redo step 2.')
+  })
+
+  it('names what to remove by letter, and warns on screws', () => {
+    const screws = a.steps.findIndex((s) => s.id === 'screws-a')
+    expect(undoText(a, screws)).toBe('Remove: 2 screws (D).')
+    expect(undoCaution(a, screws)).toMatch(/slowly/)
+    expect(undoText(a, 0)).toMatch(/^Take off: post \(A\) ×2, loose rod \(B\) ×2\./)
+  })
+
+  it('falls back to reversing the step when nothing new came in', () => {
+    const turn = a.steps.findIndex((s) => s.id === 'turn-onto-side')
+    expect(undoText(a, turn)).toMatch(/^Reverse this step: /)
+  })
+})
+
+describe('parts bag', () => {
+  it('lists this step’s parts first and every part in the box', () => {
+    const screws = a.steps.findIndex((s) => s.id === 'screws-a')
+    const bag = bagFor(a, screws)
+    expect(bag[0].now).toBe(true)
+    expect(bag.find((r) => r.id === 'screw')?.count).toBe(4)
+    expect(bag.some((r) => r.id === 'key')).toBe(true)
+  })
+})
+
+describe('Hey IKEA', () => {
+  it('works with or without the wake word', () => {
+    expect(parseCommand('Hey IKEA, next step').type).toBe('next')
+    expect(parseCommand('next').type).toBe('next')
+    expect(hasWake('hey ikea')).toBe(true)
+    expect(parseCommand('hey ikea').type).toBe('unknown')
+  })
+
+  it('hears mistakes and the parts bag', () => {
+    expect(parseCommand('Hey IKEA, I made a mistake').type).toBe('undo')
+    expect(parseCommand('show me the parts').type).toBe('parts')
+  })
+})

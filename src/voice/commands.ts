@@ -1,14 +1,25 @@
 export type Command =
-  | { type: 'next' | 'back' | 'replay' | 'done' | 'explode' | 'pause' | 'unknown' }
+  | { type: 'next' | 'back' | 'replay' | 'done' | 'explode' | 'pause' | 'undo' | 'parts' | 'unknown' }
   | { type: 'ask'; text: string }
 
 const QUESTION_START = /^(which|what|where|how|why|is|does|do|can|should|when)\b/
 
+/** "Hey IKEA" (and how recognisers tend to spell it) at the start of an utterance. */
+export const WAKE = /^(hey|hi|ok|okay)\s+(ikea|i kea|ikeya|ikia|aikea|i care|eye kia)\b\s*/
+
+/** Whether the utterance opens with the wake word. Commands work with or without it. */
+export const hasWake = (said: string) => WAKE.test(normalise(said))
+
+const normalise = (said: string) => said.toLowerCase().replace(/[^\w\s']/g, ' ').replace(/\s+/g, ' ').trim()
+
 export function parseCommand(said: string): Command {
-  const s = said.toLowerCase().replace(/[^\w\s']/g, ' ').replace(/\s+/g, ' ').trim()
+  const s = normalise(said).replace(WAKE, '')
+  if (!s) return { type: 'unknown' }
   const ask = s.match(/^(question|hey guide|ask)\s+(.+)/)
   if (ask) return { type: 'ask', text: ask[2] }
   if (QUESTION_START.test(s) && s.split(' ').length >= 3) return { type: 'ask', text: s }
+  if (/\b(mistake|wrong|undo|messed up|take (it )?apart)\b/.test(s)) return { type: 'undo' }
+  if (/\b(parts|bag|screws|fittings)\b/.test(s)) return { type: 'parts' }
   if (/\b(again|replay|repeat)\b/.test(s)) return { type: 'replay' }
   if (/\b(back|previous|go back)\b/.test(s)) return { type: 'back' }
   if (/\b(next|continue|forward)\b/.test(s)) return { type: 'next' }

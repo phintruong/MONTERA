@@ -19,7 +19,10 @@ import {
   IconWarning,
 } from './ui/icons'
 import { useSwipeSteps, useTouchHintSeen } from './ui/mobile'
-import { useGuide } from './useGuide'
+import { useGuide, type Panel } from './useGuide'
+import { Notice, PartsBag, SettingsMenu, UndoCard, VoiceBanner, WhichStep } from './ui/PhoneExtras'
+import { IconBag, IconPause, IconPlay, IconSettings } from './ui/icons'
+import { isPaused, isTalking, onPaused, onTalking, pauseSpeech, resumeSpeech } from './voice/speech'
 
 // Phone layout. Fixed sizes for one shape of screen instead of the desktop panel squeezed down:
 // a thin top bar, the 3D view taking what's left, and a short step card with the controls.
@@ -34,15 +37,39 @@ export function MobileApp() {
   const step = useStore((s) => s.step)
   const exploded = useStore((s) => s.exploded)
   const [details, setDetails] = useState(false)
+  // What the step card shows below the instruction: the step's details, the parts bag, or the undo picker.
+  const [panel, setPanel] = useState<Panel | null>(null)
+  const [settings, setSettings] = useState(false)
+  const undo = useStore((s) => s.undo)
+  const [bagAt, setBagAt] = useState<string | undefined>(undefined)
+  const openPanel = useCallback((p: Panel) => {
+    setDetails(false)
+    // Voice "show me the parts" and the button both open this step's screw, if it has one.
+    if (p === 'parts') {
+      const tray = assembly.steps[useStore.getState().step].tray
+      setBagAt(tray.map((t) => t.part).find((id) => assembly.parts[id]?.hardware))
+    }
+    setPanel(p)
+    useStore.getState().record('panel_open', { panel: p })
+  }, [])
   const [calibrating, setCalibrating] = useState(false)
   const [showLoadFailed, setShowLoadFailed] = useState(true)
   const openDetails = useCallback(() => setDetails(true), [])
   // A new step starts with the card short again.
-  useEffect(() => useStore.subscribe((st, prev) => st.step !== prev.step && setDetails(false)), [])
-  const { runAsk, pending, answer, voice, speechOn, toggleSpeech, toggleMic, micOn, started, begin } = useGuide(openDetails)
+  useEffect(
+    () =>
+      useStore.subscribe((st, prev) => {
+        if (st.step !== prev.step) setDetails(false)
+        if (st.undo && !prev.undo) setPanel(null)
+      }),
+    [],
+  )
+  const { runAsk, pending, answer, voice, speechOn, toggleSpeech, toggleMic, micOn, started, begin, feedback } = useGuide(openDetails, openPanel)
   const swipe = useSwipeSteps()
   const touchSeen = useTouchHintSeen()
   const s = assembly.steps[step]
+  // A2 F-02: on a screw step the button says so and opens that screw at 1:1 straight away.
+  const stepFitting = s.tray.map((t) => t.part).find((id) => assembly.parts[id]?.hardware)
 
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-canvas pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] landscape:flex-row">
@@ -55,6 +82,14 @@ export function MobileApp() {
               <ProductPicker compact />
             )}
           </div>
+          <button
+            className={`${iconBtn} ${settings ? on : off}`}
+            onClick={() => setSettings((v) => !v)}
+            aria-expanded={settings}
+            aria-label="Settings"
+          >
+            <IconSettings />
+          </button>
           <button
             className={`${iconBtn} ${speechOn ? on : off}`}
             onClick={toggleSpeech}
@@ -77,6 +112,15 @@ export function MobileApp() {
             </button>
           )}
         </header>
+        {settings && (
+          <SettingsMenu
+            onClose={() => setSettings(false)}
+            onCalibrate={() => {
+              setSettings(false)
+              setCalibrating(true)
+            }}
+          />
+        )}
 
         {/* 3D view: only two small buttons in its top-right corner, nothing over the middle. */}
         <div className="relative min-h-0 flex-1">
@@ -104,11 +148,17 @@ export function MobileApp() {
             </p>
           )}
 
-          {/* Bottom-left of the 3D view: what the mic heard, else the voice start or gesture hint. */}
+          {/* Top-left of the 3D view: the "Hey IKEA" banner, always saying whether the mic is listening (A2 F-03). */}
+          {started && (
+            <div className={`pointer-events-none absolute right-16 left-2 flex flex-wrap items-center gap-2 ${study.enabled ? 'top-14' : 'top-2'}`}>
+              {voice.supported && <VoiceBanner listening={voice.listening} heard={voice.heard} feedback={feedback} micOn={micOn} />}
+              <PauseReading />
+            </div>
+          )}
+
+          {/* Bottom-left of the 3D view: the voice start or gesture hint. */}
           <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-start">
-            {voice.listening && voice.heard ? (
-              <p className="max-w-[85%] truncate rounded-full bg-ink px-3 py-1.5 text-sm text-white">“{voice.heard}”</p>
-            ) : !started ? (
+            {!started ? (
               <button
                 className="pointer-events-auto inline-flex h-9 items-center gap-2 rounded-full bg-blue pr-4 pl-3 text-sm font-bold text-white"
                 onClick={() => begin('start_button')}
@@ -129,10 +179,15 @@ export function MobileApp() {
           and Ask open inside it (never a modal over the controls). Swipe sideways to change step. */}
       <section
         className={`flex shrink-0 touch-pan-y flex-col border-t border-hairline bg-canvas landscape:max-h-none landscape:w-[46%] landscape:border-t-0 landscape:border-l ${
-          details ? 'max-h-[62dvh]' : 'max-h-[52dvh]'
+          details || panel ? 'max-h-[62dvh]' : undo ? 'max-h-[56dvh]' : 'max-h-[52dvh]'
         }`}
-        {...swipe}
+        {...(undo ? {} : swipe)}
       >
+        {undo ? (
+          <UndoCard />
+        ) : (
+        <>
+        <Notice key={step} />
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2">
           <p className="text-sm text-ink-soft">
             Step {step + 1} of {assembly.steps.length}
@@ -147,7 +202,44 @@ export function MobileApp() {
               <p className="text-sm leading-snug font-bold">{s.warning}</p>
             </div>
           )}
-          {details && (
+          {/* A2 F-02 / IMP-6: the parts bag and "Measure a screw" are a labelled button from step 1, not a small pill.
+              "Something's wrong" starts the undo flow (F-05). */}
+          {!panel && (
+            <div className="mt-3 flex gap-2">
+              <button
+                className={`inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full px-2 text-base font-bold whitespace-nowrap ${
+                  step === 0 || stepFitting ? 'bg-yellow text-ink' : 'border border-ink text-ink active:bg-hover'
+                }`}
+                onClick={() => openPanel('parts')}
+              >
+                <IconBag />
+                {stepFitting ? `Check the ${assembly.parts[stepFitting].name.toLowerCase()}` : 'Parts bag'}
+              </button>
+              <button
+                className="inline-flex h-12 flex-1 items-center justify-center rounded-full border border-ink px-2 text-base font-bold whitespace-nowrap text-ink active:bg-hover"
+                onClick={() => openPanel('undo')}
+              >
+                Something’s wrong
+              </button>
+            </div>
+          )}
+          {panel && (
+            <div className="mt-3 border-t border-hairline pt-3 pb-3">
+              {panel === 'parts' ? (
+                <PartsBag
+                  initial={bagAt}
+                  onClose={() => {
+                    setPanel(null)
+                    setBagAt(undefined)
+                  }}
+                  onCalibrate={() => setCalibrating(true)}
+                />
+              ) : (
+                <WhichStep onClose={() => setPanel(null)} />
+              )}
+            </div>
+          )}
+          {details && !panel && (
             <div className="mt-4 flex flex-col gap-5 border-t border-hairline pt-3 pb-3" id="step-details">
               <Tray onCalibrate={() => setCalibrating(true)} />
               <Checklist />
@@ -156,12 +248,45 @@ export function MobileApp() {
           )}
         </div>
         <div className="shrink-0 border-t border-hairline px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <MobileControls details={details} onDetails={() => setDetails((d) => !d)} />
+          <MobileControls
+            details={details}
+            onDetails={() => {
+              setPanel(null)
+              setDetails((d) => !d)
+            }}
+          />
         </div>
+        </>
+        )}
       </section>
 
       {calibrating && <Calibrate onClose={() => setCalibrating(false)} />}
     </div>
+  )
+}
+
+/** Pause the read-aloud mid-sentence and carry on later. Only there while the app is talking or paused. */
+function PauseReading() {
+  const [talking, setTalking] = useState(isTalking)
+  const [paused, setPaused] = useState(isPaused)
+  useEffect(() => onTalking(setTalking), [])
+  useEffect(() => onPaused(setPaused), [])
+  if (!talking && !paused) return null
+  return (
+    <button
+      className={`pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full pr-4 pl-3 text-base font-bold ${
+        paused ? 'bg-blue text-white' : 'border border-ink bg-canvas text-ink active:bg-hover'
+      }`}
+      onClick={() => {
+        if (paused) resumeSpeech()
+        else pauseSpeech()
+        useStore.getState().record(paused ? 'speech_resume' : 'speech_pause', { how: 'button' })
+      }}
+      aria-label={paused ? 'Resume reading the step aloud' : 'Pause reading the step aloud'}
+    >
+      {paused ? <IconPlay /> : <IconPause />}
+      {paused ? 'Resume reading' : 'Pause reading'}
+    </button>
   )
 }
 
@@ -204,7 +329,7 @@ function MobileControls({ details, onDetails }: { details: boolean; onDetails: (
         )}
       </button>
       <button
-        className={`inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-base font-bold select-none ${
+        className={`inline-flex h-14 flex-1 items-center justify-center gap-2 rounded-full text-lg font-bold select-none ${
           finished ? 'bg-ink text-white' : nudge ? 'border border-ink text-ink' : 'bg-blue text-white active:bg-blue-hover'
         }`}
         onClick={() => next('button')}

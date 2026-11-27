@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { DEFAULT_PRODUCT, loadProduct, pickProduct, products } from './data/products'
 import { parseAssembly } from './data/schema'
+import { advanceUndo, backOnTrack, startUndo, type UndoState } from './engine/undo'
 
 const params = new URLSearchParams(location.search)
 
@@ -70,6 +71,12 @@ interface State {
   nudged: number | null
   /** Finish was pressed on the last step. */
   finished: boolean
+  /** Undo mode: steps still to take apart. The step on screen plays backwards. */
+  undo: UndoState | null
+  /** Plays the step's animation from end to start (parts coming off). */
+  reverse: boolean
+  /** A one-off line over the step card ("Back on track. Redo step 2."). */
+  notice: string | null
   pxPerMm: number | null
   participant: string
   log: LogEvent[]
@@ -78,6 +85,14 @@ interface State {
   goTo: (step: number, how: string) => void
   next: (how: string) => boolean
   back: (how: string) => void
+  /** "Something's wrong": take apart every step from this one back to `target`. */
+  beginUndo: (target: number, how: string) => void
+  /** The step on screen is taken apart: on to the next, or back to building at the target. */
+  undoDone: (how: string) => void
+  cancelUndo: (how: string) => void
+  /** Back to step 1 with nothing ticked. Only reachable behind settings and a confirm. */
+  restart: (how: string) => void
+  clearNotice: () => void
   replay: (how: string) => void
   togglePlay: () => void
   toggleExplode: (how: string) => void
@@ -89,8 +104,11 @@ interface State {
   record: (type: string, data?: Record<string, unknown>) => void
 }
 
+/** ?step=N (1-based) resumes a build partway, e.g. from the mobile app's Continue row. */
+const startStep = Math.min(Math.max(0, (Number(params.get('step')) || 1) - 1), assembly.steps.length - 1)
+
 export const useStore = create<State>((set, get) => ({
-  step: 0,
+  step: startStep,
   t: 0,
   playing: true,
   exploded: false,
@@ -98,6 +116,9 @@ export const useStore = create<State>((set, get) => ({
   checked: {},
   nudged: null,
   finished: false,
+  undo: null,
+  reverse: false,
+  notice: null,
   pxPerMm: storedCal > 0 ? storedCal : null,
   participant: params.get('pid') ?? '',
   log: [],
@@ -114,8 +135,14 @@ export const useStore = create<State>((set, get) => ({
   },
 
   tick(dt) {
-    const { playing, t, step } = get()
+    const { playing, t, step, reverse } = get()
     if (!playing) return
+    if (reverse) {
+      const back = t - dt / assembly.steps[step].durationSec
+      if (back <= 0) set({ t: 0, playing: false })
+      else set({ t: back })
+      return
+    }
     const next = t + dt / assembly.steps[step].durationSec
     if (next >= 1) set({ t: 1, playing: false })
     else set({ t: next })
@@ -124,7 +151,7 @@ export const useStore = create<State>((set, get) => ({
   goTo(step, how) {
     const s = Math.min(Math.max(0, step), assembly.steps.length - 1)
     if (s === get().step) return
-    set({ step: s, t: 0, playing: true, exploded: false, nudged: null, finished: false })
+    set({ step: s, t: 0, playing: true, exploded: false, nudged: null, finished: false, reverse: false })
     get().record('step_enter', { id: assembly.steps[s].id, how })
   },
 
@@ -135,6 +162,11 @@ export const useStore = create<State>((set, get) => ({
   },
 
   next(how) {
+    // In undo mode Next (button, swipe or voice) means "this one is taken apart".
+    if (get().undo) {
+      get().undoDone(how)
+      return true
+    }
     const { step } = get()
     if (step >= assembly.steps.length - 1) {
       if (!get().finished) get().record('finish', { how })
@@ -156,11 +188,54 @@ export const useStore = create<State>((set, get) => ({
   },
 
   back(how) {
+    if (get().undo) return // undo has one direction; Cancel leaves it
     get().goTo(get().step - 1, how)
   },
 
+  beginUndo(target, how) {
+    const { step } = get()
+    const u = startUndo(step, target)
+    if (!u) return
+    // Start at the end of the head step and play it backwards: the parts come off.
+    set({ undo: u, step: u.queue[0], t: 1, playing: true, reverse: true, exploded: false, nudged: null, finished: false, notice: null })
+    get().record('undo_start', { from: step, target, steps: u.queue, how })
+  },
+
+  undoDone(how) {
+    const u = get().undo
+    if (!u) return
+    get().record('undo_step', { step: u.queue[0], how })
+    const r = advanceUndo(u)
+    if ('next' in r) {
+      set({ undo: r.next, step: r.next.queue[0], t: 1, playing: true, reverse: true })
+      return
+    }
+    set({ undo: null, reverse: false, step: r.done, t: 0, playing: true, notice: backOnTrack(r.done) })
+    get().record('undo_finish', { target: r.done, how })
+    get().record('step_enter', { id: assembly.steps[r.done].id, how: 'undo' })
+  },
+
+  cancelUndo(how) {
+    const u = get().undo
+    if (!u) return
+    // Stay on the step on screen, built: what's on the floor matches its end.
+    set({ undo: null, reverse: false, t: 1, playing: false })
+    get().record('undo_cancel', { at: u.queue[0], how })
+  },
+
+  restart(how) {
+    const from = get().step
+    set({ step: 0, t: 0, playing: true, exploded: false, checked: {}, nudged: null, finished: false, undo: null, reverse: false, notice: null })
+    get().record('restart', { from, how })
+    get().record('step_enter', { id: assembly.steps[0].id, how: 'restart' })
+  },
+
+  clearNotice() {
+    set({ notice: null })
+  },
+
   replay(how) {
-    set((s) => ({ t: 0, playing: true, replayNonce: s.replayNonce + 1 }))
+    set((s) => ({ t: s.reverse ? 1 : 0, playing: true, replayNonce: s.replayNonce + 1 }))
     get().record('replay', { how })
   },
 
@@ -222,4 +297,31 @@ export function exportLog() {
 }
 
 // First step counts as entered.
-useStore.getState().record('step_enter', { id: assembly.steps[0].id, how: 'start' })
+useStore.getState().record('step_enter', { id: assembly.steps[startStep].id, how: 'start' })
+
+// ---------- MONTERA mobile shell ----------
+// The Expo app opens this page in a WebView for the build. It resumes with ?step= and gets the
+// step back on every change so its home screen can show "Continue · Step N of M".
+interface RNWebView {
+  postMessage: (msg: string) => void
+}
+const shell = (window as unknown as { ReactNativeWebView?: RNWebView }).ReactNativeWebView
+if (shell) {
+  const post = () => {
+    const { step, finished } = useStore.getState()
+    shell.postMessage(
+      JSON.stringify({
+        type: 'montera-progress',
+        product: productId,
+        name: assembly.product.name,
+        step,
+        total: assembly.steps.length,
+        finished,
+      }),
+    )
+  }
+  post()
+  useStore.subscribe((s, prev) => {
+    if (s.step !== prev.step || s.finished !== prev.finished) post()
+  })
+}

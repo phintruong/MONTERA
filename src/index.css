@@ -49,3 +49,14 @@ body {
 
 input[type="range"] { accent-color: var(--color-ink); }
 input[type="checkbox"] { accent-color: var(--color-blue); }
+
+/* "Hey IKEA" banner waveform (A2 F-03 / IMP-2): calm while listening, lively when it hears you. */
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.wave-calm { animation: wave 1.6s ease-in-out infinite; transform-origin: center; }
+.wave-live { animation: wave 0.45s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .wave-calm, .wave-live { animation: none; }
+}
