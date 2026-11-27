@@ -8,7 +8,6 @@ import { ProductPicker, StudyBar } from './ui/Common'
 import {
   IconBack,
   IconCheck,
-  IconClose,
   IconExplode,
   IconList,
   IconMic,
@@ -24,7 +23,7 @@ import { useGuide } from './useGuide'
 
 // Phone layout. Fixed sizes for one shape of screen instead of the desktop panel squeezed down:
 // a thin top bar, the 3D view taking what's left, and a short step card with the controls.
-// Parts, checks and Ask live in a sheet that only opens when wanted.
+// Parts, checks and Ask open inside the step card when wanted.
 
 const iconBtn =
   'relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-150'
@@ -38,6 +37,8 @@ export function MobileApp() {
   const [calibrating, setCalibrating] = useState(false)
   const [showLoadFailed, setShowLoadFailed] = useState(true)
   const openDetails = useCallback(() => setDetails(true), [])
+  // A new step starts with the card short again.
+  useEffect(() => useStore.subscribe((st, prev) => st.step !== prev.step && setDetails(false)), [])
   const { runAsk, pending, answer, voice, speechOn, toggleSpeech, toggleMic, micOn, started, begin } = useGuide(openDetails)
   const swipe = useSwipeSteps()
   const touchSeen = useTouchHintSeen()
@@ -124,17 +125,20 @@ export function MobileApp() {
         </div>
       </div>
 
-      {/* Step card: one short block, sized to its text, controls at the foot. Swipe sideways to change step. */}
+      {/* Step card: sized to its text, controls pinned at the foot and always reachable. Parts, checks
+          and Ask open inside it (never a modal over the controls). Swipe sideways to change step. */}
       <section
-        className="flex max-h-[45dvh] shrink-0 touch-pan-y flex-col border-t border-hairline bg-canvas landscape:max-h-none landscape:w-[46%] landscape:border-t-0 landscape:border-l"
+        className={`flex shrink-0 touch-pan-y flex-col border-t border-hairline bg-canvas landscape:max-h-none landscape:w-[46%] landscape:border-t-0 landscape:border-l ${
+          details ? 'max-h-[62dvh]' : 'max-h-[52dvh]'
+        }`}
         {...swipe}
       >
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-3">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2">
           <p className="text-sm text-ink-soft">
             Step {step + 1} of {assembly.steps.length}
           </p>
           <h1 className="text-lg leading-tight font-bold">{s.title}</h1>
-          <p className="mt-1.5 text-base leading-snug">{s.instruction}</p>
+          <p className="mt-1 text-base leading-snug">{s.instruction}</p>
           {s.warning && (
             <div className="mt-2 flex items-start gap-2 rounded-lg bg-yellow px-3 py-2" role="alert">
               <span className="shrink-0 scale-75">
@@ -143,25 +147,25 @@ export function MobileApp() {
               <p className="text-sm leading-snug font-bold">{s.warning}</p>
             </div>
           )}
+          {details && (
+            <div className="mt-4 flex flex-col gap-5 border-t border-hairline pt-3 pb-3" id="step-details">
+              <Tray onCalibrate={() => setCalibrating(true)} />
+              <Checklist />
+              <AskBox onAsk={runAsk} pending={pending} answer={answer?.step === step ? answer : null} />
+            </div>
+          )}
         </div>
-        <div className="shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <MobileControls onDetails={() => setDetails(true)} />
+        <div className="shrink-0 border-t border-hairline px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <MobileControls details={details} onDetails={() => setDetails((d) => !d)} />
         </div>
       </section>
 
-      {details && (
-        <DetailsSheet onClose={() => setDetails(false)}>
-          <Tray onCalibrate={() => setCalibrating(true)} />
-          <Checklist />
-          <AskBox onAsk={runAsk} pending={pending} answer={answer?.step === step ? answer : null} />
-        </DetailsSheet>
-      )}
       {calibrating && <Calibrate onClose={() => setCalibrating(false)} />}
     </div>
   )
 }
 
-function MobileControls({ onDetails }: { onDetails: () => void }) {
+function MobileControls({ details, onDetails }: { details: boolean; onDetails: () => void }) {
   const step = useStore((s) => s.step)
   const checked = useStore((s) => s.checked[s.step])
   const nudged = useStore((s) => s.nudged)
@@ -181,7 +185,13 @@ function MobileControls({ onDetails }: { onDetails: () => void }) {
       <button className={btn} onClick={() => replay('button')} aria-label="Replay step">
         <IconReplay />
       </button>
-      <button className={`${btn} ${nudge ? 'border-red text-red' : ''}`} onClick={onDetails} aria-label={`Parts, checks and ask (${ticked} of ${items.length} checked)`}>
+      <button
+        className={`${btn} ${details ? on : nudge ? 'border-red text-red' : ''}`}
+        onClick={onDetails}
+        aria-expanded={details}
+        aria-controls="step-details"
+        aria-label={`Parts, checks and ask (${ticked} of ${items.length} checked)`}
+      >
         <IconList />
         {items.length > 0 && (
           <span
@@ -202,35 +212,6 @@ function MobileControls({ onDetails }: { onDetails: () => void }) {
         {finished && <IconCheck />}
         {finished ? 'All done' : last ? 'Finish' : nudge ? 'Next anyway' : 'Next'}
       </button>
-    </div>
-  )
-}
-
-/** Parts, checks and Ask: a sheet over the bottom of the screen, closed by the X or a tap above it. */
-function DetailsSheet({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
-  return (
-    <div className="fixed inset-0 z-30 flex flex-col justify-end bg-ink/30" onClick={onClose}>
-      <div
-        className="flex max-h-[80dvh] flex-col rounded-t-2xl bg-canvas pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] landscape:mx-auto landscape:w-[min(560px,100%)]"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-label="Parts, checks and ask"
-      >
-        <div className="flex shrink-0 items-center justify-between px-4 pt-3 pb-1">
-          <p className="text-base font-bold">This step</p>
-          <button className={`${iconBtn} ${off}`} onClick={onClose} aria-label="Close">
-            <IconClose />
-          </button>
-        </div>
-        <div className="flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain px-4 pt-1 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-          {children}
-        </div>
-      </div>
     </div>
   )
 }

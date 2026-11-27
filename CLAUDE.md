@@ -39,7 +39,7 @@ When a move fails these, give it a real path: lift clear, travel above, lower in
 
 **Hands.** Removed for good (models, `handAt`, the step `hands` field). Don't reintroduce them.
 
-**Layout and phones.** Phones get their own layout, `src/MobileApp.tsx`, chosen once at load by `isPhone()` in `src/useGuide.ts` (coarse pointer and a short screen side under 600 px; `?ui=mobile` / `?ui=desktop` forces one). It has fixed small sizes: a thin top bar, the 3D view, a short step card with Back/Replay/Details/Next, and parts, checks and Ask in a sheet. Don't make the desktop layout squeeze down for phones again. Logic both layouts share (voice, speech, asking, keyboard, the start tap) lives in `useGuide`. The desktop layout (`App` in `src/App.tsx`, still used on tablets) relies on three custom variants in `src/index.css`:
+**Layout and phones.** Phones get their own layout, `src/MobileApp.tsx`, chosen once at load by `isPhone()` in `src/useGuide.ts` (coarse pointer and a short screen side under 600 px; `?ui=mobile` / `?ui=desktop` forces one). It has fixed small sizes: a thin top bar, the 3D view, a short step card with Back/Replay/Details/Next; parts, checks and Ask open inside the card, never as a modal over the controls (a modal sheet left a tester stuck on a real iPhone). Don't make the desktop layout squeeze down for phones again. Logic both layouts share (voice, speech, asking, keyboard, the start tap) lives in `useGuide`. The desktop layout (`App` in `src/App.tsx`, still used on tablets) relies on three custom variants in `src/index.css`:
 - `side:` 3D view and panel side by side (width ≥ 768 px, or a phone held sideways). Use it, not `md:`, for layout.
 - `short:` height ≤ 540 px.
 - `roomy:` big screens; the only place type may grow.
