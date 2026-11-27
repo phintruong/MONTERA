@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { Quaternion, Vector3 } from 'three'
 import { generated, productIds, products } from '../data/products'
 import { parseAssembly } from '../data/schema'
-import { explode, frameAt } from './pose'
+import { explode, frameAt, spreadDistance } from './pose'
 import { arrowHits, collisions, unsupported } from './collide'
 import { answerFromFaq } from '../ask/faq'
 
@@ -197,7 +197,7 @@ const firstFloating = (a: ReturnType<typeof parseAssembly>) => {
 // "Spread out" moves parts apart for a better look, but never into the floor.
 const firstSunkBySpread = (a: ReturnType<typeof parseAssembly>) => {
   for (let s = 0; s < a.steps.length; s++) {
-    const spread = explode(frameAt(a, s, 1), a.steps[s].active, 1)
+    const spread = explode(frameAt(a, s, 1), a.steps[s].active, 1, spreadDistance(a))
     for (const [id, pl] of spread) {
       if (id === 'cardboard') continue
       const [w, h, d] = a.parts[a.instances.find((i) => i.id === id)!.part].size

@@ -90,7 +90,12 @@ export function frameAt(a: Assembly, step: number, t: number): Frame {
  * Push active instances away from the centroid of everything visible: sideways or up, never
  * down (that would sink parts into the floor).
  */
-export function explode(frame: Frame, active: string[], amount: number): Frame {
+/** How far "Spread out" pushes parts (mm): about half the biggest part, so small products stay in view. */
+export function spreadDistance(a: Assembly): number {
+  return Math.min(250, 0.45 * Math.max(...Object.values(a.parts).map((p) => Math.max(...p.size))))
+}
+
+export function explode(frame: Frame, active: string[], amount: number, distance = 250): Frame {
   if (amount <= 0 || active.length === 0) return frame
   const centroid = new Vector3()
   for (const pl of frame.values()) centroid.add(pl.p)
@@ -102,7 +107,7 @@ export function explode(frame: Frame, active: string[], amount: number): Frame {
     const dir = pl.p.clone().sub(centroid)
     dir.y = Math.max(0, dir.y)
     if (dir.lengthSq() < 1) dir.set(0, 1, 0)
-    pl.p.add(dir.normalize().multiplyScalar(250 * amount))
+    pl.p.add(dir.normalize().multiplyScalar(distance * amount))
   }
   return out
 }

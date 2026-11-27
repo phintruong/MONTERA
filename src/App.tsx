@@ -200,7 +200,7 @@ function App() {
       {/* Panel: bottom sheet on phones, sidebar when side by side. Step controls stay pinned at its foot. */}
       <aside
         className={`flex min-h-0 shrink-0 flex-col border-t border-hairline bg-canvas side:h-full side:max-h-none side:w-[440px] side:border-t-0 side:border-l short:side:w-[min(400px,50vw)] ${
-          sheetOpen ? 'max-h-[54dvh]' : 'max-h-[34dvh]'
+          sheetOpen ? 'max-h-[46dvh]' : 'max-h-[34dvh]'
         }`}
       >
         <button

@@ -5,7 +5,7 @@ import { frameAt } from './pose'
 export const FOV = 38 // vertical, degrees; the scene camera uses the same
 const SAMPLES = 12
 const MARGIN = 1.12 // breathing room, and space for the controls floating over the view
-const MIN_DISTANCE = 700 // mm: never so close that a screw fills the screen
+const MIN_DISTANCE = 300 // mm: never so close that a screw fills the screen (small racks still fill the view)
 
 /**
  * Every point the step is about, over the whole step: the corners of its active parts and of

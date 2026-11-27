@@ -3,7 +3,7 @@ import { CameraControls, ContactShadows, Edges, Html, Line } from '@react-three/
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { BufferGeometry, CircleGeometry, DoubleSide, Float32BufferAttribute, Group, PlaneGeometry, Quaternion, Vector3 } from 'three'
 import type { Hole, Mark, Part } from '../data/schema'
-import { explode, frameAt } from '../engine/pose'
+import { explode, frameAt, spreadDistance } from '../engine/pose'
 import { FOV, frameStep } from '../engine/framing'
 import { assembly, useStore } from '../store'
 import { view } from './view'
@@ -30,6 +30,9 @@ const REACH = Math.max(
 const SHADOW_SCALE = Math.min(8, Math.max(1.5, REACH * MM * 2.4))
 const SHADOW_FAR = Math.min(1.2, Math.max(0.4, SHADOW_SCALE * 0.25))
 const labelPos = new Vector3()
+const SPREAD = spreadDistance(assembly)
+const tmp = new Vector3()
+const AXES = [new Vector3(1, 0, 0), new Vector3(0, 1, 0), new Vector3(0, 0, 1)]
 
 export function Scene() {
   // Building big meshes and the first shader compile take a moment: cover the blank canvas until then.
@@ -138,7 +141,7 @@ function Parts({ onReady }: { onReady: () => void }) {
     } else st.tick(Math.min(dt, 0.1))
     const target = st.exploded ? 1 : 0
     explodeAmt.current += (target - explodeAmt.current) * Math.min(1, dt * 6)
-    const frame = explode(frameAt(assembly, st.step, st.t), assembly.steps[st.step].active, explodeAmt.current)
+    const frame = explode(frameAt(assembly, st.step, st.t), assembly.steps[st.step].active, explodeAmt.current, SPREAD)
     for (const inst of assembly.instances) {
       const g = refs.current.get(inst.id)
       if (!g) continue
@@ -158,13 +161,20 @@ function Parts({ onReady }: { onReady: () => void }) {
       const el = labelEls.get(inst.id)
       const pl = frame.get(inst.id)
       if (!el) continue
-      const v = pl && now.includes(inst.id) ? labelPos.copy(pl.p).multiplyScalar(MM).project(camera) : null
+      // Anchor the tag at the top of the part (its highest point), so it floats above the part
+      // instead of covering it: on a phone a tag is as big as a small part.
+      let v = null
+      if (pl && now.includes(inst.id)) {
+        const half = assembly.parts[inst.part].size.map((x) => x / 2)
+        const rise = AXES.reduce((sum, ax, i) => sum + Math.abs(tmp.copy(ax).applyQuaternion(pl.q).y) * half[i], 0)
+        v = labelPos.copy(pl.p).setY(pl.p.y + rise).multiplyScalar(MM).project(camera)
+      }
       if (!v || v.z > 1) {
         el.style.display = 'none'
         continue
       }
       el.style.display = 'flex'
-      el.style.transform = `translate(${((v.x + 1) / 2) * size.width}px, ${((1 - v.y) / 2) * size.height}px) translate(-50%, -50%)`
+      el.style.transform = `translate(${((v.x + 1) / 2) * size.width}px, ${((1 - v.y) / 2) * size.height}px) translate(-50%, calc(-100% - 3px))`
     }
   })
 
@@ -216,7 +226,7 @@ function PartLabels() {
             if (el) labelEls.set(inst.id, el)
             else labelEls.delete(inst.id)
           }}
-          className="absolute top-0 left-0 hidden h-9 min-w-9 items-center justify-center rounded-full bg-blue px-2 text-lg font-bold text-white"
+          className="absolute top-0 left-0 hidden h-6 min-w-6 items-center justify-center rounded-full bg-blue px-1.5 text-sm font-bold text-white side:h-9 side:min-w-9 side:px-2 side:text-lg"
         >
           {inst.label}
         </div>
