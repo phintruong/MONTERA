@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parseAssembly } from '../data/schema'
 import hutten from '../data/hutten.json'
 import { parseCommand, hasWake } from '../voice/commands'
-import { advanceUndo, bagFor, backOnTrack, planUndo, startUndo, undoActionLabel, undoBanner, undoCaution, undoText } from './undo'
+import { advanceUndo, bagFor, fittingsLine, backOnTrack, planUndo, startUndo, undoActionLabel, undoBanner, undoCaution, undoText } from './undo'
 
 const a = parseAssembly(hutten)
 
@@ -56,6 +56,23 @@ describe('parts bag', () => {
     expect(bag.find((r) => r.id === 'shelf')?.count).toBe(3)
     expect(bag.find((r) => r.id === 'key')?.count).toBe(1)
     expect(bag.some((r) => r.id === 'rail' || r.id === 'shelfrod')).toBe(false)
+  })
+})
+
+describe('interview task 2: which screws on step 2', () => {
+  it('says step 2 needs no screws, and where they come in', () => {
+    expect(fittingsLine(a, 1)).toBe('No screws in step 2, only 1 post (A). They come in at step 9.')
+    expect(fittingsLine(a, 8)).toBe('Step 9 uses 4 screws (D). Tap it below to check its size.')
+  })
+  it('answers "which screw" on step 2 without the AI', () => {
+    expect(a.steps[1].faq.some((f) => f.answer.startsWith('No screws in this step'))).toBe(true)
+  })
+})
+
+describe('interview task 1: step 3 is about which way the post faces', () => {
+  it('warns and checks the small holes face up', () => {
+    expect(a.steps[2].warning).toMatch(/face UP/)
+    expect(a.steps[2].checklist).toContain('The three small holes face up')
   })
 })
 

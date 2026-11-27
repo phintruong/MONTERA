@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { assembly, useStore } from '../store'
-import { bagFor, lookalikes, undoActionLabel, undoBanner, undoCaution, undoText } from '../engine/undo'
+import { bagFor, fittingsLine, lookalikes, undoActionLabel, undoBanner, undoCaution, undoText } from '../engine/undo'
 import type { VoiceFeedback } from '../useGuide'
 import { TrueSize } from './TrueSize'
 import { IconBack, IconChevron, IconClose, IconUndo, IconWarning } from './icons'
@@ -54,7 +54,10 @@ export function PartsBag({ onCalibrate, onClose, initial }: { onCalibrate: () =>
         </h2>
         <Exit onClick={onClose} label="Close the parts bag" />
       </div>
-      <ul className="mt-1 border-t border-hairline">
+      <p className="mt-1 mb-3 rounded-lg bg-blue/10 px-3 py-2 text-sm font-bold text-blue" role="note">
+        {fittingsLine(assembly, step)}
+      </p>
+      <ul className="border-t border-hairline">
         {rows.map(({ id, part, count, now }) => {
           const tappable = part.hardware
           const body = (

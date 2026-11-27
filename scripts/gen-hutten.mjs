@@ -229,6 +229,11 @@ const WHICH_SCREW = {
     'There is one kind of screw, part D. There are 4 in the bag: 2 for this side frame and 2 for the other.',
   ),
 }
+// Steps before the first screw: interview task 2 has people stuck on step 2 asking which screws to use.
+const NO_SCREWS = {
+  keywords: ['which screw', 'screw', 'screws', 'bolt', 'bolts', 'hardware'],
+  answer: `No screws in this step. The screws (D) first come in at step ${SHELF0 + LEVELS.length + 2}, to fix the first frame to the shelves.`,
+}
 const TOOL = {
   keywords: ['tool', 'allen', 'hex', 'key', 'screwdriver', 'drill'],
   answer: 'Use the Allen key from the bag. Nothing else is needed.',
@@ -266,6 +271,7 @@ const data = {
       checklist: ['Both rods are pushed fully into the post'],
       faq: [
         ...(MINI ? [MARK_FAQ] : []),
+        NO_SCREWS,
         { keywords: ['which rod', 'rod', 'rods', 'how many'], answer: pick('Use the two loose rods from the box. The other rods are already fixed in the three shelves.', 'Use the two loose rods from the box. The other rods are already fixed in the shelf.') },
         { keywords: ['which hole', 'hole', 'holes', 'where'], answer: pick('The rods go into the two big holes on the side of the post, one near each end. The row of three small holes is for the screws and stays free.', 'The rods go into the two big holes on the side of the post, one near each end. The small hole between them is for the screw and stays free.') },
         { keywords: ['loose', 'falls out', 'glue', 'stay'], answer: 'The rods only push in; there is no glue. The screws in the later steps hold the frame together.' },
@@ -286,14 +292,15 @@ const data = {
       checklist: pick(['The three small holes are on the same side of both posts'], ['Each rod end is in the post with the same symbol']),
       faq: [
         ...(MINI ? [MARK_FAQ] : []),
+        NO_SCREWS,
         { keywords: ['which way', 'which side', 'face', 'facing', 'orientation'], answer: pick('Turn the post so its row of three small holes is on the same side as the first post’s. That side faces out when the frame goes on.', 'Turn the post so its small hole is on the same side as the first post’s. That side faces out when the frame goes on.') },
         { keywords: ['tight', 'stuck', 'hard', 'hammer'], answer: 'Press it on with both hands, a little at each end. Do not hammer the wood directly.' },
       ],
     },
     {
       id: 'frame-b',
-      title: 'Rods into a post, again',
-      instruction: 'The first frame is done. Start the second one: push the last two rods (B) into a new post (A).',
+      title: 'Start the second frame',
+      instruction: 'The first frame is done. Lay a new post (A) with its three small holes facing up, then push the last two rods (B) into its big holes.',
       durationSec: 4,
       camera: FRONT_RIGHT,
       moves: stepB1.moves,
@@ -301,12 +308,14 @@ const data = {
       context: frameIds(A), // the finished first frame stays in view, so this is clearly the second one
       arrows: stepB1.arrows,
       tray: [{ part: 'post', count: 1 }, { part: 'siderod', count: 2 }],
-      warning: pick('The row of three small holes stays free: the rods go in the two big holes.', 'Match the symbols: each rod end goes into the post with the same symbol.'),
-      checklist: ['Both rods are pushed fully into the post'],
+      warning: pick('Small holes face UP on this frame. Face them down and the screws won’t reach the shelves later.', 'Match the symbols: each rod end goes into the post with the same symbol.'),
+      checklist: pick(['The three small holes face up', 'Both rods are pushed fully into the post'], ['Both rods are pushed fully into the post']),
       faq: [
         ...(MINI ? [MARK_FAQ] : []),
+        NO_SCREWS,
         { keywords: ['same', 'different', 'left', 'right', 'which frame'], answer: pick('The two side frames are identical. It does not matter which one goes on first.', `They look the same, but the symbols differ: one frame is ${symbolsOf('r')}, the other ${symbolsOf('l')}.`) },
         { keywords: ['which hole', 'hole', 'holes', 'where'], answer: 'The rods go into the two big holes on the side of the post, one near each end.' },
+        { keywords: ['which way', 'up', 'down', 'upside', 'flip', 'face', 'facing', 'orientation', 'wrong way'], answer: 'Lay the post so its row of three small holes faces up, toward you. If they face the floor, take the rods out, turn the post over and push them back in.' },
       ],
     },
     {
@@ -324,6 +333,7 @@ const data = {
       checklist: [pick('You have two matching side frames', 'Each rod end is in the post with the same symbol')],
       faq: [
         ...(MINI ? [MARK_FAQ] : []),
+        NO_SCREWS,
         { keywords: ['which way', 'which side', 'face', 'facing', 'up', 'down'], answer: pick('Same as the first frame: the row of three small holes on the same side of both posts.', 'Same as the first frame: the small holes on the same side of both posts.') },
       ],
     },
@@ -349,6 +359,7 @@ const data = {
         ...(middle ? { warning: 'The shelf with wooden pegs goes in the middle.' } : {}),
         checklist: middle ? ['The pegged shelf is in the middle'] : [],
         faq: [
+          NO_SCREWS,
           ...(MINI ? [] : [{ keywords: ['which shelf', 'middle', 'peg', 'pegs', 'order'], answer: 'One shelf has a wooden peg sticking out of each end of its rails. That one goes in the middle. The other two are the same and go on the outside.' }]),
           { keywords: ['fall', 'falls', 'tip', 'hold', 'stand'], answer: 'A shelf will not stand on edge by itself for long. Lean the shelves together or hold them; the frame and the first screws fix them.' },
           ...(last && !MINI ? [{ keywords: ['gap', 'space', 'how far', 'apart'], answer: 'Leave about a hand’s width between the shelves. The frame in the next step sets the exact spacing.' }] : []),
@@ -374,6 +385,7 @@ const data = {
       checklist: pick(['Its pegs are in the frame’s middle holes', 'The small holes face out'], ['Each post’s symbol matches the rail end it touches', 'The small holes face out']),
       faq: [
         ...(MINI ? [MARK_FAQ] : []),
+        NO_SCREWS,
         { keywords: ['which way', 'which side', 'face', 'facing', 'hole', 'holes'], answer: pick('The three holes on each post face out, away from the shelves, so you can put the screws in from outside.', 'The small hole on each post faces out, away from the shelf, so you can put the screw in from outside.') },
         { keywords: ['line up', 'align', 'not fit', 'does not fit', 'gap'], answer: pick('Each rail end meets one hole in a post. Move the outer shelves until their rail ends are behind the top and bottom holes.', 'Each rail end meets the hole in one post. Slide the shelf until both rail ends are behind the holes.') },
       ],

@@ -144,3 +144,18 @@ export function lookalikes(a: Assembly, id: string): string[] {
     .filter(([k, q]) => k !== id && q.hardware && q.shape === p.shape && q.size[1] !== p.size[1])
     .map(([k]) => k)
 }
+
+/**
+ * One line at the top of the parts bag answering "which screws?" for the step on screen
+ * (interview task 2: stuck on step 2 with a bag of mixed screws).
+ */
+export function fittingsLine(a: Assembly, stepIndex: number): string {
+  const tray = a.steps[stepIndex].tray.map((t) => ({ ...t, p: a.parts[t.part] })).filter((t) => t.p)
+  const name = (t: { count: number; p: Part }) => `${t.count} ${plural(t.count, t.p.name.replace(/\s*\(.*\)$/, '').toLowerCase())}${tag(t.p)}`
+  const fit = tray.filter((t) => t.p.hardware)
+  if (fit.length) return `Step ${stepIndex + 1} uses ${fit.map(name).join(' and ')}. Tap it below to check its size.`
+  const first = a.steps.findIndex((s, i) => i > stepIndex && s.tray.some((t) => a.parts[t.part]?.hardware))
+  const what = tray.filter((t) => t.p.letter).map(name).join(' and ')
+  const later = first >= 0 ? ` They come in at step ${first + 1}.` : ''
+  return `No screws in step ${stepIndex + 1}${what ? `, only ${what}` : ''}.${later}`
+}

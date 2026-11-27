@@ -1204,6 +1204,17 @@
       "faq": [
         {
           "keywords": [
+            "which screw",
+            "screw",
+            "screws",
+            "bolt",
+            "bolts",
+            "hardware"
+          ],
+          "answer": "No screws in this step. The screws (D) first come in at step 9, to fix the first frame to the shelves."
+        },
+        {
+          "keywords": [
             "which rod",
             "rod",
             "rods",
@@ -1309,6 +1320,17 @@
       "faq": [
         {
           "keywords": [
+            "which screw",
+            "screw",
+            "screws",
+            "bolt",
+            "bolts",
+            "hardware"
+          ],
+          "answer": "No screws in this step. The screws (D) first come in at step 9, to fix the first frame to the shelves."
+        },
+        {
+          "keywords": [
             "which way",
             "which side",
             "face",
@@ -1330,8 +1352,8 @@
     },
     {
       "id": "frame-b",
-      "title": "Rods into a post, again",
-      "instruction": "The first frame is done. Start the second one: push the last two rods (B) into a new post (A).",
+      "title": "Start the second frame",
+      "instruction": "The first frame is done. Lay a new post (A) with its three small holes facing up, then push the last two rods (B) into its big holes.",
       "durationSec": 4,
       "camera": {
         "position": [
@@ -1416,11 +1438,23 @@
           "count": 2
         }
       ],
-      "warning": "The row of three small holes stays free: the rods go in the two big holes.",
+      "warning": "Small holes face UP on this frame. Face them down and the screws won’t reach the shelves later.",
       "checklist": [
+        "The three small holes face up",
         "Both rods are pushed fully into the post"
       ],
       "faq": [
+        {
+          "keywords": [
+            "which screw",
+            "screw",
+            "screws",
+            "bolt",
+            "bolts",
+            "hardware"
+          ],
+          "answer": "No screws in this step. The screws (D) first come in at step 9, to fix the first frame to the shelves."
+        },
         {
           "keywords": [
             "same",
@@ -1439,6 +1473,20 @@
             "where"
           ],
           "answer": "The rods go into the two big holes on the side of the post, one near each end."
+        },
+        {
+          "keywords": [
+            "which way",
+            "up",
+            "down",
+            "upside",
+            "flip",
+            "face",
+            "facing",
+            "orientation",
+            "wrong way"
+          ],
+          "answer": "Lay the post so its row of three small holes faces up, toward you. If they face the floor, take the rods out, turn the post over and push them back in."
         }
       ]
     },
@@ -1515,6 +1563,17 @@
         "You have two matching side frames"
       ],
       "faq": [
+        {
+          "keywords": [
+            "which screw",
+            "screw",
+            "screws",
+            "bolt",
+            "bolts",
+            "hardware"
+          ],
+          "answer": "No screws in this step. The screws (D) first come in at step 9, to fix the first frame to the shelves."
+        },
         {
           "keywords": [
             "which way",
@@ -1665,6 +1724,17 @@
       ],
       "checklist": [],
       "faq": [
+        {
+          "keywords": [
+            "which screw",
+            "screw",
+            "screws",
+            "bolt",
+            "bolts",
+            "hardware"
+          ],
+          "answer": "No screws in this step. The screws (D) first come in at step 9, to fix the first frame to the shelves."
+        },
         {
           "keywords": [
             "which shelf",
@@ -1829,6 +1899,17 @@
       "faq": [
         {
           "keywords": [
+            "which screw",
+            "screw",
+            "screws",
+            "bolt",
+            "bolts",
+            "hardware"
+          ],
+          "answer": "No screws in this step. The screws (D) first come in at step 9, to fix the first frame to the shelves."
+        },
+        {
+          "keywords": [
             "which shelf",
             "middle",
             "peg",
@@ -1988,6 +2069,17 @@
       "faq": [
         {
           "keywords": [
+            "which screw",
+            "screw",
+            "screws",
+            "bolt",
+            "bolts",
+            "hardware"
+          ],
+          "answer": "No screws in this step. The screws (D) first come in at step 9, to fix the first frame to the shelves."
+        },
+        {
+          "keywords": [
             "which shelf",
             "middle",
             "peg",
@@ -2119,6 +2211,17 @@
         "The small holes face out"
       ],
       "faq": [
+        {
+          "keywords": [
+            "which screw",
+            "screw",
+            "screws",
+            "bolt",
+            "bolts",
+            "hardware"
+          ],
+          "answer": "No screws in this step. The screws (D) first come in at step 9, to fix the first frame to the shelves."
+        },
         {
           "keywords": [
             "which way",
