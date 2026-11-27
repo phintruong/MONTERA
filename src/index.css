@@ -14,6 +14,9 @@
   --color-blue-hover: #004f93;
   --color-yellow: #ffdb00;
   --color-yellow-hover: #fff094;
+  /* Something needs attention before going on (unticked checks). 5.9:1 on canvas. */
+  --color-red: #cc0008;
+  --color-red-tint: #fdeceb;
   --font-sans: "Noto IKEA", "Noto Sans", system-ui, sans-serif;
 }
 

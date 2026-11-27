@@ -13,6 +13,7 @@ Source: IKEA.com tokens (design-extractor.com/gallery/ikea) + the IKEA paper man
 | blue | #0058A3 | primary action (Next), active parts, arrows |
 | yellow | #FFDB00 | warnings, finished (glossy) face, current step marker |
 | yellow-hover | #FFF094 | |
+| red | #CC0008 | checks still open when Next is pressed (with red-tint #FDECEB behind them) |
 
 Yellow never carries body text on white; text on yellow is ink.
 

@@ -33,7 +33,7 @@ export function useSwipeSteps() {
         if (!quick || Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy)) return
         const st = useStore.getState()
         if (dx < 0) {
-          // Blocked by the checklist: a double buzz says "not yet".
+          // A watch-out step is showing its checks: a double buzz says "look first". Swipe again to go on.
           if (!st.next('swipe')) buzz([30, 60, 30])
         } else st.back('swipe')
       },

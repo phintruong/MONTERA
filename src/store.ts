@@ -66,6 +66,10 @@ interface State {
   exploded: boolean
   replayNonce: number
   checked: Record<number, boolean[]>
+  /** The step whose checks Next is holding up to the user (a watch-out step with unticked checks). */
+  nudged: number | null
+  /** Finish was pressed on the last step. */
+  finished: boolean
   pxPerMm: number | null
   participant: string
   log: LogEvent[]
@@ -92,6 +96,8 @@ export const useStore = create<State>((set, get) => ({
   exploded: false,
   replayNonce: 0,
   checked: {},
+  nudged: null,
+  finished: false,
   pxPerMm: storedCal > 0 ? storedCal : null,
   participant: params.get('pid') ?? '',
   log: [],
@@ -118,7 +124,7 @@ export const useStore = create<State>((set, get) => ({
   goTo(step, how) {
     const s = Math.min(Math.max(0, step), assembly.steps.length - 1)
     if (s === get().step) return
-    set({ step: s, t: 0, playing: true, exploded: false })
+    set({ step: s, t: 0, playing: true, exploded: false, nudged: null, finished: false })
     get().record('step_enter', { id: assembly.steps[s].id, how })
   },
 
@@ -131,12 +137,19 @@ export const useStore = create<State>((set, get) => ({
   next(how) {
     const { step } = get()
     if (step >= assembly.steps.length - 1) {
-      get().record('finish', { how })
+      if (!get().finished) get().record('finish', { how })
+      set({ finished: true })
       return false
     }
-    if (!get().canAdvance()) {
-      get().record('next_blocked', { how })
-      return false
+    // Most steps are easy and Next just goes on. A step with a warning is where builds go wrong:
+    // there the first Next shows its checks, and ticking them or pressing Next again goes on.
+    if (assembly.steps[step].warning && !get().canAdvance()) {
+      if (get().nudged !== step) {
+        set({ nudged: step })
+        get().record('next_blocked', { how })
+        return false
+      }
+      get().record('skip_checklist', { step, how })
     }
     get().goTo(step + 1, how)
     return true

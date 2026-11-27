@@ -48,7 +48,7 @@ function App() {
         case 'next':
           if (!st.next('voice')) {
             const last = st.step === assembly.steps.length - 1
-            speak(last ? 'That was the last step. Nice work.' : 'Tick the checklist first, or say done.')
+            speak(last ? 'That was the last step. Nice work.' : 'Check the list first, then say next again.')
           }
           break
         case 'back':
@@ -77,6 +77,8 @@ function App() {
     },
     [runAsk],
   )
+  // On a phone the checks can be folded away: open the sheet when Next is waiting on them.
+  useEffect(() => useStore.subscribe((s, prev) => s.nudged !== null && prev.nudged === null && setSheetOpen(true)), [])
   const voice = useVoice(onCommand)
   const swipe = useSwipeSteps()
   useWakeLock()
@@ -114,12 +116,22 @@ function App() {
               <ProductPicker />
             )}
             {/* Phones show "Step 1 of 4" in the panel instead. */}
-            <ol className="mt-3 hidden gap-1 pl-1 side:flex short:hidden" aria-label={`Step ${step + 1} of ${assembly.steps.length}`}>
+            <ol className="pointer-events-auto mt-1 hidden gap-1 pl-1 side:flex short:hidden" aria-label={`Step ${step + 1} of ${assembly.steps.length}`}>
               {assembly.steps.map((st, i) => (
-                <li
-                  key={st.id}
-                  className={`h-2 rounded-full transition-colors duration-300 ${assembly.steps.length > 6 ? 'w-4 roomy:w-6' : 'w-8'} ${i === step ? 'bg-yellow' : i < step ? 'bg-ink' : 'bg-hairline'}`}
-                />
+                <li key={st.id}>
+                  {/* A timeline, not just progress: click a step to go back to it (or ahead, mid-build). */}
+                  <button
+                    className="group flex h-8 items-center"
+                    onClick={() => useStore.getState().goTo(i, 'timeline')}
+                    title={`Step ${i + 1}: ${st.title}`}
+                    aria-label={`Go to step ${i + 1}: ${st.title}`}
+                    aria-current={i === step ? 'step' : undefined}
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-all duration-300 group-hover:h-3 ${assembly.steps.length > 6 ? 'w-4 roomy:w-6' : 'w-8'} ${i === step ? 'bg-yellow' : i < step ? 'bg-ink' : 'bg-hairline group-hover:bg-ink-soft'}`}
+                    />
+                  </button>
+                </li>
               ))}
             </ol>
           </div>
@@ -204,15 +216,10 @@ function App() {
           <div className="flex flex-col gap-5 px-4 pb-5 side:px-8 side:pt-8 short:side:px-5 short:side:pt-4">
             <StepHeader compact={!sheetOpen} />
           </div>
-          <div className={`flex flex-col gap-8 px-4 pt-1 pb-8 side:flex side:px-8 short:side:px-5 ${sheetOpen ? '' : 'hidden'}`}>
+          <div className={`flex flex-col gap-6 px-4 pt-1 pb-6 side:flex side:px-8 short:side:px-5 ${sheetOpen ? '' : 'hidden'}`}>
             <Tray onCalibrate={() => setCalibrating(true)} />
             <Checklist />
             <AskBox onAsk={runAsk} pending={pending} answer={answer?.step === step ? answer : null} />
-            <p className="text-base leading-relaxed text-ink-soft">
-              Hands full? Turn on Voice and say “next”, “back”, “again”, “done” or ask a question.
-              <span className="hidden pointer-fine:inline"> Keys: ← → space R E.</span>
-              <span className="pointer-fine:hidden"> Or swipe this panel left and right to change step.</span>
-            </p>
           </div>
         </div>
         <div className="shrink-0 border-t border-hairline bg-canvas px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] side:px-8 side:pb-6 short:side:px-5 short:side:pt-2 short:side:pb-[max(0.5rem,env(safe-area-inset-bottom))]">

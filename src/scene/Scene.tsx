@@ -1,8 +1,8 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { CameraControls, ContactShadows, Edges, Html, Line } from '@react-three/drei'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Quaternion, Vector3 } from 'three'
-import type { Part } from '../data/schema'
+import { BufferGeometry, CircleGeometry, DoubleSide, Float32BufferAttribute, Group, PlaneGeometry, Quaternion, Vector3 } from 'three'
+import type { Hole, Mark, Part } from '../data/schema'
 import { explode, frameAt } from '../engine/pose'
 import { FOV, frameStep } from '../engine/framing'
 import { assembly, useStore } from '../store'
@@ -14,6 +14,7 @@ const CANVAS = '#fffefb'
 const INK = '#111111'
 const BLUE = '#0058a3'
 const YELLOW = '#ffdb00'
+const HOLE = '#8c877c' // inside of a drilled hole: shaded wood, lighter than marker ink
 const BLUE_TINT = '#d6e6f4' // blue at ~15% on canvas: marks active mesh parts without hiding their shading
 
 // Start where step 1 looks from: CameraControls ignores a setLookAt made before it is ready.
@@ -149,6 +150,9 @@ function Parts({ onReady }: { onReady: () => void }) {
       }
     }
     // Letter tags follow their parts' centres on screen while the part is active.
+    // CameraControls has already moved the camera this frame but three only refreshes its matrices
+    // when it renders, so refresh them here; otherwise the tags trail the model by a frame.
+    camera.updateMatrixWorld()
     const now = assembly.steps[st.step].active
     for (const inst of LABELLED) {
       const el = labelEls.get(inst.id)
@@ -182,6 +186,12 @@ function Parts({ onReady }: { onReady: () => void }) {
           visible={false}
         >
           <PartMesh part={assembly.parts[inst.part]} active={active.has(inst.id)} showFinished={showFinished} />
+          {inst.holes.map((h, i) => (
+            <HoleDisc key={`h${i}`} hole={h} />
+          ))}
+          {inst.marks.map((m, i) => (
+            <MarkSymbol key={i} mark={m} part={assembly.parts[inst.part]} />
+          ))}
         </group>
       ))}
     </group>
@@ -305,6 +315,90 @@ const FACE_ROT: Record<string, [number, number, number]> = {
   '-x': [0, -Math.PI / 2, 0],
   '+z': [0, 0, 0],
   '-z': [0, Math.PI, 0],
+}
+
+/** A drilled hole: a shaded disc with an ink rim, so it reads as a hole and not a drawn mark. */
+function HoleDisc({ hole }: { hole: Hole }) {
+  const r = (hole.d / 2) * MM
+  const axis = 'xyz'.indexOf(hole.face[1])
+  const pos = new Vector3(...hole.at).multiplyScalar(MM)
+  pos.setComponent(axis, pos.getComponent(axis) + (hole.face[0] === '+' ? 1 : -1) * 0.0003)
+  return (
+    <group position={pos} rotation={FACE_ROT[hole.face]}>
+      <mesh>
+        <circleGeometry args={[r, 24]} />
+        <meshBasicMaterial color={HOLE} side={DoubleSide} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
+      </mesh>
+      <mesh>
+        <ringGeometry args={[r * 0.86, r, 24]} />
+        <meshBasicMaterial color={INK} side={DoubleSide} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
+      </mesh>
+    </group>
+  )
+}
+
+/** The symbol's flat outline in its own plane (metres), as a plain triangle list. */
+function symbolTriangles(symbol: Mark['symbol'], r: number): number[] {
+  const flat = (g: BufferGeometry) => {
+    const out = Array.from(g.toNonIndexed().getAttribute('position').array as Float32Array)
+    g.dispose()
+    return out
+  }
+  if (symbol === 'circle') return flat(new CircleGeometry(r, 32))
+  if (symbol === 'triangle') return flat(new CircleGeometry(r * 1.15, 3).rotateZ(Math.PI / 2))
+  if (symbol === 'square') return flat(new CircleGeometry(r * 1.1, 4).rotateZ(Math.PI / 4))
+  return [1, -1].flatMap((s) => flat(new PlaneGeometry(r * 2.2, r * 0.6).rotateZ((s * Math.PI) / 4)))
+}
+
+/** Split every triangle into four, `levels` times, so the symbol can bend smoothly. */
+function subdivide(t: number[], levels: number): number[] {
+  for (let l = 0; l < levels; l++) {
+    const next: number[] = []
+    for (let i = 0; i < t.length; i += 9) {
+      const a = t.slice(i, i + 3), b = t.slice(i + 3, i + 6), c = t.slice(i + 6, i + 9)
+      const mid = (p: number[], q: number[]) => p.map((v, k) => (v + q[k]) / 2)
+      const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a)
+      next.push(...a, ...ab, ...ca, ...ab, ...b, ...bc, ...ca, ...bc, ...c, ...ab, ...bc, ...ca)
+    }
+    t = next
+  }
+  return t
+}
+
+/**
+ * A marker-pen symbol on a part's surface: flat ink, like the real drawn mark. On the curved side
+ * of a rod it is wrapped around the rod (the symbol's x runs round the rod, its y along the axis).
+ */
+function MarkSymbol({ mark, part }: { mark: Mark; part: Part }) {
+  const round = (part.shape === 'cylinder' || part.shape === 'screw') && mark.face[1] !== 'y'
+  const lift = 0.0004
+  const geometry = useMemo(() => {
+    const r = mark.size * MM
+    let t = symbolTriangles(mark.symbol, r)
+    if (round) {
+      const R = (part.size[0] / 2) * MM
+      const Rb = R + lift
+      t = subdivide(t, 3)
+      for (let i = 0; i < t.length; i += 3) {
+        const a = t[i] / Rb
+        t[i] = Rb * Math.sin(a)
+        t[i + 2] = Rb * Math.cos(a) - R
+      }
+    }
+    const g = new BufferGeometry()
+    g.setAttribute('position', new Float32BufferAttribute(t, 3))
+    return g
+  }, [mark, part, round])
+  useEffect(() => () => geometry.dispose(), [geometry])
+  const axis = 'xyz'.indexOf(mark.face[1])
+  const pos = new Vector3(...mark.at).multiplyScalar(MM)
+  // Flat faces: lift the ink just off the surface. Rods: the wrap already sits `lift` out.
+  if (!round) pos.setComponent(axis, pos.getComponent(axis) + (mark.face[0] === '+' ? 1 : -1) * lift)
+  return (
+    <mesh geometry={geometry} position={pos} rotation={FACE_ROT[mark.face]}>
+      <meshBasicMaterial color={INK} side={DoubleSide} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
+    </mesh>
+  )
 }
 
 // Kept mounted and toggled with `visible`: unmounting drei <Html> mid-render throws in React 19.

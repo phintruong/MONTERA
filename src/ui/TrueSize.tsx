@@ -27,7 +27,7 @@ export function TrueSize({ part }: { part: Part }) {
         })}
       </svg>
       <figcaption className="text-sm text-ink-soft">
-        {len} mm{pxPerMm ? ', actual size. Hold the screw against the screen.' : ', not to scale yet'}
+        {len} mm{pxPerMm ? ' · actual size, hold yours against it' : ''}
       </figcaption>
     </figure>
   )

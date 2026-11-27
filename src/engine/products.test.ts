@@ -7,7 +7,9 @@ import { arrowHits, collisions, unsupported } from './collide'
 import { answerFromFaq } from '../ask/faq'
 
 const all = productIds.map((id) => [id, parseAssembly(products[id])] as const)
-const shelfTables = all.filter(([id]) => id !== 'lack')
+// The LACK guides carry step times from the IKEA ASM dataset; HUTTEN has no recorded builds.
+const lackGuides = all.filter(([id]) => id.startsWith('lack'))
+const shelfTables = lackGuides.filter(([id]) => id !== 'lack')
 
 describe.each(all)('%s', (_, a) => {
   it('end of one step equals start of the next', () => {
@@ -31,9 +33,62 @@ describe.each(all)('%s', (_, a) => {
     }
   })
 
+})
+
+describe.each(lackGuides)('%s', (_, a) => {
   it('credits its real-world timing source', () => {
     expect(a.sources[0].license).toBe('CC BY-NC 4.0')
     expect(a.steps.some((s) => s.typical)).toBe(true)
+  })
+})
+
+describe('hutten', () => {
+  const a = all.find(([id]) => id === 'hutten')![1]
+  const end = frameAt(a, a.steps.length - 1, 1)
+  const stood = frameAt(a, a.steps.findIndex((s) => s.id === 'stand-up'), 1)
+
+  it('ends standing on four upright posts, 330 x 300 mm apart on the outside', () => {
+    const posts = a.instances.filter((i) => i.part === 'post').map((i) => stood.get(i.id)!)
+    expect(posts).toHaveLength(4)
+    for (const pl of posts) {
+      expect(pl.q.angleTo(new Quaternion())).toBeLessThan(1e-6)
+      expect(pl.p.y).toBeCloseTo(170, 3) // 340 mm posts on the floor
+      expect(Math.abs(pl.p.x)).toBeCloseTo(151, 3)
+      expect(Math.abs(pl.p.z)).toBeCloseTo(136, 3)
+    }
+  })
+
+  it('has three level shelves of two rails and four rods, between the posts', () => {
+    const heights = new Map<number, string[]>()
+    for (const i of a.instances.filter((i) => i.part === 'rail' || i.part === 'shelfrod')) {
+      const pl = stood.get(i.id)!
+      const y = Math.round(pl.p.y)
+      heights.set(y, [...(heights.get(y) ?? []), i.part])
+      expect(Math.abs(pl.p.x), i.id).toBeLessThan(137)
+      // Rails run across, rods front to back.
+      const along = new Vector3(i.part === 'rail' ? 1 : 0, i.part === 'rail' ? 0 : 1, 0).applyQuaternion(pl.q)
+      expect(Math.abs(i.part === 'rail' ? along.x : along.z), i.id).toBeCloseTo(1, 5)
+    }
+    expect([...heights.keys()].sort((x, y) => x - y)).toEqual([45, 160, 275])
+    for (const parts of heights.values()) expect(parts.sort()).toEqual(['rail', 'rail', 'shelfrod', 'shelfrod', 'shelfrod', 'shelfrod'])
+  })
+
+  it('uses the manual’s fittings: 8 screws through the posts into the outer shelves, 4 dowels on top', () => {
+    const screws = a.instances.filter((i) => i.part === 'screw').map((i) => stood.get(i.id)!)
+    expect(screws).toHaveLength(8)
+    for (const pl of screws) {
+      expect(Math.abs(new Vector3(0, 1, 0).applyQuaternion(pl.q).x)).toBeCloseTo(1, 5) // driven in from the side
+      expect([45, 275]).toContain(Math.round(pl.p.y)) // not the middle shelf: that one has pegs
+      expect(Math.abs(pl.p.x) + 25).toBeCloseTo(165, 3) // head flush with the post's outer face
+    }
+    const dowels = a.instances.filter((i) => i.part === 'dowel').map((i) => end.get(i.id)!)
+    expect(dowels).toHaveLength(4)
+    for (const pl of dowels) expect(pl.p.y).toBeCloseTo(340, 3)
+  })
+
+  it('answers which shelf goes in the middle', () => {
+    const st = a.steps.find((s) => s.id === 'shelves-on-edge')!
+    expect(answerFromFaq(st, 'which shelf goes in the middle')).toMatch(/peg/)
   })
 })
 

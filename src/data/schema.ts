@@ -23,10 +23,32 @@ const Part = z.object({
     })
     .optional(),
   color: z.string(),
+  // Letter the guide calls this part by ("A"), shown beside its name and on the model.
+  letter: z.string().optional(),
   hardware: z.boolean().default(false),
   // Local face that carries the finished (glossy) surface, e.g. "+y".
   finishedFace: z.enum(['+x', '-x', '+y', '-y', '+z', '-z']).optional(),
   finishedLabel: z.string().optional(),
+})
+
+// A symbol drawn on one copy of a part (in marker, on the real piece) so it only fits one way.
+const Mark = z.object({
+  symbol: z.enum(['circle', 'triangle', 'square', 'cross']),
+  // Centre of the symbol on the part's surface, in the part's own frame (mm).
+  at: Vec3,
+  // Which way the surface faces there, in the part's own frame.
+  face: z.enum(['+x', '-x', '+y', '-y', '+z', '-z']),
+  // Radius (mm).
+  size: z.number().positive().default(7),
+})
+
+// A drilled hole in one copy of a part, drawn as a dark disc on its surface.
+const Hole = z.object({
+  // Centre of the hole on the part's surface, in the part's own frame (mm).
+  at: Vec3,
+  face: z.enum(['+x', '-x', '+y', '-y', '+z', '-z']),
+  // Diameter (mm).
+  d: z.number().positive(),
 })
 
 const Instance = z.object({
@@ -34,6 +56,8 @@ const Instance = z.object({
   part: z.string(),
   // Letter the instructions use for this part ("Join A and B"); drawn on it while it's active.
   label: z.string().optional(),
+  marks: z.array(Mark).default([]),
+  holes: z.array(Hole).default([]),
   initial: Pose,
   enterStep: z.number().int().min(0),
 })
@@ -114,6 +138,8 @@ export type Vec3 = z.infer<typeof Vec3>
 export type Pose = z.infer<typeof Pose>
 export type Part = z.infer<typeof Part>
 export type Instance = z.infer<typeof Instance>
+export type Mark = z.infer<typeof Mark>
+export type Hole = z.infer<typeof Hole>
 export type Move = z.infer<typeof Move>
 export type Step = z.infer<typeof Step>
 export type Assembly = z.infer<typeof Assembly>

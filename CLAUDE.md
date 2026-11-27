@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-An interactive 3D step player for assembling IKEA flat-pack furniture: 3 hand-made LACK guides plus 118 generated ones, phone-first. It is built for a user study comparing it against the paper manual. Vite + React 19 + TypeScript, react-three-fiber/drei for 3D, zustand for state, Tailwind v4, zod for data validation. `PRODUCT.md` (users, principles) and `DESIGN.md` (colour/type tokens, the manual line-drawing look) are the source of truth for UX and visual decisions. Read them before UI work.
+An interactive 3D step player for assembling IKEA flat-pack furniture: 4 hand-made guides (3 LACK, 1 HUTTEN wine rack) plus 118 generated ones, phone-first. It is built for a user study comparing it against the paper manual. Vite + React 19 + TypeScript, react-three-fiber/drei for 3D, zustand for state, Tailwind v4, zod for data validation. `PRODUCT.md` (users, principles) and `DESIGN.md` (colour/type tokens, the manual line-drawing look) are the source of truth for UX and visual decisions. Read them before UI work.
 
 ## Commands
 
@@ -17,6 +17,8 @@ npx vitest run -t "explode"                  # run a single test by name
 node scripts/asm-stats.mjs                   # IKEA ASM annotations -> src/data/asm/<product>.json
 node scripts/gen-lack.mjs                    # regenerate src/data/lack.json
 node scripts/gen-lack-shelf.mjs              # regenerate src/data/lack-coffee.json and lack-tv.json
+node scripts/gen-hutten.mjs                  # regenerate src/data/hutten.json (HUTTEN wine rack, manual AA-49900-4)
+node scripts/gen-hutten.mjs --mini=1         # one-shelf study cut -> src/data/hutten-mini-1.json (also =2, =3)
 node scripts/import-ikea-manual.mjs          # IKEA-Manual meshes -> public/products/im-*.json + src/data/catalog.json
 node scripts/gen-flatpack.mjs                # simplified KALLAX/BILLY/EKET/LINNMON -> public/products/fp-*.json + src/data/catalog-flatpack.json
 node scripts/analyze-study.mjs study-logs/   # exported study logs -> study-results/sessions.csv + steps.csv
@@ -51,10 +53,12 @@ Step controls are pinned at the panel's foot. `src/ui/mobile.ts` has swipe-to-st
 
 **Pure pose engine.** `src/engine/pose.ts` is the core: what's on screen is a pure function of `(step, t)`. `frameAt` replays all previous steps' moves to t=1, then the current step's moves at `t`. That gives continuity: the end of step N equals the start of step N+1, and the tests rely on it. `explode` derives from a frame. Keep rendering code (`src/scene/`) free of animation state. Change behaviour in the engine/data and cover it in `pose.test.ts`.
 
-**State.** `src/store.ts` holds the parsed `assembly` singleton and a zustand store for `step`, `t`, play/explode, per-step checklist ticks (Next is blocked until the checklist is complete), true-size calibration (`pxPerMm`, stored in localStorage), and an event log. Every user action goes through `record(type, data)`. The log is study data: when adding actions, keep passing the `how` argument (e.g. `'voice'`), which records how the user triggered them.
+**State.** `src/store.ts` holds the parsed `assembly` singleton and a zustand store for `step`, `t`, play/explode, per-step checklist ticks ("Done when"; Next goes straight on, except that on a step with a `warning` the first Next shows the unticked checks at the button and a second Next, logged as `skip_checklist`, goes on anyway), true-size calibration (`pxPerMm`, stored in localStorage), and an event log. Every user action goes through `record(type, data)`. The log is study data: when adding actions, keep passing the `how` argument (e.g. `'voice'`), which records how the user triggered them.
 
 **Study mode.** `?study=1&cond=app&pid=P01&product=lack` shows a timer and log export (`exportLog` downloads JSON) and hides the product search. `cond=paper` renders `src/ui/PaperStudy.tsx` instead: an experimenter screen with no 3D, which writes the same log format (`step_enter`/`finish` plus `stuck`/`error`/`help` observations). Keep the two log formats compatible with `scripts/analyze-study.mjs`. Participant logs live in the gitignored `study-logs/` and `study-results/`.
 
 **Ask / voice.** `src/voice/` uses the browser Web Speech API (Chrome). `parseCommand` maps utterances to commands (next/back/again/done/explode/pause/ask). `src/ask/ask.ts` POSTs to `/api/ask` and falls back to the per-step offline FAQ (`src/ask/faq.ts`) when the call fails. `api/ask.ts` is a Vercel Function that uses the AI SDK through AI Gateway (`anthropic/claude-haiku-5-5`). It only gets the current product's current step as context. `npm run dev` doesn't serve `/api`, so locally you only get FAQ answers unless you run it with `vercel dev`.
+
+**Marks and holes.** An instance can carry `marks` (marker-pen symbols: circle/triangle/square/cross) and `holes` (drilled holes), each placed on a face of the part in its own frame. The HUTTEN minis use marks so the real pieces only fit one way: each corner of the rack has a symbol, shared by its post, rod ends and rail end. Marks on a rod are wrapped round it (`MarkSymbol` in `src/scene/Scene.tsx`).
 
 **Assets.** LACK and flat-pack parts are procedural primitives (`box`/`cylinder`/`screw`). The IKEA-Manual guides carry their own triangle meshes (`shape: 'mesh'`) with precomputed outline edges. Part letters (`instance.label`) are DOM tags positioned each frame by `Parts`, not drei `<Html>`, which dropped the first of many labels under React 19.

@@ -1,0 +1,2606 @@
+{
+  "product": {
+    "id": "hutten",
+    "name": "HUTTEN wine rack, 9 bottles",
+    "dims": "330 × 300 × 340 mm",
+    "category": "Storage",
+    "manual": {
+      "id": "AA-49900-4",
+      "url": "https://www.ikea.com/ca/en/assembly_instructions/hutten-9-bottle-wine-rack-solid-wood__AA-49900-4-2.pdf"
+    },
+    "note": "This guide follows IKEA manual AA-49900-4. Part sizes are estimates, and the middle shelf’s pegs and the Allen key are not drawn."
+  },
+  "parts": {
+    "post": {
+      "name": "Post",
+      "letter": "A",
+      "shape": "box",
+      "size": [
+        28,
+        340,
+        28
+      ],
+      "color": "#fbfaf6"
+    },
+    "siderod": {
+      "name": "Loose rod",
+      "letter": "B",
+      "shape": "cylinder",
+      "size": [
+        16,
+        244,
+        16
+      ],
+      "color": "#fbfaf6"
+    },
+    "shelf": {
+      "name": "Shelf (ready-made)",
+      "letter": "C",
+      "shape": "box",
+      "size": [
+        274,
+        30,
+        300
+      ],
+      "color": "#fbfaf6"
+    },
+    "rail": {
+      "name": "Shelf rail",
+      "shape": "box",
+      "size": [
+        274,
+        30,
+        16
+      ],
+      "color": "#fbfaf6"
+    },
+    "shelfrod": {
+      "name": "Shelf rod",
+      "shape": "cylinder",
+      "size": [
+        16,
+        268,
+        16
+      ],
+      "color": "#fbfaf6"
+    },
+    "screw": {
+      "name": "Screw",
+      "letter": "D",
+      "shape": "screw",
+      "size": [
+        7,
+        50,
+        7
+      ],
+      "color": "#9a9fa5",
+      "hardware": true
+    },
+    "key": {
+      "name": "Allen key",
+      "shape": "box",
+      "size": [
+        60,
+        5,
+        25
+      ],
+      "color": "#9a9fa5"
+    },
+    "dowel": {
+      "name": "Wooden dowel",
+      "letter": "E",
+      "shape": "cylinder",
+      "size": [
+        8,
+        32,
+        8
+      ],
+      "color": "#dcc093",
+      "hardware": true
+    }
+  },
+  "instances": [
+    {
+      "id": "post-rb",
+      "part": "post",
+      "label": "A",
+      "holes": [
+        {
+          "at": [
+            0,
+            -145,
+            14
+          ],
+          "face": "+z",
+          "d": 16
+        },
+        {
+          "at": [
+            0,
+            145,
+            14
+          ],
+          "face": "+z",
+          "d": 16
+        },
+        {
+          "at": [
+            14,
+            -125,
+            0
+          ],
+          "face": "+x",
+          "d": 8
+        },
+        {
+          "at": [
+            14,
+            -10,
+            0
+          ],
+          "face": "+x",
+          "d": 8
+        },
+        {
+          "at": [
+            14,
+            105,
+            0
+          ],
+          "face": "+x",
+          "d": 8
+        },
+        {
+          "at": [
+            0,
+            170,
+            0
+          ],
+          "face": "+y",
+          "d": 8
+        }
+      ],
+      "initial": {
+        "pos": [
+          0,
+          14,
+          239
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ]
+      },
+      "enterStep": 0
+    },
+    {
+      "id": "siderod-r1",
+      "part": "siderod",
+      "label": "B",
+      "initial": {
+        "pos": [
+          -145,
+          8,
+          455
+        ],
+        "rot": [
+          90,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 0
+    },
+    {
+      "id": "siderod-r2",
+      "part": "siderod",
+      "label": "B",
+      "initial": {
+        "pos": [
+          145,
+          8,
+          455
+        ],
+        "rot": [
+          90,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 0
+    },
+    {
+      "id": "post-rf",
+      "part": "post",
+      "label": "A",
+      "holes": [
+        {
+          "at": [
+            0,
+            -145,
+            -14
+          ],
+          "face": "-z",
+          "d": 16
+        },
+        {
+          "at": [
+            0,
+            145,
+            -14
+          ],
+          "face": "-z",
+          "d": 16
+        },
+        {
+          "at": [
+            14,
+            -125,
+            0
+          ],
+          "face": "+x",
+          "d": 8
+        },
+        {
+          "at": [
+            14,
+            -10,
+            0
+          ],
+          "face": "+x",
+          "d": 8
+        },
+        {
+          "at": [
+            14,
+            105,
+            0
+          ],
+          "face": "+x",
+          "d": 8
+        },
+        {
+          "at": [
+            0,
+            170,
+            0
+          ],
+          "face": "+y",
+          "d": 8
+        }
+      ],
+      "initial": {
+        "pos": [
+          0,
+          14,
+          671
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ]
+      },
+      "enterStep": 0
+    },
+    {
+      "id": "post-lf",
+      "part": "post",
+      "label": "A",
+      "holes": [
+        {
+          "at": [
+            0,
+            -145,
+            -14
+          ],
+          "face": "-z",
+          "d": 16
+        },
+        {
+          "at": [
+            0,
+            145,
+            -14
+          ],
+          "face": "-z",
+          "d": 16
+        },
+        {
+          "at": [
+            -14,
+            -125,
+            0
+          ],
+          "face": "-x",
+          "d": 8
+        },
+        {
+          "at": [
+            -14,
+            -10,
+            0
+          ],
+          "face": "-x",
+          "d": 8
+        },
+        {
+          "at": [
+            -14,
+            105,
+            0
+          ],
+          "face": "-x",
+          "d": 8
+        },
+        {
+          "at": [
+            0,
+            170,
+            0
+          ],
+          "face": "+y",
+          "d": 8
+        }
+      ],
+      "initial": {
+        "pos": [
+          0,
+          14,
+          -304
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ]
+      },
+      "enterStep": 1
+    },
+    {
+      "id": "siderod-l1",
+      "part": "siderod",
+      "label": "B",
+      "initial": {
+        "pos": [
+          -145,
+          8,
+          -520
+        ],
+        "rot": [
+          90,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 1
+    },
+    {
+      "id": "siderod-l2",
+      "part": "siderod",
+      "label": "B",
+      "initial": {
+        "pos": [
+          145,
+          8,
+          -520
+        ],
+        "rot": [
+          90,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 1
+    },
+    {
+      "id": "post-lb",
+      "part": "post",
+      "label": "A",
+      "holes": [
+        {
+          "at": [
+            0,
+            -145,
+            14
+          ],
+          "face": "+z",
+          "d": 16
+        },
+        {
+          "at": [
+            0,
+            145,
+            14
+          ],
+          "face": "+z",
+          "d": 16
+        },
+        {
+          "at": [
+            -14,
+            -125,
+            0
+          ],
+          "face": "-x",
+          "d": 8
+        },
+        {
+          "at": [
+            -14,
+            -10,
+            0
+          ],
+          "face": "-x",
+          "d": 8
+        },
+        {
+          "at": [
+            -14,
+            105,
+            0
+          ],
+          "face": "-x",
+          "d": 8
+        },
+        {
+          "at": [
+            0,
+            170,
+            0
+          ],
+          "face": "+y",
+          "d": 8
+        }
+      ],
+      "initial": {
+        "pos": [
+          0,
+          14,
+          -736
+        ],
+        "rot": [
+          0,
+          0,
+          -90
+        ]
+      },
+      "enterStep": 1
+    },
+    {
+      "id": "shelf1-back",
+      "part": "rail",
+      "holes": [
+        {
+          "at": [
+            137,
+            0,
+            0
+          ],
+          "face": "+x",
+          "d": 6
+        },
+        {
+          "at": [
+            -137,
+            0,
+            0
+          ],
+          "face": "-x",
+          "d": 6
+        }
+      ],
+      "initial": {
+        "pos": [
+          -125,
+          8,
+          0
+        ],
+        "rot": [
+          -90,
+          0,
+          -90
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf1-front",
+      "part": "rail",
+      "label": "C",
+      "holes": [
+        {
+          "at": [
+            137,
+            0,
+            0
+          ],
+          "face": "+x",
+          "d": 6
+        },
+        {
+          "at": [
+            -137,
+            0,
+            0
+          ],
+          "face": "-x",
+          "d": 6
+        }
+      ],
+      "initial": {
+        "pos": [
+          -125,
+          292,
+          0
+        ],
+        "rot": [
+          -90,
+          0,
+          -90
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf1-rod1",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          -125,
+          150,
+          -118
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf1-rod2",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          -125,
+          150,
+          -40
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf1-rod3",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          -125,
+          150,
+          40
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf1-rod4",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          -125,
+          150,
+          118
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf2-back",
+      "part": "rail",
+      "holes": [
+        {
+          "at": [
+            137,
+            0,
+            0
+          ],
+          "face": "+x",
+          "d": 6
+        },
+        {
+          "at": [
+            -137,
+            0,
+            0
+          ],
+          "face": "-x",
+          "d": 6
+        }
+      ],
+      "initial": {
+        "pos": [
+          -10,
+          8,
+          0
+        ],
+        "rot": [
+          -90,
+          0,
+          -90
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf2-front",
+      "part": "rail",
+      "label": "C",
+      "holes": [
+        {
+          "at": [
+            137,
+            0,
+            0
+          ],
+          "face": "+x",
+          "d": 6
+        },
+        {
+          "at": [
+            -137,
+            0,
+            0
+          ],
+          "face": "-x",
+          "d": 6
+        }
+      ],
+      "initial": {
+        "pos": [
+          -10,
+          292,
+          0
+        ],
+        "rot": [
+          -90,
+          0,
+          -90
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf2-rod1",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          -10,
+          150,
+          -118
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf2-rod2",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          -10,
+          150,
+          -40
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf2-rod3",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          -10,
+          150,
+          40
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf2-rod4",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          -10,
+          150,
+          118
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf3-back",
+      "part": "rail",
+      "holes": [
+        {
+          "at": [
+            137,
+            0,
+            0
+          ],
+          "face": "+x",
+          "d": 6
+        },
+        {
+          "at": [
+            -137,
+            0,
+            0
+          ],
+          "face": "-x",
+          "d": 6
+        }
+      ],
+      "initial": {
+        "pos": [
+          105,
+          8,
+          0
+        ],
+        "rot": [
+          -90,
+          0,
+          -90
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf3-front",
+      "part": "rail",
+      "label": "C",
+      "holes": [
+        {
+          "at": [
+            137,
+            0,
+            0
+          ],
+          "face": "+x",
+          "d": 6
+        },
+        {
+          "at": [
+            -137,
+            0,
+            0
+          ],
+          "face": "-x",
+          "d": 6
+        }
+      ],
+      "initial": {
+        "pos": [
+          105,
+          292,
+          0
+        ],
+        "rot": [
+          -90,
+          0,
+          -90
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf3-rod1",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          105,
+          150,
+          -118
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf3-rod2",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          105,
+          150,
+          -40
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf3-rod3",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          105,
+          150,
+          40
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "shelf3-rod4",
+      "part": "shelfrod",
+      "initial": {
+        "pos": [
+          105,
+          150,
+          118
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "enterStep": 2
+    },
+    {
+      "id": "screw-r1",
+      "part": "screw",
+      "label": "D",
+      "initial": {
+        "pos": [
+          -125,
+          8,
+          255
+        ],
+        "rot": [
+          -90,
+          0,
+          0
+        ]
+      },
+      "enterStep": 3
+    },
+    {
+      "id": "screw-r2",
+      "part": "screw",
+      "label": "D",
+      "initial": {
+        "pos": [
+          -125,
+          292,
+          255
+        ],
+        "rot": [
+          -90,
+          0,
+          0
+        ]
+      },
+      "enterStep": 3
+    },
+    {
+      "id": "screw-r3",
+      "part": "screw",
+      "label": "D",
+      "initial": {
+        "pos": [
+          105,
+          8,
+          255
+        ],
+        "rot": [
+          -90,
+          0,
+          0
+        ]
+      },
+      "enterStep": 3
+    },
+    {
+      "id": "screw-r4",
+      "part": "screw",
+      "label": "D",
+      "initial": {
+        "pos": [
+          105,
+          292,
+          255
+        ],
+        "rot": [
+          -90,
+          0,
+          0
+        ]
+      },
+      "enterStep": 3
+    },
+    {
+      "id": "screw-l1",
+      "part": "screw",
+      "label": "D",
+      "initial": {
+        "pos": [
+          -125,
+          420,
+          -142
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "enterStep": 6
+    },
+    {
+      "id": "screw-l2",
+      "part": "screw",
+      "label": "D",
+      "initial": {
+        "pos": [
+          -125,
+          420,
+          142
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "enterStep": 6
+    },
+    {
+      "id": "screw-l3",
+      "part": "screw",
+      "label": "D",
+      "initial": {
+        "pos": [
+          105,
+          420,
+          -142
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "enterStep": 6
+    },
+    {
+      "id": "screw-l4",
+      "part": "screw",
+      "label": "D",
+      "initial": {
+        "pos": [
+          105,
+          420,
+          142
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "enterStep": 6
+    },
+    {
+      "id": "dowel1",
+      "part": "dowel",
+      "label": "E",
+      "initial": {
+        "pos": [
+          -151,
+          460,
+          -136
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "enterStep": 8
+    },
+    {
+      "id": "dowel2",
+      "part": "dowel",
+      "label": "E",
+      "initial": {
+        "pos": [
+          -151,
+          460,
+          136
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "enterStep": 8
+    },
+    {
+      "id": "dowel3",
+      "part": "dowel",
+      "label": "E",
+      "initial": {
+        "pos": [
+          151,
+          460,
+          -136
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "enterStep": 8
+    },
+    {
+      "id": "dowel4",
+      "part": "dowel",
+      "label": "E",
+      "initial": {
+        "pos": [
+          151,
+          460,
+          136
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "enterStep": 8
+    }
+  ],
+  "steps": [
+    {
+      "id": "frame-a",
+      "title": "Build a side frame",
+      "instruction": "Push two rods (B) into one post (A). Push a second post onto the rods.",
+      "durationSec": 5,
+      "camera": {
+        "position": [
+          900,
+          800,
+          1100
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "instance": "siderod-r1",
+          "to": {
+            "pos": [
+              -145,
+              14,
+              375
+            ],
+            "rot": [
+              90,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.45
+        },
+        {
+          "instance": "siderod-r2",
+          "to": {
+            "pos": [
+              145,
+              14,
+              375
+            ],
+            "rot": [
+              90,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.45
+        },
+        {
+          "instance": "post-rf",
+          "to": {
+            "pos": [
+              0,
+              14,
+              511
+            ],
+            "rot": [
+              0,
+              0,
+              -90
+            ]
+          },
+          "start": 0.5,
+          "end": 1
+        }
+      ],
+      "active": [
+        "post-rb",
+        "post-rf",
+        "siderod-r1",
+        "siderod-r2"
+      ],
+      "arrows": [
+        {
+          "from": [
+            0,
+            90,
+            565
+          ],
+          "to": [
+            0,
+            90,
+            485
+          ]
+        }
+      ],
+      "tray": [
+        {
+          "part": "post",
+          "count": 2
+        },
+        {
+          "part": "siderod",
+          "count": 2
+        }
+      ],
+      "warning": "Keep the row of three small holes on the same side of both posts.",
+      "checklist": [
+        "Rods are pushed fully into both posts",
+        "The three small holes are on the same side"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "which rod",
+            "rod",
+            "rods",
+            "how many"
+          ],
+          "answer": "Use the two loose rods from the box. The other rods are already fixed in the three shelves."
+        },
+        {
+          "keywords": [
+            "which hole",
+            "hole",
+            "holes",
+            "where"
+          ],
+          "answer": "The rods go into the two big holes on the side of the post, one near each end. The row of three small holes is for the screws and stays free."
+        },
+        {
+          "keywords": [
+            "which way",
+            "which side",
+            "face",
+            "facing",
+            "orientation"
+          ],
+          "answer": "Turn both posts so the row of three small holes is on the same side of the frame. That side faces out when the frame goes on."
+        },
+        {
+          "keywords": [
+            "loose",
+            "falls out",
+            "glue",
+            "stay"
+          ],
+          "answer": "The rods only push in; there is no glue. The screws in the later steps hold the frame together."
+        },
+        {
+          "keywords": [
+            "tight",
+            "stuck",
+            "hard",
+            "hammer"
+          ],
+          "answer": "Push and twist the rod by hand. If it is stiff, press the post down onto it against the floor. Do not hammer the wood directly."
+        }
+      ]
+    },
+    {
+      "id": "frame-b",
+      "title": "Build the other side frame",
+      "instruction": "Build a second frame the same way.",
+      "durationSec": 5,
+      "camera": {
+        "position": [
+          900,
+          800,
+          1100
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "instance": "siderod-l1",
+          "to": {
+            "pos": [
+              -145,
+              14,
+              -440
+            ],
+            "rot": [
+              90,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.45
+        },
+        {
+          "instance": "siderod-l2",
+          "to": {
+            "pos": [
+              145,
+              14,
+              -440
+            ],
+            "rot": [
+              90,
+              -90,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.45
+        },
+        {
+          "instance": "post-lb",
+          "to": {
+            "pos": [
+              0,
+              14,
+              -576
+            ],
+            "rot": [
+              0,
+              0,
+              -90
+            ]
+          },
+          "start": 0.5,
+          "end": 1
+        }
+      ],
+      "active": [
+        "post-lf",
+        "post-lb",
+        "siderod-l1",
+        "siderod-l2"
+      ],
+      "arrows": [
+        {
+          "from": [
+            0,
+            90,
+            -630
+          ],
+          "to": [
+            0,
+            90,
+            -550
+          ]
+        }
+      ],
+      "tray": [
+        {
+          "part": "post",
+          "count": 2
+        },
+        {
+          "part": "siderod",
+          "count": 2
+        }
+      ],
+      "checklist": [
+        "You have two matching side frames"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "same",
+            "different",
+            "left",
+            "right",
+            "which frame"
+          ],
+          "answer": "The two side frames are identical. It does not matter which one goes on first."
+        },
+        {
+          "keywords": [
+            "which way",
+            "which side",
+            "face",
+            "facing",
+            "up",
+            "down"
+          ],
+          "answer": "It is the same frame as the first: the row of three small holes on the same side of both posts. You can build it either way up and turn it over later."
+        },
+        {
+          "keywords": [
+            "which hole",
+            "hole",
+            "holes",
+            "where"
+          ],
+          "answer": "The rods go into the two big holes on the side of the post, one near each end."
+        }
+      ]
+    },
+    {
+      "id": "shelves-on-edge",
+      "title": "Stand the shelves, add a frame",
+      "instruction": "Stand the three shelves (C) on edge. Stand a frame against their ends, small holes facing out.",
+      "durationSec": 5.5,
+      "camera": {
+        "position": [
+          1100,
+          750,
+          900
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "kind": "rigid",
+          "group": [
+            "post-rb",
+            "post-rf",
+            "siderod-r1",
+            "siderod-r2"
+          ],
+          "pivot": [
+            0,
+            0,
+            225
+          ],
+          "rotate": [
+            -90,
+            0,
+            0
+          ],
+          "start": 0,
+          "end": 0.55
+        },
+        {
+          "kind": "rigid",
+          "group": [
+            "post-rb",
+            "post-rf",
+            "siderod-r1",
+            "siderod-r2"
+          ],
+          "translate": [
+            0,
+            0,
+            -60
+          ],
+          "start": 0.65,
+          "end": 1
+        }
+      ],
+      "active": [
+        "shelf1-back",
+        "shelf1-front",
+        "shelf1-rod1",
+        "shelf1-rod2",
+        "shelf1-rod3",
+        "shelf1-rod4",
+        "shelf2-back",
+        "shelf2-front",
+        "shelf2-rod1",
+        "shelf2-rod2",
+        "shelf2-rod3",
+        "shelf2-rod4",
+        "shelf3-back",
+        "shelf3-front",
+        "shelf3-rod1",
+        "shelf3-rod2",
+        "shelf3-rod3",
+        "shelf3-rod4",
+        "post-rb",
+        "post-rf",
+        "siderod-r1",
+        "siderod-r2"
+      ],
+      "arrows": [
+        {
+          "from": [
+            0,
+            410,
+            245
+          ],
+          "to": [
+            0,
+            410,
+            175
+          ]
+        }
+      ],
+      "arrowsAt": 0.6,
+      "tray": [
+        {
+          "part": "shelf",
+          "count": 3
+        }
+      ],
+      "warning": "The shelf with wooden pegs goes in the middle.",
+      "checklist": [
+        "The pegged shelf is in the middle",
+        "Its pegs are in the frame’s middle holes"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "which shelf",
+            "middle",
+            "peg",
+            "pegs",
+            "order"
+          ],
+          "answer": "One shelf has a wooden peg sticking out of each end of its rails. That one goes in the middle. The other two are the same and go on the outside."
+        },
+        {
+          "keywords": [
+            "which way",
+            "which side",
+            "face",
+            "facing",
+            "hole",
+            "holes"
+          ],
+          "answer": "The three holes on each post face out, away from the shelves, so you can put the screws in from outside."
+        },
+        {
+          "keywords": [
+            "fall",
+            "falls",
+            "tip",
+            "hold",
+            "stand"
+          ],
+          "answer": "The shelves will not stand by themselves for long. Lean them together or hold them until the frame is against them; the first screws fix it."
+        },
+        {
+          "keywords": [
+            "line up",
+            "align",
+            "not fit",
+            "does not fit",
+            "gap"
+          ],
+          "answer": "Each rail end meets one hole in a post. Move the outer shelves until their rail ends are behind the top and bottom holes."
+        }
+      ]
+    },
+    {
+      "id": "screws-a",
+      "title": "Screw the frame on",
+      "instruction": "Drive a screw (D) through the top and bottom hole of each post, into the shelf ends. Start all four before tightening any.",
+      "durationSec": 6,
+      "camera": {
+        "position": [
+          1300,
+          600,
+          800
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "instance": "screw-r1",
+          "to": {
+            "pos": [
+              -125,
+              8,
+              140
+            ],
+            "rot": [
+              -90,
+              0,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.6,
+          "spin": 5
+        },
+        {
+          "instance": "screw-r2",
+          "to": {
+            "pos": [
+              -125,
+              292,
+              140
+            ],
+            "rot": [
+              -90,
+              0,
+              0
+            ]
+          },
+          "start": 0.1,
+          "end": 0.7,
+          "spin": 5
+        },
+        {
+          "instance": "screw-r3",
+          "to": {
+            "pos": [
+              105,
+              8,
+              140
+            ],
+            "rot": [
+              -90,
+              0,
+              0
+            ]
+          },
+          "start": 0.2,
+          "end": 0.8,
+          "spin": 5
+        },
+        {
+          "instance": "screw-r4",
+          "to": {
+            "pos": [
+              105,
+              292,
+              140
+            ],
+            "rot": [
+              -90,
+              0,
+              0
+            ]
+          },
+          "start": 0.30000000000000004,
+          "end": 0.9,
+          "spin": 5
+        }
+      ],
+      "active": [
+        "screw-r1",
+        "screw-r2",
+        "screw-r3",
+        "screw-r4",
+        "post-rb",
+        "post-rf",
+        "siderod-r1",
+        "siderod-r2"
+      ],
+      "arrows": [
+        {
+          "from": [
+            -125,
+            8,
+            375
+          ],
+          "to": [
+            -125,
+            8,
+            305
+          ]
+        },
+        {
+          "from": [
+            -125,
+            292,
+            375
+          ],
+          "to": [
+            -125,
+            292,
+            305
+          ]
+        },
+        {
+          "from": [
+            105,
+            8,
+            375
+          ],
+          "to": [
+            105,
+            8,
+            305
+          ]
+        },
+        {
+          "from": [
+            105,
+            292,
+            375
+          ],
+          "to": [
+            105,
+            292,
+            305
+          ]
+        }
+      ],
+      "tray": [
+        {
+          "part": "screw",
+          "count": 4
+        },
+        {
+          "part": "key",
+          "count": 1
+        }
+      ],
+      "checklist": [
+        "4 screws are in, heads flush"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "which screw",
+            "screw",
+            "screws",
+            "bolt",
+            "hardware",
+            "how many"
+          ],
+          "answer": "There is one kind of screw, part D (number 100211 in the manual). There are 8 in the bag: 4 for this side frame and 4 for the other."
+        },
+        {
+          "keywords": [
+            "tool",
+            "allen",
+            "hex",
+            "key",
+            "screwdriver",
+            "drill"
+          ],
+          "answer": "Use the Allen key from the bag. Nothing else is needed."
+        },
+        {
+          "keywords": [
+            "how tight",
+            "tight",
+            "strip",
+            "force",
+            "crack",
+            "split"
+          ],
+          "answer": "Stop when the screw head is flush with the wood and the joint has no gap. It is solid wood, so forcing it further can split it."
+        },
+        {
+          "keywords": [
+            "which hole",
+            "hole",
+            "holes",
+            "where",
+            "middle"
+          ],
+          "answer": "Use the top and bottom hole on each post: four screws. The middle holes already hold the pegs of the middle shelf."
+        },
+        {
+          "keywords": [
+            "crooked",
+            "will not go",
+            "does not catch",
+            "miss"
+          ],
+          "answer": "Take the screw out, line the rail end up with the hole, and start again by hand before using the key."
+        }
+      ]
+    },
+    {
+      "id": "turn-onto-side",
+      "title": "Tip it onto the frame",
+      "instruction": "Tip the rack over so the screwed frame lies flat on the floor. Hold it by that frame: the other shelf ends are still loose.",
+      "durationSec": 4.5,
+      "camera": {
+        "position": [
+          900,
+          800,
+          1100
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "kind": "rigid",
+          "group": [
+            "post-rb",
+            "post-rf",
+            "siderod-r1",
+            "siderod-r2",
+            "shelf1-back",
+            "shelf1-front",
+            "shelf1-rod1",
+            "shelf1-rod2",
+            "shelf1-rod3",
+            "shelf1-rod4",
+            "shelf2-back",
+            "shelf2-front",
+            "shelf2-rod1",
+            "shelf2-rod2",
+            "shelf2-rod3",
+            "shelf2-rod4",
+            "shelf3-back",
+            "shelf3-front",
+            "shelf3-rod1",
+            "shelf3-rod2",
+            "shelf3-rod3",
+            "shelf3-rod4",
+            "screw-r1",
+            "screw-r2",
+            "screw-r3",
+            "screw-r4"
+          ],
+          "pivot": [
+            0,
+            0,
+            165
+          ],
+          "rotate": [
+            90,
+            0,
+            0
+          ],
+          "translate": [
+            0,
+            0,
+            -315
+          ]
+        }
+      ],
+      "active": [
+        "post-rb",
+        "post-rf",
+        "siderod-r1",
+        "siderod-r2",
+        "shelf1-back",
+        "shelf1-front",
+        "shelf1-rod1",
+        "shelf1-rod2",
+        "shelf1-rod3",
+        "shelf1-rod4",
+        "shelf2-back",
+        "shelf2-front",
+        "shelf2-rod1",
+        "shelf2-rod2",
+        "shelf2-rod3",
+        "shelf2-rod4",
+        "shelf3-back",
+        "shelf3-front",
+        "shelf3-rod1",
+        "shelf3-rod2",
+        "shelf3-rod3",
+        "shelf3-rod4"
+      ],
+      "tray": [],
+      "checklist": [
+        "The screwed frame is flat on the floor"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "which way",
+            "which side",
+            "direction",
+            "turn",
+            "tip"
+          ],
+          "answer": "Tip it toward the side frame, so that frame ends up underneath and the open shelf ends are on top."
+        },
+        {
+          "keywords": [
+            "wobble",
+            "loose",
+            "fall",
+            "falls"
+          ],
+          "answer": "The free ends are loose until the second frame is on. Keep a hand on the shelves."
+        },
+        {
+          "keywords": [
+            "why",
+            "reason"
+          ],
+          "answer": "With the open ends on top you can drop the second frame on and drive the screws straight down."
+        }
+      ]
+    },
+    {
+      "id": "frame-b-on",
+      "title": "Add the second frame",
+      "instruction": "Lower the second frame onto the shelf ends, small holes facing up.",
+      "durationSec": 5,
+      "camera": {
+        "position": [
+          900,
+          800,
+          1100
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "kind": "rigid",
+          "group": [
+            "post-lf",
+            "post-lb",
+            "siderod-l1",
+            "siderod-l2"
+          ],
+          "translate": [
+            0,
+            362,
+            0
+          ],
+          "start": 0,
+          "end": 0.3
+        },
+        {
+          "kind": "rigid",
+          "group": [
+            "post-lf",
+            "post-lb",
+            "siderod-l1",
+            "siderod-l2"
+          ],
+          "translate": [
+            0,
+            0,
+            440
+          ],
+          "start": 0.35,
+          "end": 0.7
+        },
+        {
+          "kind": "rigid",
+          "group": [
+            "post-lf",
+            "post-lb",
+            "siderod-l1",
+            "siderod-l2"
+          ],
+          "translate": [
+            0,
+            -60,
+            0
+          ],
+          "start": 0.75,
+          "end": 1
+        }
+      ],
+      "active": [
+        "post-lf",
+        "post-lb",
+        "siderod-l1",
+        "siderod-l2"
+      ],
+      "arrows": [
+        {
+          "from": [
+            0,
+            540,
+            -136
+          ],
+          "to": [
+            0,
+            470,
+            -136
+          ]
+        },
+        {
+          "from": [
+            0,
+            540,
+            136
+          ],
+          "to": [
+            0,
+            470,
+            136
+          ]
+        }
+      ],
+      "arrowsAt": 0.7,
+      "tray": [],
+      "checklist": [
+        "The middle shelf’s pegs are in the middle holes"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "which way",
+            "which side",
+            "face",
+            "facing",
+            "hole",
+            "holes"
+          ],
+          "answer": "The three holes on each post face up, away from the shelves."
+        },
+        {
+          "keywords": [
+            "line up",
+            "align",
+            "not fit",
+            "does not fit",
+            "gap",
+            "peg",
+            "pegs"
+          ],
+          "answer": "Start with the pegs of the middle shelf in the middle holes, then nudge the outer shelves until their rail ends are under the outer holes."
+        },
+        {
+          "keywords": [
+            "same",
+            "different",
+            "which frame"
+          ],
+          "answer": "It is the second frame you built in step 2. The two frames are identical."
+        }
+      ]
+    },
+    {
+      "id": "screws-b",
+      "title": "Screw it on",
+      "instruction": "Drive the last four screws (D) down into the shelf ends.",
+      "durationSec": 6,
+      "camera": {
+        "position": [
+          900,
+          1100,
+          900
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "instance": "screw-l1",
+          "to": {
+            "pos": [
+              -125,
+              305,
+              -142
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.6,
+          "spin": 5
+        },
+        {
+          "instance": "screw-l2",
+          "to": {
+            "pos": [
+              -125,
+              305,
+              142
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ]
+          },
+          "start": 0.1,
+          "end": 0.7,
+          "spin": 5
+        },
+        {
+          "instance": "screw-l3",
+          "to": {
+            "pos": [
+              105,
+              305,
+              -142
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ]
+          },
+          "start": 0.2,
+          "end": 0.8,
+          "spin": 5
+        },
+        {
+          "instance": "screw-l4",
+          "to": {
+            "pos": [
+              105,
+              305,
+              142
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ]
+          },
+          "start": 0.30000000000000004,
+          "end": 0.9,
+          "spin": 5
+        }
+      ],
+      "active": [
+        "screw-l1",
+        "screw-l2",
+        "screw-l3",
+        "screw-l4",
+        "post-lf",
+        "post-lb",
+        "siderod-l1",
+        "siderod-l2"
+      ],
+      "arrows": [
+        {
+          "from": [
+            -125,
+            540,
+            -142
+          ],
+          "to": [
+            -125,
+            470,
+            -142
+          ]
+        },
+        {
+          "from": [
+            -125,
+            540,
+            142
+          ],
+          "to": [
+            -125,
+            470,
+            142
+          ]
+        },
+        {
+          "from": [
+            105,
+            540,
+            -142
+          ],
+          "to": [
+            105,
+            470,
+            -142
+          ]
+        },
+        {
+          "from": [
+            105,
+            540,
+            142
+          ],
+          "to": [
+            105,
+            470,
+            142
+          ]
+        }
+      ],
+      "tray": [
+        {
+          "part": "screw",
+          "count": 4
+        },
+        {
+          "part": "key",
+          "count": 1
+        }
+      ],
+      "checklist": [
+        "All 8 screws are in, heads flush"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "which screw",
+            "screw",
+            "screws",
+            "bolt",
+            "hardware",
+            "how many"
+          ],
+          "answer": "There is one kind of screw, part D (number 100211 in the manual). There are 8 in the bag: 4 for this side frame and 4 for the other."
+        },
+        {
+          "keywords": [
+            "tool",
+            "allen",
+            "hex",
+            "key",
+            "screwdriver",
+            "drill"
+          ],
+          "answer": "Use the Allen key from the bag. Nothing else is needed."
+        },
+        {
+          "keywords": [
+            "how tight",
+            "tight",
+            "strip",
+            "force",
+            "crack",
+            "split"
+          ],
+          "answer": "Stop when the screw head is flush with the wood and the joint has no gap. It is solid wood, so forcing it further can split it."
+        },
+        {
+          "keywords": [
+            "which hole",
+            "hole",
+            "holes",
+            "where",
+            "middle"
+          ],
+          "answer": "The top and bottom hole on each post, as on the first frame. The middle holes hold the pegs."
+        },
+        {
+          "keywords": [
+            "left over",
+            "spare",
+            "extra",
+            "dowel",
+            "dowels"
+          ],
+          "answer": "The 4 wooden dowels (E) are left over on purpose. They are only for stacking a second rack on top."
+        }
+      ]
+    },
+    {
+      "id": "stand-up",
+      "title": "Stand it up",
+      "instruction": "Stand the rack on its four posts. Three bottles lie on each shelf, between the rods.",
+      "durationSec": 4.5,
+      "camera": {
+        "position": [
+          900,
+          800,
+          1100
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "kind": "rigid",
+          "group": [
+            "post-rb",
+            "post-rf",
+            "siderod-r1",
+            "siderod-r2",
+            "shelf1-back",
+            "shelf1-front",
+            "shelf1-rod1",
+            "shelf1-rod2",
+            "shelf1-rod3",
+            "shelf1-rod4",
+            "shelf2-back",
+            "shelf2-front",
+            "shelf2-rod1",
+            "shelf2-rod2",
+            "shelf2-rod3",
+            "shelf2-rod4",
+            "shelf3-back",
+            "shelf3-front",
+            "shelf3-rod1",
+            "shelf3-rod2",
+            "shelf3-rod3",
+            "shelf3-rod4",
+            "screw-r1",
+            "screw-r2",
+            "screw-r3",
+            "screw-r4",
+            "post-lf",
+            "post-lb",
+            "siderod-l1",
+            "siderod-l2",
+            "screw-l1",
+            "screw-l2",
+            "screw-l3",
+            "screw-l4"
+          ],
+          "pivot": [
+            -170,
+            0,
+            0
+          ],
+          "rotate": [
+            0,
+            0,
+            90
+          ],
+          "translate": [
+            335,
+            0,
+            0
+          ]
+        }
+      ],
+      "active": [
+        "post-rb",
+        "post-rf",
+        "siderod-r1",
+        "siderod-r2",
+        "post-lf",
+        "post-lb",
+        "siderod-l1",
+        "siderod-l2",
+        "shelf1-back",
+        "shelf1-front",
+        "shelf1-rod1",
+        "shelf1-rod2",
+        "shelf1-rod3",
+        "shelf1-rod4",
+        "shelf2-back",
+        "shelf2-front",
+        "shelf2-rod1",
+        "shelf2-rod2",
+        "shelf2-rod3",
+        "shelf2-rod4",
+        "shelf3-back",
+        "shelf3-front",
+        "shelf3-rod1",
+        "shelf3-rod2",
+        "shelf3-rod3",
+        "shelf3-rod4"
+      ],
+      "tray": [],
+      "checklist": [
+        "It stands on all four posts without rocking"
+      ],
+      "faq": [
+        {
+          "keywords": [
+            "wobble",
+            "rock",
+            "uneven"
+          ],
+          "answer": "Loosen the eight screws a little, press the rack down on a flat floor so all four posts touch, then tighten them again."
+        },
+        {
+          "keywords": [
+            "which way up",
+            "upside down",
+            "top",
+            "bottom"
+          ],
+          "answer": "It is the same both ways up. Stand it on the ends of the four posts."
+        },
+        {
+          "keywords": [
+            "how many",
+            "bottle",
+            "bottles",
+            "where"
+          ],
+          "answer": "Nine bottles: three on each shelf, each lying between two rods."
+        },
+        {
+          "keywords": [
+            "left over",
+            "spare",
+            "extra",
+            "dowel",
+            "dowels"
+          ],
+          "answer": "The 4 wooden dowels (E) are only for stacking a second rack on top. The next step shows where they go."
+        },
+        {
+          "keywords": [
+            "done",
+            "finished"
+          ],
+          "answer": "The rack is built. The next step is only for stacking another HUTTEN on top."
+        }
+      ]
+    },
+    {
+      "id": "stacking",
+      "title": "Stacking? Add the dowels",
+      "instruction": "Only if you are stacking racks: push a dowel (E) into the top of each post. If not, you are done.",
+      "durationSec": 4.5,
+      "camera": {
+        "position": [
+          900,
+          800,
+          1100
+        ],
+        "target": [
+          0,
+          100,
+          0
+        ]
+      },
+      "moves": [
+        {
+          "instance": "dowel1",
+          "to": {
+            "pos": [
+              -151,
+              340,
+              -136
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ]
+          },
+          "start": 0,
+          "end": 0.6
+        },
+        {
+          "instance": "dowel2",
+          "to": {
+            "pos": [
+              -151,
+              340,
+              136
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ]
+          },
+          "start": 0.12,
+          "end": 0.72
+        },
+        {
+          "instance": "dowel3",
+          "to": {
+            "pos": [
+              151,
+              340,
+              -136
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ]
+          },
+          "start": 0.24,
+          "end": 0.84
+        },
+        {
+          "instance": "dowel4",
+          "to": {
+            "pos": [
+              151,
+              340,
+              136
+            ],
+            "rot": [
+              0,
+              0,
+              0
+            ]
+          },
+          "start": 0.36,
+          "end": 0.96
+        }
+      ],
+      "active": [
+        "dowel1",
+        "dowel2",
+        "dowel3",
+        "dowel4",
+        "post-rb",
+        "post-rf",
+        "post-lf",
+        "post-lb"
+      ],
+      "arrows": [
+        {
+          "from": [
+            -151,
+            600,
+            -136
+          ],
+          "to": [
+            -151,
+            540,
+            -136
+          ]
+        },
+        {
+          "from": [
+            -151,
+            600,
+            136
+          ],
+          "to": [
+            -151,
+            540,
+            136
+          ]
+        },
+        {
+          "from": [
+            151,
+            600,
+            -136
+          ],
+          "to": [
+            151,
+            540,
+            -136
+          ]
+        },
+        {
+          "from": [
+            151,
+            600,
+            136
+          ],
+          "to": [
+            151,
+            540,
+            136
+          ]
+        }
+      ],
+      "tray": [
+        {
+          "part": "dowel",
+          "count": 4
+        }
+      ],
+      "warning": "Never stack more than three racks.",
+      "checklist": [],
+      "faq": [
+        {
+          "keywords": [
+            "how many",
+            "how high",
+            "stack",
+            "stacking",
+            "maximum",
+            "most"
+          ],
+          "answer": "Three racks at most, one on top of another. The manual crosses out a stack of four."
+        },
+        {
+          "keywords": [
+            "dowel",
+            "dowels",
+            "where",
+            "which hole",
+            "hole"
+          ],
+          "answer": "One dowel in the hole in the top of each post. The posts of the rack above sit down onto them."
+        },
+        {
+          "keywords": [
+            "need",
+            "have to",
+            "skip",
+            "optional",
+            "alone",
+            "one rack"
+          ],
+          "answer": "The dowels are only for stacking. A single rack does not need them."
+        },
+        {
+          "keywords": [
+            "done",
+            "finished"
+          ],
+          "answer": "That was the last step. Your HUTTEN is done."
+        }
+      ]
+    }
+  ]
+}
