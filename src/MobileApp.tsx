@@ -131,7 +131,7 @@ export function MobileApp() {
       {/* The step card. Swipe sideways to change step. */}
       <section
         className={`flex shrink-0 touch-pan-y flex-col border-t border-hairline bg-canvas landscape:max-h-none landscape:w-[46%] landscape:border-t-0 landscape:border-l ${
-          panel ? 'max-h-[60dvh]' : 'max-h-[42dvh]'
+          panel ? 'max-h-[62dvh]' : 'max-h-[48dvh]'
         }`}
         {...(undo ? {} : swipe)}
       >
@@ -140,11 +140,11 @@ export function MobileApp() {
         ) : (
           <>
             <Notice key={step} />
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-2">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4">
               <h1 className="text-base leading-tight font-bold">{s.title}</h1>
-              <p className="mt-0.5 text-[15px] leading-snug">{s.instruction}</p>
+              <p className="mt-2 text-[15px] leading-relaxed">{s.instruction}</p>
               {s.warning && (
-                <div className="mt-1.5 flex items-start gap-1.5 rounded-lg bg-yellow px-2.5 py-1.5" role="alert">
+                <div className="mt-3 flex items-start gap-2 rounded-lg bg-yellow px-3 py-2.5" role="alert">
                   <span className="shrink-0 scale-75">
                     <IconWarning />
                   </span>
@@ -184,10 +184,10 @@ export function MobileApp() {
                 </div>
               )}
             </div>
-            <div className="shrink-0 px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+            <div className="shrink-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
               {/* One quiet line of help (A2: parts from step 1, "Something's wrong" for undo). */}
               {!panel && (
-                <div className="mb-1.5 flex items-center justify-between gap-2">
+                <div className="mb-3 flex items-center justify-between gap-2">
                   {stepFitting ? (
                     <button
                       className="inline-flex h-9 items-center gap-1.5 rounded-full bg-yellow px-3 text-sm font-bold whitespace-nowrap"
