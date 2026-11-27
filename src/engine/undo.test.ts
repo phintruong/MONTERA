@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { parseAssembly } from '../data/schema'
-import mini from '../data/hutten-mini-1.json'
+import hutten from '../data/hutten.json'
 import { parseCommand, hasWake } from '../voice/commands'
 import { advanceUndo, bagFor, backOnTrack, planUndo, startUndo, undoActionLabel, undoBanner, undoCaution, undoText } from './undo'
 
-const a = parseAssembly(mini)
+const a = parseAssembly(hutten)
 
 describe('undo', () => {
   it('takes apart from the current step back to the chosen one', () => {
@@ -33,7 +33,7 @@ describe('undo', () => {
 
   it('names what to remove by letter, and warns on screws', () => {
     const screws = a.steps.findIndex((s) => s.id === 'screws-a')
-    expect(undoText(a, screws)).toBe('Remove: 2 screws (D).')
+    expect(undoText(a, screws)).toBe('Remove: 4 screws (D).')
     expect(undoCaution(a, screws)).toMatch(/slowly/)
     expect(undoText(a, 0)).toMatch(/^Take off: post \(A\) ×2, loose rod \(B\) ×2\./)
   })
@@ -49,7 +49,7 @@ describe('parts bag', () => {
     const screws = a.steps.findIndex((s) => s.id === 'screws-a')
     const bag = bagFor(a, screws)
     expect(bag[0].now).toBe(true)
-    expect(bag.find((r) => r.id === 'screw')?.count).toBe(4)
+    expect(bag.find((r) => r.id === 'screw')?.count).toBe(8)
     expect(bag.some((r) => r.id === 'key')).toBe(true)
   })
 })

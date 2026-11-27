@@ -8,9 +8,6 @@ import lack from '../src/data/lack.json' with { type: 'json' }
 import lackCoffee from '../src/data/lack-coffee.json' with { type: 'json' }
 import lackTv from '../src/data/lack-tv.json' with { type: 'json' }
 import hutten from '../src/data/hutten.json' with { type: 'json' }
-import huttenMini1 from '../src/data/hutten-mini-1.json' with { type: 'json' }
-import huttenMini2 from '../src/data/hutten-mini-2.json' with { type: 'json' }
-import huttenMini3 from '../src/data/hutten-mini-3.json' with { type: 'json' }
 
 const MODEL = 'anthropic/claude-haiku-5-5'
 
@@ -30,7 +27,7 @@ interface ProductData {
 }
 
 // Bundled guides; keep in sync with src/data/products.ts.
-const PRODUCTS: Record<string, unknown> = { lack, 'lack-coffee': lackCoffee, 'lack-tv': lackTv, hutten, 'hutten-mini-1': huttenMini1, 'hutten-mini-2': huttenMini2, 'hutten-mini-3': huttenMini3 }
+const PRODUCTS: Record<string, unknown> = { lack, 'lack-coffee': lackCoffee, 'lack-tv': lackTv, hutten }
 
 /** Bundled guide, or a generated one from public/products/ (shipped with this function via vercel.json). */
 async function loadProduct(id: string): Promise<ProductData | null> {

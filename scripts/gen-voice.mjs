@@ -3,7 +3,7 @@
 //   set -a; . ../pivothacks/.env; set +a        # ELEVENLABS_API_KEY (+ optional _VOICE_ID, _MODEL_ID)
 //   node scripts/gen-voice.mjs --dry-run        # what it would spend, no API calls
 //   node scripts/gen-voice.mjs                  # generate what's missing
-//   node scripts/gen-voice.mjs --products=hutten-mini-1,lack
+//   node scripts/gen-voice.mjs --products=hutten,lack
 //
 // Writes public/voice/<sha1 of text>.mp3 and the manifest src/data/voice.json. Texts that already
 // have a clip are skipped, so rerunning costs nothing; the free tier is only 10,000 characters a
@@ -20,7 +20,7 @@ const flag = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split('=')[
 const dryRun = args.includes('--dry-run')
 // The study cuts first; full HUTTEN and LACK side table while the budget allows. The LACK coffee
 // table and TV bench are long (1,600+ characters) and use the browser voice.
-const PRODUCTS = (flag('products') ?? 'hutten-mini-1,hutten-mini-2,hutten-mini-3,hutten,lack').split(',')
+const PRODUCTS = (flag('products') ?? 'hutten,lack').split(',')
 const MAX_CHARS = Number(flag('max-chars') ?? 3000)
 
 const VOICE = process.env.ELEVENLABS_VOICE_ID || 'EXAVITQu4vr4xnSDxMaL' // calm default voice

@@ -18,7 +18,6 @@ node scripts/asm-stats.mjs                   # IKEA ASM annotations -> src/data/
 node scripts/gen-lack.mjs                    # regenerate src/data/lack.json
 node scripts/gen-lack-shelf.mjs              # regenerate src/data/lack-coffee.json and lack-tv.json
 node scripts/gen-hutten.mjs                  # regenerate src/data/hutten.json (HUTTEN wine rack, manual AA-49900-4)
-node scripts/gen-hutten.mjs --mini=1         # one-shelf study cut -> src/data/hutten-mini-1.json (also =2, =3)
 node scripts/import-ikea-manual.mjs          # IKEA-Manual meshes -> public/products/im-*.json + src/data/catalog.json
 node scripts/gen-flatpack.mjs                # simplified KALLAX/BILLY/EKET/LINNMON -> public/products/fp-*.json + src/data/catalog-flatpack.json
 node scripts/analyze-study.mjs study-logs/   # exported study logs -> study-results/sessions.csv + steps.csv
@@ -70,6 +69,6 @@ The app reads each step out (instruction, then warning) on entering it and on re
 
 **Expo shell.** The Expo app (github.com/notjackl3/montera-mobile) opens this phone layout in a WebView. Inside it, `store.ts` posts `montera-progress` messages through `window.ReactNativeWebView`, and `?step=N` resumes a build.
 
-**Marks and holes.** An instance can carry `marks` (marker-pen symbols: circle/triangle/square/cross) and `holes` (drilled holes), each placed on a face of the part in its own frame. The HUTTEN minis use marks so the real pieces only fit one way: each corner of the rack has a symbol, shared by its post, rod ends and rail end. Marks on a rod are wrapped round it (`MarkSymbol` in `src/scene/Scene.tsx`).
+**Marks and holes.** An instance can carry `marks` (marker-pen symbols: circle/triangle/square/cross) and `holes` (drilled holes), each placed on a face of the part in its own frame. The study builds the full HUTTEN rack (`?product=hutten`), which has holes but no marks. The one-shelf minis that carried the corner symbols were dropped on 2026-11-27. `gen-hutten.mjs --mini=N` still makes them, but they aren't registered. Marks on a rod are wrapped round it (`MarkSymbol` in `src/scene/Scene.tsx`).
 
 **Assets.** LACK and flat-pack parts are procedural primitives (`box`/`cylinder`/`screw`). The IKEA-Manual guides carry their own triangle meshes (`shape: 'mesh'`) with precomputed outline edges. Part letters (`instance.label`) are DOM tags positioned each frame by `Parts`, not drei `<Html>`, which dropped the first of many labels under React 19.

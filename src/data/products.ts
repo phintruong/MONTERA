@@ -2,9 +2,6 @@ import lack from './lack.json'
 import lackCoffee from './lack-coffee.json'
 import lackTv from './lack-tv.json'
 import hutten from './hutten.json'
-import huttenMini1 from './hutten-mini-1.json'
-import huttenMini2 from './hutten-mini-2.json'
-import huttenMini3 from './hutten-mini-3.json'
 import catalog from './catalog.json'
 import flatpack from './catalog-flatpack.json'
 
@@ -14,9 +11,6 @@ export const products: Record<string, unknown> = {
   'lack-coffee': lackCoffee,
   'lack-tv': lackTv,
   hutten: hutten,
-  'hutten-mini-1': huttenMini1,
-  'hutten-mini-2': huttenMini2,
-  'hutten-mini-3': huttenMini3,
 }
 
 export const productIds = Object.keys(products)
@@ -28,9 +22,6 @@ export const productNames: Record<string, string> = {
   'lack-coffee': lackCoffee.product.name,
   'lack-tv': lackTv.product.name,
   hutten: hutten.product.name,
-  'hutten-mini-1': huttenMini1.product.name,
-  'hutten-mini-2': huttenMini2.product.name,
-  'hutten-mini-3': huttenMini3.product.name,
 }
 
 // Generated guides, fetched from public/products/ on demand:

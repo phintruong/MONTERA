@@ -9,7 +9,7 @@ const sha1 = async (text: string) =>
   [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('')
 // Committed clips, by path (not loaded).
 const mp3s = Object.keys(import.meta.glob('../../public/voice/*.mp3'))
-const RECORDED = ['hutten-mini-1', 'hutten-mini-2', 'hutten-mini-3', 'hutten', 'lack']
+const RECORDED = ['hutten', 'lack']
 
 describe('voice clips', () => {
   it('every manifest entry is named by the sha1 of its text, and its MP3 is committed', async () => {
@@ -23,12 +23,6 @@ describe('voice clips', () => {
 
   it.each(RECORDED)('every step of %s has a clip', (id) => {
     for (const step of parseAssembly(products[id]).steps) expect(clipFor(spokenText(step)), step.id).toBeDefined()
-  })
-
-  it('the minis share their clips', () => {
-    const files = (id: string) => parseAssembly(products[id]).steps.map((s) => clipFor(spokenText(s)))
-    expect(files('hutten-mini-2')).toEqual(files('hutten-mini-1'))
-    expect(files('hutten-mini-3')).toEqual(files('hutten-mini-1'))
   })
 
   it('reads the warning after the instruction', () => {
