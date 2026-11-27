@@ -300,6 +300,7 @@ const data = {
       active: [B.fixed.id, ...B.rods.map((r) => r.id)],
       arrows: stepB1.arrows,
       tray: [{ part: 'post', count: 1 }, { part: 'siderod', count: 2 }],
+      warning: pick('The row of three small holes stays free: the rods go in the two big holes.', 'Match the symbols: each rod end goes into the post with the same symbol.'),
       checklist: ['Both rods are pushed fully into the post'],
       faq: [
         ...(MINI ? [MARK_FAQ] : []),
@@ -317,6 +318,7 @@ const data = {
       active: frameIds(B),
       arrows: stepB2.arrows,
       tray: [{ part: 'post', count: 1 }],
+      warning: pick('Keep the row of three small holes on the same side of both posts.', 'Each rod end goes into the post with the same symbol.'),
       checklist: [pick('You have two matching side frames', 'Each rod end is in the post with the same symbol')],
       faq: [
         ...(MINI ? [MARK_FAQ] : []),

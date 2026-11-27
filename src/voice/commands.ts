@@ -17,8 +17,13 @@ export function parseCommand(said: string): Command {
   if (!s) return { type: 'unknown' }
   const ask = s.match(/^(question|hey guide|ask)\s+(.+)/)
   if (ask) return { type: 'ask', text: ask[2] }
-  if (QUESTION_START.test(s) && s.split(' ').length >= 3) return { type: 'ask', text: s }
+  // Short navigation wins over the question check: "can you go back", "how do I go back" mean Back.
+  const short = s.split(' ').length <= 6
   if (/\b(mistake|wrong|undo|messed up|take (it )?apart)\b/.test(s)) return { type: 'undo' }
+  if (short && /\b(go back|back|previous|last step)\b/.test(s)) return { type: 'back' }
+  if (short && /\b(next|continue|forward)\b/.test(s)) return { type: 'next' }
+  if (short && /\b(again|replay|repeat)\b/.test(s)) return { type: 'replay' }
+  if (QUESTION_START.test(s) && s.split(' ').length >= 3) return { type: 'ask', text: s }
   if (/\b(parts|bag|screws|fittings)\b/.test(s)) return { type: 'parts' }
   if (/\b(again|replay|repeat)\b/.test(s)) return { type: 'replay' }
   if (/\b(back|previous|go back)\b/.test(s)) return { type: 'back' }

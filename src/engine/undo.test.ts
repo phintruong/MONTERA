@@ -52,6 +52,10 @@ describe('parts bag', () => {
     expect(bag[0].now).toBe(true)
     expect(bag.find((r) => r.id === 'screw')?.count).toBe(8)
     expect(bag.some((r) => r.id === 'key')).toBe(true)
+    // What the box really holds: 3 ready-made shelves, one Allen key, and no loose rails or shelf rods.
+    expect(bag.find((r) => r.id === 'shelf')?.count).toBe(3)
+    expect(bag.find((r) => r.id === 'key')?.count).toBe(1)
+    expect(bag.some((r) => r.id === 'rail' || r.id === 'shelfrod')).toBe(false)
   })
 })
 
@@ -66,5 +70,14 @@ describe('Hey IKEA', () => {
   it('hears mistakes and the parts bag', () => {
     expect(parseCommand('Hey IKEA, I made a mistake').type).toBe('undo')
     expect(parseCommand('show me the parts').type).toBe('parts')
+  })
+})
+
+describe('interview task 3: hands busy, go back by voice', () => {
+  it.each(['Hey IKEA, go back', 'go back', 'can you go back', 'how do I go back', 'previous step', 'Hey IKEA, back one step', 'go to the last step'])('“%s” means Back', (said) => {
+    expect(parseCommand(said).type).toBe('back')
+  })
+  it('still treats a real question as Ask', () => {
+    expect(parseCommand('which screw goes in the back of the frame').type).toBe('ask')
   })
 })

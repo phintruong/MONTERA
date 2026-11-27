@@ -1410,6 +1410,7 @@
           "count": 2
         }
       ],
+      "warning": "The row of three small holes stays free: the rods go in the two big holes.",
       "checklist": [
         "Both rods are pushed fully into the post"
       ],
@@ -1497,6 +1498,7 @@
           "count": 1
         }
       ],
+      "warning": "Keep the row of three small holes on the same side of both posts.",
       "checklist": [
         "You have two matching side frames"
       ],

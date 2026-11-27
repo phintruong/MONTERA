@@ -27,7 +27,8 @@ export function MobileApp() {
   const step = useStore((s) => s.step)
   const exploded = useStore((s) => s.exploded)
   const undo = useStore((s) => s.undo)
-  const [panel, setPanel] = useState<CardPanel | null>(null)
+  // ?panel=parts (from the Expo app's "Identify the parts first") opens the parts bag straight away.
+  const [panel, setPanel] = useState<CardPanel | null>(() => (new URLSearchParams(location.search).get('panel') === 'parts' ? 'parts' : null))
   const [settings, setSettings] = useState(false)
   const [calibrating, setCalibrating] = useState(false)
   const [showLoadFailed, setShowLoadFailed] = useState(true)

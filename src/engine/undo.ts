@@ -103,16 +103,30 @@ export interface BagRow {
   now: boolean
 }
 
-/** Every part in the box, the current step's first, then lettered ones, then by name. */
+/**
+ * What comes in the box, the current step's first, then lettered ones, then by name. Only parts a step
+ * hands you (its tray) are listed: a ready-made shelf's rails and rods are part of the shelf, not loose.
+ */
 export function bagFor(a: Assembly, stepIndex: number): BagRow[] {
-  const counts = new Map<string, number>()
-  for (const inst of a.instances) counts.set(inst.part, (counts.get(inst.part) ?? 0) + 1)
+  const instances = new Map<string, number>()
+  for (const inst of a.instances) instances.set(inst.part, (instances.get(inst.part) ?? 0) + 1)
+  const traySum = new Map<string, number>()
+  const trayMax = new Map<string, number>()
+  for (const s of a.steps)
+    for (const t of s.tray) {
+      traySum.set(t.part, (traySum.get(t.part) ?? 0) + t.count)
+      trayMax.set(t.part, Math.max(trayMax.get(t.part) ?? 0, t.count))
+    }
   const now = new Set(a.steps[stepIndex].tray.map((t) => t.part))
-  // Tools (an Allen key) have no instances, only tray entries.
-  for (const s of a.steps) for (const t of s.tray) if (!counts.has(t.part)) counts.set(t.part, t.count)
-  return [...counts]
-    .filter(([id]) => a.parts[id])
-    .map(([id, count]) => ({ id, part: a.parts[id], count, now: now.has(id) }))
+  return [...traySum.keys()]
+    .filter((id) => a.parts[id])
+    .map((id) => {
+      const part = a.parts[id]
+      // Placed pieces count themselves. A part built from other pieces (a shelf, C) is handed out step by
+      // step, so add its trays up; a tool (the Allen key) is the same one every time.
+      const count = instances.get(id) || (part.letter ? traySum.get(id)! : trayMax.get(id)!)
+      return { id, part, count, now: now.has(id) }
+    })
     .sort(
       (x, y) =>
         Number(y.now) - Number(x.now) ||
